@@ -1,0 +1,112 @@
+{
+  "camera": {
+    "position": [
+      0.0,
+      1.6,
+      2.0
+    ],
+    "target": [
+      0.0,
+      1.6,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "fov_y_deg": 60.0,
+    "near": 0.1,
+    "far": 50.0,
+    "width": 160,
+    "height": 120
+  },
+  "scene": {
+    "planes": [
+      {
+        "id": 1,
+        "mat_id": 1,
+        "point": [
+          0,
+          0,
+          -0.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "id": 2,
+        "kind": "box",
+        "mat_id": 2,
+        "center": [
+          0,
+          1.6,
+          0.95
+        ],
+        "size": [
+          0.38490017945975047,
+          0.19245008972987523,
+          0.1
+        ]
+      }
+    ]
+  },
+  "materials": [
+    {
+      "id": 1,
+      "base_color": [
+        200,
+        200,
+        200
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 2,
+      "base_color": [
+        220,
+        50,
+        50
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 3,
+      "base_color": [
+        50,
+        180,
+        80
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 4,
+      "base_color": [
+        60,
+        100,
+        220
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 5,
+      "base_color": [
+        230,
+        210,
+        50
+      ],
+      "checkerboard": true,
+      "check_scale": 8.0
+    }
+  ],
+  "depth": "occ_clean_depth.png",
+  "normals": "occ_clean_normals.png",
+  "object_ids": "occ_clean_ids.png",
+  "uv_u": "occ_clean_uv_u.png",
+  "uv_v": "occ_clean_uv_v.png"
+}

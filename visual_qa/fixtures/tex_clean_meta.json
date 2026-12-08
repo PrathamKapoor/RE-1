@@ -1,0 +1,197 @@
+{
+  "camera": {
+    "position": [
+      0.0,
+      1.6,
+      2.0
+    ],
+    "target": [
+      0.0,
+      1.6,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "fov_y_deg": 60.0,
+    "near": 0.1,
+    "far": 50.0,
+    "width": 160,
+    "height": 120
+  },
+  "scene": {
+    "objects": [
+      {
+        "id": 1,
+        "kind": "wall",
+        "mat_id": 1,
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": 2,
+        "kind": "wall",
+        "mat_id": 2,
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "kind": "wall",
+        "mat_id": 3,
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "kind": "wall",
+        "mat_id": 4,
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "kind": "wall",
+        "mat_id": 5,
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      }
+    ],
+    "grid_angles_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "stairs": [],
+    "materials": [
+      {
+        "id": 5,
+        "base_color": [
+          230,
+          210,
+          50
+        ],
+        "checkerboard": true,
+        "check_scale": 8.0
+      }
+    ]
+  },
+  "materials": [
+    {
+      "id": 1,
+      "base_color": [
+        200,
+        200,
+        200
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 2,
+      "base_color": [
+        220,
+        50,
+        50
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 3,
+      "base_color": [
+        50,
+        180,
+        80
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 4,
+      "base_color": [
+        60,
+        100,
+        220
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 5,
+      "base_color": [
+        230,
+        210,
+        50
+      ],
+      "checkerboard": true,
+      "check_scale": 8.0
+    }
+  ],
+  "depth": "tex_clean_depth.png",
+  "normals": "tex_clean_normals.png",
+  "object_ids": "tex_clean_ids.png",
+  "uv_u": "tex_clean_uv_u.png",
+  "uv_v": "tex_clean_uv_v.png"
+}

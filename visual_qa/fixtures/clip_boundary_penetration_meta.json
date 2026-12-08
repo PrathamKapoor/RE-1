@@ -1,0 +1,142 @@
+{
+  "camera": {
+    "position": [
+      0.0,
+      1.6,
+      2.0
+    ],
+    "target": [
+      0.0,
+      1.6,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "fov_y_deg": 60.0,
+    "near": 0.1,
+    "far": 50.0,
+    "width": 160,
+    "height": 120
+  },
+  "scene": {
+    "objects": [
+      {
+        "id": 1,
+        "kind": "box",
+        "mat_id": 1,
+        "center": [
+          0,
+          0.19,
+          2.0
+        ],
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      }
+    ],
+    "grid_angles_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "stairs": [],
+    "planes": [
+      {
+        "id": 90,
+        "mat_id": 1,
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "uv_scale": 1.0
+      }
+    ]
+  },
+  "materials": [
+    {
+      "id": 1,
+      "base_color": [
+        200,
+        200,
+        200
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 2,
+      "base_color": [
+        220,
+        50,
+        50
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 3,
+      "base_color": [
+        50,
+        180,
+        80
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 4,
+      "base_color": [
+        60,
+        100,
+        220
+      ],
+      "checkerboard": false
+    },
+    {
+      "id": 5,
+      "base_color": [
+        230,
+        210,
+        50
+      ],
+      "checkerboard": true,
+      "check_scale": 8.0
+    }
+  ],
+  "depth": "clip_boundary_penetration_depth.png",
+  "normals": "clip_boundary_penetration_normals.png",
+  "object_ids": "clip_boundary_penetration_ids.png",
+  "uv_u": "clip_boundary_penetration_uv_u.png",
+  "uv_v": "clip_boundary_penetration_uv_v.png"
+}
