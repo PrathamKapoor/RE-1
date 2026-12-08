@@ -1,0 +1,73 @@
+﻿{
+    "observed_folder":  "Resident Evil HD Remaster",
+    "validation":  "Directory metadata only. Executable provenance and a clean Steam baseline are unverified.",
+    "files":  4641,
+    "bytes":  24353799427,
+    "extensions":  [
+                       {
+                           "extension":  ".arc",
+                           "count":  3537,
+                           "bytes":  12028694185
+                       },
+                       {
+                           "extension":  ".sngw",
+                           "count":  935,
+                           "bytes":  288186534
+                       },
+                       {
+                           "extension":  ".wmv",
+                           "count":  147,
+                           "bytes":  12022985718
+                       },
+                       {
+                           "extension":  ".tex",
+                           "count":  10,
+                           "bytes":  1331232
+                       },
+                       {
+                           "extension":  ".exe",
+                           "count":  4,
+                           "bytes":  10962937
+                       },
+                       {
+                           "extension":  ".hlp",
+                           "count":  1,
+                           "bytes":  8205
+                       },
+                       {
+                           "extension":  ".mfx",
+                           "count":  1,
+                           "bytes":  1215014
+                       },
+                       {
+                           "extension":  "",
+                           "count":  1,
+                           "bytes":  144
+                       },
+                       {
+                           "extension":  ".cdx",
+                           "count":  1,
+                           "bytes":  105152
+                       },
+                       {
+                           "extension":  ".ini",
+                           "count":  1,
+                           "bytes":  3102
+                       },
+                       {
+                           "extension":  ".dll",
+                           "count":  1,
+                           "bytes":  214016
+                       },
+                       {
+                           "extension":  ".txt",
+                           "count":  1,
+                           "bytes":  6
+                       },
+                       {
+                           "extension":  ".dat",
+                           "count":  1,
+                           "bytes":  93182
+                       }
+                   ]
+}

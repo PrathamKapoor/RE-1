@@ -1,0 +1,7 @@
+﻿{
+  "A0": {"runtime":"Codex CLI","version":"0.174.0","model":"gpt-6.2-sol","reasoning":"medium","authentication":"ChatGPT login confirmed","invocation":"codex exec in read-only sandbox","smoke":"SOL_OK","modalities_verified":["text"]},
+  "A1": {"runtime":"Antigravity CLI","version":"1.5.26","model":"gemini-4-hydrogen-high","reasoning":"high","authentication":"account quotas and inference confirmed","invocation":"agy --sandbox --mode plan --print","smoke":"SMOKE-001 producer passed","modalities_verified":["text"]},
+  "A2": {"runtime":"Oh My Pi","provider":"NVIDIA","requested_model":"Kimi K3.1 Pro","model":null,"authentication":"unverified; NVIDIA_API_KEY and NGC_API_KEY not present in process","invocation":null,"smoke":"blocked; omp not on PATH and detected Pi is a different runtime","modalities_verified":[]},
+  "A3": {"runtime":"OpenCode","version":"2.0.29","provider":"OpenRouter","model":"openrouter/nvidia/nemotron-3.5-super-vl:free","reasoning":null,"authentication":"stored credential and inference confirmed","invocation":"opencode run --standalone --agent plan","smoke":"SMOKE-002 review passed; image color order correctly identified","modalities_verified":["text","image"]},
+  "A4": {"runtime":"OpenCode","version":"2.0.29","provider":"OpenCode Zen","model":"opencode/hy4-flash-free","reasoning":null,"authentication":"free route inference confirmed","invocation":"opencode run --standalone --agent plan","smoke":"SMOKE-003 alternative solver passed","modalities_verified":["text"]}
+}
