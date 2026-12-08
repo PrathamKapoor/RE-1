@@ -1,0 +1,54 @@
+import json
+import tempfile
+from pathlib import Path
+import unittest
+
+import numpy as np
+
+from reconstruction.collision import generate_collision_from_tsdf
+from reconstruction.depth_recon import reconstruct_surface_from_depth
+from reconstruction.gltf_export import export_glb_and_collision, validate_glb
+from reconstruction.renderer import render_scene_views
+from reconstruction.scene import build_synthetic_scene
+from reconstruction.texture_proj import project_textures_to_mesh
+
+
+class TextureAndGltfTest(unittest.TestCase):
+    def test_texture_projection_and_glb_export_validate_cleanly(self):
+        scene = build_synthetic_scene()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            views = render_scene_views(scene, tmp_path / "views", width=200, height=150)
+            recon = reconstruct_surface_from_depth(views, scene.room_bounds, voxel_size=0.12)
+            coll = generate_collision_from_tsdf(recon)
+
+            uvs, atlas_img, tex_metrics = project_textures_to_mesh(recon, views)
+            self.assertEqual(uvs.shape, (recon.vertices.shape[0], 2))
+            self.assertTrue(np.all((uvs >= 0.0) & (uvs <= 1.0)))
+            self.assertGreater(tex_metrics["covered_texel_ratio"], 0.70)
+            self.assertGreater(tex_metrics["projected_psnr_db"], 22.0)
+
+            glb_path = tmp_path / "scene.glb"
+            coll_path = tmp_path / "collision.json"
+            export_glb_and_collision(recon, uvs, atlas_img, coll, glb_path, coll_path)
+
+            report = validate_glb(glb_path)
+            self.assertEqual(report["gltf_version"], "2.0")
+            self.assertEqual(report["vertex_count"], recon.vertices.shape[0])
+            self.assertEqual(report["triangle_count"], recon.faces.shape[0])
+            self.assertGreater(report["texture_width"], 0)
+            self.assertGreater(report["texture_height"], 0)
+
+            coll_data = json.loads(coll_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(coll_data["boxes"]), len(coll.boxes))
+
+    def test_validate_glb_rejects_corrupt_binary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_path = Path(tmp) / "bad.glb"
+            bad_path.write_bytes(b"NOT_A_GLB_FILE_1234567890")
+            with self.assertRaises(ValueError):
+                validate_glb(bad_path)
+
+
+if __name__ == "__main__":
+    unittest.main()
