@@ -2,3 +2,7 @@ __pycache__/
 runs/
 worktrees/
 state/
+build/
+.runtime/
+samples/audio/*.wav
+samples/rea-managed-sample/*.exe

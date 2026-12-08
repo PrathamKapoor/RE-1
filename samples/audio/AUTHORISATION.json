@@ -1,0 +1,10 @@
+{
+  "subject": "Sine_Wave_10Hz_30s.ogg and the byte-identical .sngw fixture",
+  "source": "https://commons.wikimedia.org/wiki/File:Sine_Wave_10Hz_30s.ogg",
+  "author": "Inductiveload",
+  "licence": "Public domain (PD-self), confirmed through Wikimedia Commons imageinfo metadata",
+  "sha256": "75becd3adbdd8d5f7259a6b321c54f87ec40eb14cdd03cbaee480e615b526ea8",
+  "permission": "Local format interoperability testing and evidence retention",
+  "proprietary_third_party_content": false,
+  "experiment": "vgmstream r2168 decoded the .sngw fixture as Ogg Vorbis to 240000 samples at 8000 Hz, mono PCM16, 30.0 seconds"
+}

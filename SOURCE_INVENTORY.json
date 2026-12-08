@@ -69,5 +69,69 @@
                            "count":  1,
                            "bytes":  93182
                        }
-                   ]
+                   ],
+    "reused_dependencies":  [
+        {
+            "name": "Reverse Engineer Anything",
+            "version": "7.0.0",
+            "source": "https://www.npmjs.com/package/rea-agents/v/7.0.0",
+            "license": "MIT",
+            "integrity": "sha512-aIQx6EVG94lYF0B6CR9LZY0Su+rfhekljIgEdCrAvB/YwIeL9heJYgDDXvKn/2XIbuggNLAs512JmWmAodGMng==",
+            "permission": "Local analysis of authorised fixtures only",
+            "integration": "OMP MCP registered; artifact inventory and managed-static sample analysis confirmed",
+            "limitations": "Native worker controls and deeper JavaScript/Ghidra analysis blocked by Windows Application Control"
+        },
+        {
+            "name": "Node.js",
+            "version": "24.23.0",
+            "source": "https://nodejs.org/dist/latest-v24.x/",
+            "license": "MIT with bundled third-party notices",
+            "integration": "ARM64 hosts REA and the browser prototype; x64 emulation was tested for REA diagnostics",
+            "sha256": {
+                "win_arm64_zip": "aae1d7736df4a9ba8d29aa4e15690b067f3444d19c1988ffddc9edfa7e9fc348",
+                "win_x64_zip": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772"
+            }
+        },
+        {
+            "name": "Godot",
+            "version": "4.6.3-stable",
+            "source": "https://github.com/godotengine/godot-builds/releases/tag/4.6.3-stable",
+            "license": "MIT with third-party notices",
+            "integration": "Native ARM64 editor; 22 headless and 22 rendered gameplay checks passed",
+            "editor_zip_sha256": "d53b5b4c1d1e4f242d490a98a0da1b3579628e4d6f98a052542599862a96b10f",
+            "export_templates_sha256": "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8",
+            "limitations": "Unsigned exported launcher blocked by Windows Application Control"
+        },
+        {
+            "name": "Blender",
+            "version": "4.5.17",
+            "source": "https://download.blender.org/release/Blender4.5/blender-4.5.17-windows-arm64.zip",
+            "license": "GPL-3.0-or-later",
+            "integration": "Official archive hash verified; automation implemented but live execution blocked by Application Control",
+            "sha256": "300c2e1e4fb5c2bb8eefcc843169690e2787bd9495b38589d780bc37b5de7b72"
+        },
+        {
+            "name": "Python reconstruction stack",
+            "version": "Python 3.12.10; numpy 2.5.4; scipy 1.18.1; Pillow 12.3.0; Shapely 2.2.0; matplotlib 3.11.2",
+            "source": "Preinstalled host packages; exact licenses documented in reconstruction/README.md",
+            "license": "PSF-2.0, BSD-3-Clause, HPND/MIT-CMU, and matplotlib PSF-based terms as applicable",
+            "integration": "15 reconstruction tests and clean/noisy pipeline experiments passed; no proprietary inputs"
+        },
+        {
+            "name": "vgmstream",
+            "version": "r2168",
+            "source": "https://github.com/vgmstream/vgmstream/releases/tag/r2168",
+            "license": "ISC-style permissive terms; see COPYING",
+            "integration": "Decoded the authorised .sngw Ogg fixture to 30.0 seconds of 8 kHz mono PCM16",
+            "win64_zip_sha256": "692d45070852a35c1fa42726aa3c9de528e44eec925d37d99b1074256b99a229",
+            "limitations": "Decode-only; no RE1-wide variant coverage, encoding, or STQ editing established"
+        },
+        {
+            "name": "Microsoft .NET Framework compiler",
+            "version": "4.0.30319",
+            "source": "Installed Windows component",
+            "license": "Microsoft Windows/.NET Framework terms; not redistributed",
+            "integration": "Compiled the original ChargeCounter fixture for REA managed-static validation"
+        }
+    ]
 }
