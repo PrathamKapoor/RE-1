@@ -1,0 +1,86 @@
+{
+    "assets":  {
+                   "origin":  "Original procedural geometry and colors in this worktree. Native labels use the engine-provided default font."
+               },
+    "selected":  {
+                     "engine":  "Godot 4.6.3 Standard",
+                     "project":  "game/godot/project.godot",
+                     "release":  "game/.runtime/native/build/RelayAnnex.exe",
+                     "rendered_verification": "The signed editor passed the pre-refinement rendered route in Kimi's independent run. Automatic approval review rejected the follow-up signed-editor GUI command.",
+                     "exported_launch": "Windows Application Control blocked the earlier unsigned release before process creation. The regenerated release has no launch acceptance.",
+                     "current_release_sha256": "202bc281a2fc9b58ad7b2784a474469454c857384a4dfd04092b10877ce1f6f3",
+                     "refinement_result": "CTRL-REFINE-1.result.json"
+                 },
+    "godot":  {
+                  "version":  "4.6.3-stable",
+                  "license":  "MIT with third-party notices",
+                  "license_url":  "https://godotengine.org/license/",
+                  "hash_source":  "https://github.com/godotengine/godot-builds/releases/expanded_assets/4.6.3-stable",
+                  "downloaded":  true,
+                  "artifacts":  [
+                                    {
+                                        "url":  "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_windows_arm64.exe.zip",
+                                        "published_sha256":  "d53b5b4c1d1e4f242d490a98a0da1b3579628e4d6f98a052542599862a96b10f",
+                                        "local_sha256":  "d53b5b4c1d1e4f242d490a98a0da1b3579628e4d6f98a052542599862a96b10f"
+                                    },
+                                    {
+                                        "url":  "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz",
+                                        "published_sha256":  "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8",
+                                        "local_sha256":  "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8"
+                                    }
+                                ],
+                  "version_output":  "4.6.3.stable.official.7d41c59c4",
+                  "architecture":  "Windows ARM64",
+                  "edition":  "Standard",
+                  "script_language":  "GDScript",
+                  "renderer_configuration":  "Compatibility, default Windows OpenGL driver selection",
+                  "release_template_sha256":  "7f256fa92c8f2731b8a7f36bc4912b717277a859f2c626ab65b502f68a68a3d4",
+                  "verification":  "Official archives acquired and verified by Kimi. CTRL-NATIVE rehashed both local archives and matched the installed release template to the extracted file.",
+                  "benchmarks":  {
+                                     "headless_editor":  {
+                                                             "wall_ms":  740.003,
+                                                             "working_set_samples":  20,
+                                                             "mean_working_set_bytes":  81099776,
+                                                             "peak_sampled_working_set_bytes":  127528960,
+                                                             "exit_code":  0,
+                                                             "method":  "PowerShell Stopwatch from launch to exit, native editor with --headless --fixed-fps 60, Process.WorkingSet64 sampled with a 20 ms wait between polls."
+                                                         },
+                                     "signed_editor_rendered": {
+                                       "source": "Kimi's independent pre-refinement run in the signed Godot 4.6.3 ARM64 editor",
+                                       "path": "game/.runtime/native/evidence/editor-smoke",
+                                       "report": "game/.runtime/native/evidence/editor-smoke/route.json",
+                                       "checks_passed": 22,
+                                       "screenshots": 5,
+                                       "width": 1280,
+                                       "height": 720,
+                                       "renderer": "opengl3",
+                                       "samples": 1164,
+                                       "mean_frame_interval_ms": 16.6410756013746,
+                                       "p95_frame_interval_ms": 16.852,
+                                       "engine_to_first_draw_ms": 1837.437,
+                                       "post_fix_status": "GUI command rejected before launch"
+                                     },
+                                     "exported_rendered_game":  null
+                                 }
+              },
+    "historical_browser":  {
+                               "renderer":  "Original software rasterizer in render.js",
+                               "node":  {
+                                            "version":  "24.21.0",
+                                            "architecture":  "Windows ARM64",
+                                            "official_url":  "https://nodejs.org/dist/v24.21.0/win-arm64/node.exe",
+                                            "license":  "MIT with bundled third-party notices",
+                                            "license_url":  "https://github.com/nodejs/node/blob/v24.21.0/LICENSE",
+                                            "installed_executable_sha256":  "dff59da18b6ffe1bf1ca99e1d2af4906080c481740619f5b5098c0fca28bd9b7"
+                                        },
+                               "chrome":  {
+                                              "version":  "158.0.8127.108",
+                                              "architecture":  "Windows ARM64, PE machine 0xAA64",
+                                              "official_url":  "https://www.google.com/chrome/",
+                                              "license":  "Google Chrome Terms of Service with Chromium and third-party notices",
+                                              "license_url":  "https://www.google.com/chrome/terms/",
+                                              "installed_executable_sha256":  "b22e9161118f5bd3048d468fb6241f743b117a2dfaa386058c4655a4d52e15dc",
+                                              "redistributed":  false
+                                          }
+                           }
+}

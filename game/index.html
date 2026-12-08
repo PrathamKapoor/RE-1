@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay Annex | Controller test</title>
+<style>
+  :root { color-scheme: dark; font: 15px "Segoe UI", sans-serif; background: #0d181d; color: #e4eeea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1440px; margin: auto; padding: clamp(12px, 2vw, 30px); }
+  header, footer, .readout { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  header { border-block-end: 1px solid #40565b; padding-block-end: 9px; margin-block-end: 12px; }
+  h1 { margin: 0; font-size: clamp(22px, 3.2vw, 38px); font-weight: 650; letter-spacing: -.045em; }
+  header span, footer { color: #bad0cb; }
+  #stage { position: relative; overflow: hidden; border: 1px solid #43575c; background: #14252c; }
+  canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 110px #0e1d2460; }
+  #overlay.hit { box-shadow: inset 0 0 100px 25px #b74438a0; }
+  .readout { position: absolute; inset: 12px 14px auto; font: 600 15px Consolas, monospace; }
+  .readout span, #prompt, #diagnostics, #objective { background: #0c181ced; border: 1px solid #587277; padding: 5px 9px; }
+  #prompt { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); white-space: nowrap; }
+  #reticle { position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; transform: translate(-50%,-50%);
+    border: 1px solid #e7fff9; border-radius: 50%; box-shadow: 0 0 0 1px #15313b; }
+  #reticle.aim { width: 13px; height: 13px; background: #f8c37e38; border-color: #fff6ce; }
+  #reticle.shot { background: #ffd353; box-shadow: 0 0 9px 4px #ffdb58aa; }
+  #diagnostics, #objective { position: absolute; left: 14px; margin: 0; font: 12px Consolas, monospace; white-space: pre-wrap; }
+  #diagnostics { bottom: 42px; }
+  #objective { bottom: 12px; }
+  #gate { position: absolute; inset: 0; display: grid; align-items: end; justify-items: start;
+    padding: min(4%, 36px); background: linear-gradient(90deg, #0b151cb0, transparent 72%); }
+  #gate article { width: min(100%, 365px); background: #10212cf5; border-left: 4px solid #e7ad66; padding: 16px 18px; }
+  #gate h2 { margin: 0; font-size: clamp(16px, 2.5vw, 26px); }
+  #gate p { margin: 6px 0 14px; color: #bed2d1; }
+  button { background: #e7ad66; border: 0; padding: 7px 13px; font: 700 14px "Segoe UI", sans-serif;
+    color: #162429; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #98ede0; outline-offset: 4px; }
+  footer { padding-block: 10px; font-size: 13px; }
+  details { border-block-start: 1px solid #40565b; padding-block: 10px; }
+  summary { cursor: pointer; color: #c8e6df; }
+  .options { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-block: 10px 3px; }
+  label { display: grid; grid-template-columns: 7em 9em 3.8em; gap: 6px; align-items: center; }
+  input { width: 100%; accent-color: #e7ad66; }
+  [hidden] { display: none !important; }
+</style>
+<main>
+  <header><h1>Relay Annex</h1><span>Third-person controller test · procedural placeholders</span></header>
+  <section id="stage" aria-label="Indoor controller test">
+    <canvas id="surface" width="480" height="270">A browser with Canvas 2D is required.</canvas>
+    <div id="overlay">
+      <div class="readout"><span id="health"></span><span id="ammo"></span></div>
+      <div id="reticle" aria-hidden="true"></div>
+      <div id="prompt" hidden></div>
+      <pre id="diagnostics" hidden></pre>
+      <div id="objective"></div>
+    </div>
+    <div id="gate">
+      <article>
+        <h2 id="gate-heading">Enter the annex</h2>
+        <p id="gate-help">Open the hall shutter and climb to the drone room.</p>
+        <button id="start" type="button">Capture mouse and start</button>
+      </article>
+    </div>
+  </section>
+  <footer><span><b>WASD</b> Move · <b>Shift</b> Run · <b>Mouse</b> Look · <b>RMB</b> Aim · <b>LMB</b> Fire</span>
+    <span><b>E</b> Interact · <b>R</b> Reset · <b>Esc</b> Release mouse · <b>F2</b> Diagnostics</span></footer>
+  <details>
+    <summary>Mouse and field of view settings</summary>
+    <div class="options">
+      <label>Mouse sensitivity <input id="sensitivity" type="range" min=".0005" max=".008" value=".0025" step=".0001">
+        <output id="sensitivity-value" for="sensitivity"></output></label>
+      <label>Walk FOV <input id="hip-fov" type="range" min="50" max="92" value="66">
+        <output id="hip-fov-value" for="hip-fov"></output></label>
+      <label>Aim FOV <input id="aim-fov" type="range" min="26" max="58" value="42">
+        <output id="aim-fov-value" for="aim-fov"></output></label>
+    </div>
+  </details>
+</main>
+<script src="gameplay.js"></script>
+<script src="level.js"></script>
+<script src="render.js"></script>
+<script src="browser.js"></script>
+</html>
