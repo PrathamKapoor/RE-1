@@ -9,10 +9,11 @@ var room_label: Label
 var resources: Label
 var objective: Label
 var prompt: Label
+var title := "SIGNAL STATION"
 
 func _ready() -> void:
 	var top := panel(Vector2(24, 22), Vector2(336, 114))
-	line(top, "SIGNAL STATION", Vector2(15, 10), 16, ACCENT)
+	line(top, title, Vector2(15, 10), 16, ACCENT)
 	room_label = line(top, "", Vector2(15, 31), 30, LIGHT)
 	resources = line(top, "", Vector2(16, 70), 16, LIGHT)
 	var bottom := panel(Vector2(24, 591), Vector2(1232, 105))
@@ -52,21 +53,23 @@ func line(parent: Control, value: String, at: Vector2, font_size: int, tint: Col
 	return label
 
 func refresh(state: State, notice: String, target: String) -> void:
-	room_label.text = Layout.ROOMS[state.room].title
+	room_label.text = state.layout.ROOMS[state.room].title
 	resources.text = "HP %d   ·   Charges %d/%d\nPack %d/%d   ·   Fuse %d   Med %d   Packs %d" % [
 		state.health, state.ammo, State.MAX_AMMO, state.inventory.size(), State.SLOTS,
 		state.inventory.get("fuse", 0), state.inventory.get("medkit", 0), state.inventory.get("ammo_pack", 0)]
-	if state.health == 0:
-		objective.text = "Operator down  /  F9 load checkpoint or R reset run"
-	elif state.completed:
-		objective.text = "Beacon transmitting  /  Route complete"
-	elif state.powered:
-		objective.text = "Open the signal gate in Stores and activate the beacon."
-	elif state.inventory.has("fuse"):
-		objective.text = "Return to Intake and install the fuse in the relay."
-	else:
-		objective.text = "Find a ceramic fuse in Stores."
+	objective.text = objective_for(state)
 	var interaction := "E  " + target if not target.is_empty() else ""
 	prompt.text = interaction if notice.is_empty() else notice
 	if not interaction.is_empty() and not notice.is_empty():
 		prompt.text += "    /    " + interaction
+
+func objective_for(state: State) -> String:
+	if state.health == 0:
+		return "Operator down  /  F9 load checkpoint or R reset run"
+	elif state.completed:
+		return "Beacon transmitting  /  Route complete"
+	elif state.powered:
+		return "Open the signal gate in Stores and activate the beacon."
+	elif state.inventory.has("fuse"):
+		return "Return to Intake and install the fuse in the relay."
+	return "Find a ceramic fuse in Stores."

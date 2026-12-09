@@ -78,11 +78,7 @@ func _physics_process(delta: float) -> void:
 		hud.refresh(state, "Paused  /  Esc to resume", "")
 		return
 	notice_left = maxf(0, notice_left - delta)
-	var destination := Layout.room_at(player.position.z)
-	if destination != state.room and not state.enter(destination):
-		player.position = state.position
-		player.velocity = Vector3.ZERO
-	var valid_pose := state.set_pose(player.position, player.yaw, player.pitch)
+	var valid_pose := sync_pose()
 	tick_hazard(delta)
 	state.set_vitals(player.health, player.ammo)
 	var target := interaction_target()
@@ -90,6 +86,13 @@ func _physics_process(delta: float) -> void:
 		run_command(pending.pop_front(), target, valid_pose)
 		target = interaction_target()
 	hud.refresh(state, notice if notice_left > 0 else "", target.get("label", ""))
+
+func sync_pose() -> bool:
+	var destination := Layout.room_at(player.position.z)
+	if destination != state.room and not state.enter(destination):
+		player.position = state.position
+		player.velocity = Vector3.ZERO
+	return state.set_pose(player.position, player.yaw, player.pitch)
 
 func tick_hazard(delta: float) -> void:
 	if state.room != "signal" or absf(player.position.z - Layout.HAZARD_Z) >= 0.48:

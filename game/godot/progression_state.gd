@@ -17,13 +17,15 @@ var acquired: Dictionary
 var doors: Dictionary
 var powered: bool
 var completed: bool
+var layout
 
-func _init() -> void:
+func _init(room_layout = Layout) -> void:
+	layout = room_layout
 	reset()
 
 func reset() -> void:
-	room = "intake"
-	position = Layout.START
+	room = layout.START_ROOM
+	position = layout.START
 	yaw = 0.0
 	pitch = 0.0
 	health = MAX_HEALTH
@@ -31,37 +33,53 @@ func reset() -> void:
 	inventory = {}
 	acquired = {}
 	doors = {}
-	for id: String in Layout.DOORS:
+	for id: String in layout.DOORS:
 		doors[id] = false
 	powered = false
 	completed = false
 
 func open_door(id: String) -> bool:
-	var door: Dictionary = Layout.DOORS.get(id, {})
+	var door: Dictionary = layout.DOORS.get(id, {})
 	if health == 0 or door.is_empty() or room not in door.rooms or doors[id] or (door.needs_power and not powered):
 		return false
 	doors[id] = true
 	return true
 
 func enter(destination: String) -> bool:
+	# Signal Station's state-only entry API retains its room-center placement.
 	if health == 0 or room == destination:
 		return false
-	for id: String in Layout.DOORS:
-		var ends: Array = Layout.DOORS[id].rooms
+	for id: String in layout.DOORS:
+		var door: Dictionary = layout.DOORS[id]
+		var ends: Array = door.rooms
 		if doors[id] and room in ends and destination in ends:
+			if not door.has("z"):
+				return false
 			room = destination
-			var bounds: Dictionary = Layout.ROOMS[room]
+			var bounds: Dictionary = layout.ROOMS[room]
 			position = Vector3(0, position.y, (bounds.near + bounds.far) * 0.5)
 			return true
 	return false
 
+func cross_doorway(at: Vector3, heading: float, tilt: float) -> bool:
+	var destination: String = layout.room_at_position(at)
+	if health == 0 or destination == room or not valid_pose(at, heading, tilt):
+		return false
+	for id: String in layout.DOORS:
+		var door: Dictionary = layout.DOORS[id]
+		var ends: Array = door.rooms
+		if door.has("at") and doors[id] and room in ends and destination in ends and layout.crosses_portal(id, position, at):
+			room = destination
+			return set_pose(at, heading, tilt)
+	return false
+
 func take(id: String) -> bool:
-	var pickup: Dictionary = Layout.PICKUPS.get(id, {})
+	var pickup: Dictionary = layout.PICKUPS.get(id, {})
 	if health == 0 or pickup.is_empty() or pickup.room != room or acquired.has(id):
 		return false
 	var item: String = pickup.item
 	var count: int = inventory.get(item, 0)
-	if count >= Layout.ITEMS[item].stack or (count == 0 and inventory.size() >= SLOTS):
+	if count >= layout.ITEMS[item].stack or (count == 0 and inventory.size() >= SLOTS):
 		return false
 	inventory[item] = count + 1
 	acquired[id] = true
@@ -91,14 +109,14 @@ func use_item(item: String) -> bool:
 	return true
 
 func install_fuse() -> bool:
-	if health == 0 or room != "intake" or powered or not inventory.has("fuse"):
+	if health == 0 or room != layout.RELAY_ROOM or powered or not inventory.has("fuse"):
 		return false
 	_consume("fuse")
 	powered = true
 	return true
 
 func activate_beacon() -> bool:
-	if health == 0 or room != "signal" or not powered or not doors.signal_gate or completed:
+	if health == 0 or room != layout.BEACON_ROOM or not powered or not doors.get("signal_gate", false) or completed:
 		return false
 	completed = true
 	return true
@@ -110,26 +128,27 @@ func set_vitals(hp: int, charges: int) -> bool:
 	ammo = charges
 	return true
 
-func set_pose(at: Vector3, heading: float, tilt: float) -> bool:
+func valid_pose(at: Vector3, heading: float, tilt: float) -> bool:
 	if not at.is_finite() or not is_finite(heading) or not is_finite(tilt):
 		return false
-	if absf(at.x) > 3.63 or at.y < -0.03 or at.y > 0.15 or at.z < -19.63 or at.z > 3.63:
+	return absf(heading) <= PI and absf(tilt) <= 1.25 and layout.valid_position(at, doors)
+
+func set_pose(at: Vector3, heading: float, tilt: float) -> bool:
+	if not valid_pose(at, heading, tilt) or layout.room_at_position(at) != room:
 		return false
-	if Layout.room_at(at.z) != room or absf(heading) > PI or absf(tilt) > 1.25:
-		return false
-	for id: String in Layout.DOORS:
-		if absf(at.z - Layout.DOORS[id].z) < 0.40 and (not doors[id] or absf(at.x) > 0.92):
-			return false
 	position = at
 	yaw = heading
 	pitch = tilt
 	return true
 
 func snapshot() -> Dictionary:
-	return {"version": VERSION, "room": room, "position": [position.x, position.y, position.z],
+	var data := {"version": VERSION, "room": room, "position": [position.x, position.y, position.z],
 		"yaw": yaw, "pitch": pitch, "health": health, "ammo": ammo,
 		"inventory": inventory.duplicate(), "acquired": acquired.duplicate(), "doors": doors.duplicate(),
 		"powered": powered, "completed": completed}
+	if not layout.SAVE_LAYOUT.is_empty():
+		data["layout"] = layout.SAVE_LAYOUT
+	return data
 
 static func number(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value))
@@ -138,7 +157,7 @@ static func whole(value: Variant, minimum: int, maximum: int) -> bool:
 	return number(value) and value >= minimum and value <= maximum and floor(value) == value
 
 func restore(data: Dictionary) -> bool:
-	var candidate := new()
+	var candidate := new(layout)
 	if not candidate._read_snapshot(data):
 		return false
 	room = candidate.room
@@ -158,7 +177,7 @@ func restore(data: Dictionary) -> bool:
 func _read_snapshot(data: Dictionary) -> bool:
 	if not whole(data.get("version"), VERSION, VERSION) or not whole(data.get("health"), 1, MAX_HEALTH) or not whole(data.get("ammo"), 0, MAX_AMMO):
 		return false
-	if not data.get("room") is String or not Layout.ROOMS.has(data.room):
+	if data.get("layout", "") != layout.SAVE_LAYOUT or not data.get("room") is String or not layout.ROOMS.has(data.room):
 		return false
 	if not data.get("powered") is bool or not data.get("completed") is bool:
 		return false
@@ -174,21 +193,19 @@ func _read_snapshot(data: Dictionary) -> bool:
 		if not data.doors.get(id) is bool:
 			return false
 		doors[id] = data.doors[id]
-	if room != "intake" and not doors.stores_gate:
-		return false
-	if ((room == "signal" or completed) and not doors.signal_gate) or (doors.signal_gate and not powered):
+	if not layout.valid_progress(data, doors):
 		return false
 	var collected := {}
 	for id: Variant in data.acquired:
-		if not Layout.PICKUPS.has(id) or not data.acquired[id] is bool or not data.acquired[id]:
+		if not layout.PICKUPS.has(id) or not data.acquired[id] is bool or not data.acquired[id]:
 			return false
-		if Layout.PICKUPS[id].room != "intake" and not doors.stores_gate:
+		if not layout.pickup_reachable(id, doors):
 			return false
-		var item: String = Layout.PICKUPS[id].item
+		var item: String = layout.PICKUPS[id].item
 		collected[item] = collected.get(item, 0) + 1
 		acquired[id] = true
 	for item: Variant in data.inventory:
-		if not Layout.ITEMS.has(item) or not whole(data.inventory[item], 1, Layout.ITEMS[item].stack):
+		if not layout.ITEMS.has(item) or not whole(data.inventory[item], 1, layout.ITEMS[item].stack):
 			return false
 		if data.inventory[item] > collected.get(item, 0):
 			return false
@@ -198,4 +215,5 @@ func _read_snapshot(data: Dictionary) -> bool:
 	var point: Variant = data.get("position")
 	if not point is Array or point.size() != 3 or not point.all(number) or not number(data.get("yaw")) or not number(data.get("pitch")):
 		return false
-	return set_pose(Vector3(point[0], point[1], point[2]), data.yaw, data.pitch) and set_vitals(int(data.health), int(data.ammo))
+	var at := Vector3(point[0], point[1], point[2])
+	return set_pose(at, data.yaw, data.pitch) and layout.valid_checkpoint_pose(at) and set_vitals(int(data.health), int(data.ammo))

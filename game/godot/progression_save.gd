@@ -7,15 +7,15 @@ const REVISION_LENGTH := 58
 
 static func write(state: State) -> Error:
 	var data := state.snapshot()
-	if not State.new().restore(data):
+	if not State.new(state.layout).restore(data):
 		return ERR_INVALID_DATA
-	var directory := ProjectSettings.globalize_path(DIRECTORY)
-	if DirAccess.open("user://").is_link("progression"):
+	var directory := ProjectSettings.globalize_path(save_directory(state))
+	if DirAccess.open("user://").is_link(state.layout.SAVE_DIRECTORY):
 		return ERR_UNAUTHORIZED
 	var error := DirAccess.make_dir_recursive_absolute(directory)
 	if error != OK:
 		return error
-	var latest := latest_path().get_file()
+	var latest := latest_path(state).get_file()
 	var previous := latest.substr(0, 20).to_int()
 	var generation := maxi(int(Time.get_unix_time_from_system() * 1000000), previous + 1)
 	var filename := "%020d-%s" % [generation, Crypto.new().generate_random_bytes(16).hex_encode()]
@@ -38,12 +38,12 @@ static func write(state: State) -> Error:
 	return error
 
 static func load_into(state: State) -> Error:
-	if DirAccess.open("user://").is_link("progression"):
+	if DirAccess.open("user://").is_link(state.layout.SAVE_DIRECTORY):
 		return ERR_UNAUTHORIZED
-	var path := latest_path()
+	var path := latest_path(state)
 	if path.is_empty():
 		return ERR_FILE_NOT_FOUND
-	if DirAccess.open(DIRECTORY).is_link(path.get_file()):
+	if DirAccess.open(save_directory(state)).is_link(path.get_file()):
 		return ERR_UNAUTHORIZED
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
@@ -58,8 +58,12 @@ static func load_into(state: State) -> Error:
 		return ERR_FILE_UNRECOGNIZED
 	return OK if state.restore(parser.data) else ERR_FILE_CORRUPT
 
-static func latest_path() -> String:
-	var directory := DirAccess.open(DIRECTORY)
+static func save_directory(state: State) -> String:
+	return "user://".path_join(state.layout.SAVE_DIRECTORY)
+
+static func latest_path(state: State = null) -> String:
+	var path := DIRECTORY if state == null else save_directory(state)
+	var directory := DirAccess.open(path)
 	if directory == null:
 		return ""
 	var files := directory.get_files()
@@ -67,5 +71,5 @@ static func latest_path() -> String:
 		var filename := files[index]
 		if filename.length() == REVISION_LENGTH and filename.ends_with(".json") and filename[20] == "-" \
 				and filename.substr(0, 20).is_valid_int() and filename.substr(21, 32).is_valid_hex_number():
-			return DIRECTORY.path_join(filename)
+			return path.path_join(filename)
 	return ""

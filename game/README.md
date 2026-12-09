@@ -45,6 +45,19 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/progression.p
 
 The integrated route passed 35 state checks, 5 fresh-process checks, 15 headless controller checks and 20 rendered checks, with seven screenshots. At 1280×720 it measured 963.444 ms first draw, 16.665 ms mean and 16.738 ms p95 over 1,018 post-warm-up intervals. Input was Godot-injected; physical OS input is unmeasured for this slice. [Progression result](../runs/PROG-001/result.json)
 
+## Reconstructed progression slice
+
+`reconstruction_progression.tscn` combines the corrected GLB/collision with the progression systems. A fuse-and-relay puzzle unlocks a continuous west–east doorway; inventory, acquired items, door/puzzle state, pose and vitals persist in immutable checkpoints. A fresh Godot process restores the east checkpoint and rejects corrupt, incompatible or inconsistent saves without mutating live state.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/reconstruction_progression.ps1 test
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/reconstruction_progression.ps1 render
+# Interactive:
+& $editor --path game/godot res://reconstruction_progression.tscn -- --reconstruction $fixture
+```
+
+The integrated slice passed all 81 legacy checks and 22 new integration checks. Its rendered route measured 1.204 s first draw and 16.738 ms p95 over 370 samples at 1280×720. Input was Godot-injected; physical OS input is unverified for this slice. [Unified result](../runs/UNIFY-001/result.json)
+
 ## Historical browser prototype
 Relay Annex is an original third-person controller test with two rooms, a working shutter, a narrow hall, six steps, a drone and two pickups. All models and scenery are procedural placeholder boxes. The offline build uses Canvas 2D for presentation and requires a desktop browser with Pointer Lock.
 

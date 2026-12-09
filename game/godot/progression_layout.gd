@@ -1,6 +1,11 @@
 extends RefCounted
 
 const START := Vector3(0, 0.02, 1.8)
+const START_ROOM := "intake"
+const RELAY_ROOM := "intake"
+const BEACON_ROOM := "signal"
+const SAVE_DIRECTORY := "progression"
+const SAVE_LAYOUT := ""
 const ROOMS := {
 	"intake": {"title": "Intake", "near": 4.0, "far": -4.0, "accent": Color("#64cbd4")},
 	"stores": {"title": "Stores", "near": -4.0, "far": -12.0, "accent": Color("#f5b265")},
@@ -32,3 +37,26 @@ static func room_at(z: float) -> String:
 		if z <= room.near and z > room.far:
 			return id
 	return ""
+
+static func room_at_position(at: Vector3) -> String:
+	return room_at(at.z)
+
+static func valid_position(at: Vector3, doors: Dictionary) -> bool:
+	if absf(at.x) > 3.63 or at.y < -0.03 or at.y > 0.15 or at.z < -19.63 or at.z > 3.63:
+		return false
+	for id: String in DOORS:
+		if absf(at.z - DOORS[id].z) < 0.40 and (not doors[id] or absf(at.x) > 0.92):
+			return false
+	return true
+
+static func valid_progress(data: Dictionary, doors: Dictionary) -> bool:
+	if data.room != "intake" and not doors.stores_gate:
+		return false
+	return not (((data.room == "signal" or data.completed) and not doors.signal_gate)
+		or (doors.signal_gate and not data.powered))
+
+static func pickup_reachable(id: String, doors: Dictionary) -> bool:
+	return PICKUPS[id].room == "intake" or doors.stores_gate
+
+static func valid_checkpoint_pose(_at: Vector3) -> bool:
+	return true
