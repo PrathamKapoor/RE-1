@@ -11,13 +11,13 @@ Run from the repository root (`C:\Pratham\RE-1\agent-bootstrap\worktrees\gemini`
 python -m unittest discover -s reconstruction/tests -v
 
 # Run the full clean-depth experiment (writes views, atlas, GLB, collision, metrics)
-python -m reconstruction.cli run --output-dir runs/recon_demo --width 320 --height 240 --voxel-size 0.10 --run-blender
+python -m reconstruction.cli run --output-dir runs/recon_visual --width 320 --height 240 --voxel-size 0.10 --run-blender
 
 # Run a noisy-depth sensitivity experiment (2 cm Gaussian depth noise)
-python -m reconstruction.cli run --output-dir runs/recon_noisy --width 320 --height 240 --voxel-size 0.10 --noise-std 0.02 --seed 42
+python -m reconstruction.cli run --output-dir runs/recon_visual_noisy --width 320 --height 240 --voxel-size 0.10 --noise-std 0.02 --seed 42
 
 # Validate an exported GLB binary independently
-python -m reconstruction.cli validate --glb runs/recon_demo/reconstructed_scene.glb
+python -m reconstruction.cli validate --glb runs/recon_visual/reconstructed_scene.glb
 ```
 
 Expected error cases (all exit non-zero cleanly):
@@ -42,26 +42,29 @@ python -m reconstruction.cli validate --glb runs/missing.glb
 
 ## Observed reconstruction accuracy
 
-Measured against ground truth on `synthetic_indoor_stair_door_v1` at `320x240`, `voxel_size=0.10 m`:
+Measured against ground truth on `synthetic_indoor_stair_door_v1` at `320x240`, `voxel_size=0.10 m` after the RECON-VISUAL-001 topology, collision and atlas corrections:
 
 | Stage | Metric | Clean depth (`noise=0.0 m`) | Noisy depth (`noise=0.02 m`) |
 |---|---|---:|---:|
-| Runtime | End-to-end elapsed time | 6.688 s | 7.893 s |
+| Runtime | End-to-end elapsed time | 7.684 s | 9.068 s |
 | Camera calibration (`0.25 px` noise) | Mean reprojection RMSE / center error | 0.192 px / 0.0114 m | 0.192 px / 0.0114 m |
 | Plane extraction | GT plane recall / normal / offset err | 9/9 (100%) / 0.016 deg / 0.0010 m | 8/9 (88.9%) / 0.357 deg / 0.0141 m |
 | Multi-view sparse triangulation | Verified matches / median 3D error | 145 / 0.0628 m | 145 / 0.0628 m |
-| Depth TSDF mesh | Recon-to-GT mean / median / RMSE | 0.0283 m / 0.0206 m / 0.0341 m | 0.0317 m / 0.0237 m / 0.0378 m |
-| Collision generation | Interior solid IoU / free-space IoU | 0.8557 / 0.9874 | 0.8499 / 0.9869 |
+| Depth TSDF mesh | Recon-to-GT mean / median / RMSE | 0.0269 m / 0.0195 m / 0.0342 m | 0.0278 m / 0.0202 m / 0.0345 m |
+| Collision generation | Interior solid IoU / free-space IoU | 0.8603 / 0.9879 | 0.8694 / 0.9888 |
 | Semantics | Doorway traversable / stairs detected | True / 5 of 5 | True / 5 of 5 |
-| Texture projection | Covered texel ratio / PSNR | 0.9810 / 37.60 dB | 0.9626 / 37.02 dB |
-| GLB validation | Valid glTF 2.0 / triangles / size | True / 24,144 / 2.37 MB | True / 25,000 / 2.46 MB |
+| Texture projection | UV charts / PSNR | 252 / 39.49 dB | 453 / 39.33 dB |
+| GLB validation | Valid glTF 2.0 / triangles / size | True / 28,700 / 2.65 MB | True / 26,090 / 2.47 MB |
+
+The connected-mesh correction reduced clean welded boundary edges from 48,214 of 60,323 (79.93%) to 798 of 43,449 (1.84%), with zero duplicate/zero-area triangles and zero non-manifold edges. Both previously missing support probes now hit mesh and collision; the sampled 2.36 cm doorway collision protrusion is eliminated. All 17 reconstruction tests and all 14/20 native adapter checks pass on the corrected artifact, and the original artifact remains accepted by the adapter's input-derived checks.
 
 ## Limitations from unseen surfaces
 
-- Across the 6 camera views, **74.35%** of sampled interior ground-truth surfaces are directly observed, leaving **25.65%** unseen (narrow gap behind the landing `[5.8, 6.0]`, occluded outer faces behind the stairs/plinth, and upper ceiling corners).
-- On observed GT surfaces, mean distance to the reconstructed mesh is **0.0182 m**, whereas on unseen GT surfaces it rises to **0.5004 m** (bringing overall GT-to-recon mean distance to **0.1419 m**).
-- In the projected UV atlas, **1.90%** of interior surface texels (`8,277 / 434,592`) receive no unoccluded camera projection and are explicitly marked with a neutral fallback `[96, 88, 104]` rather than hallucinated.
-- Sparse multi-view correspondence triangulation (`0.0628 m` median, `0.4658 m` mean) exhibits periodic-texture epipolar aliasing outliers on repeating masonry/tile corners compared to dense TSDF depth fusion (`0.0206 m` median).
+- Across the 6 camera views, **74.35%** of sampled interior ground-truth surfaces are directly observed, leaving **25.65%** unseen. The narrow occluded gap behind the landing `[5.8, 6.0]` below 1.0 m remains open rather than being filled without evidence.
+- On observed GT surfaces, mean distance to the reconstructed mesh is **0.0177 m**, versus **0.2219 m** on unseen surfaces (overall **0.0701 m**). Evidence-conditioned plane completion covers the previously missing floor/ceiling regions without claiming full unseen-surface recovery.
+- **16.80%** of reconstructed atlas texels receive the explicit neutral fallback `[96, 88, 104]` rather than projected texture. This visibly labels unobserved floor/ceiling/wall patches and occluded corners.
+- **798** perimeter/occluded boundary edges remain, primarily behind the west plinth and unobserved corners. Under 2 cm depth noise, ceiling plane recall falls to 8/9 and automatic ceiling completion does not fire.
+- Sparse multi-view correspondence triangulation retains periodic-texture epipolar aliasing outliers; dense TSDF depth fusion remains the more accurate source for the exported mesh.
 
 ## Method status classification
 
@@ -72,9 +75,10 @@ Measured against ground truth on `synthetic_indoor_stair_door_v1` at `320x240`, 
   - Volumetric TSDF depth fusion (`clean` and `0.02 m` noisy depth) and zero-crossing mesh extraction.
   - Grounded-core collision box generation, doorway passability check, and 5-step stair height detection.
   - Occlusion-aware multi-view texture atlas projection and deep-validated binary glTF 2.0 (`.glb`) + `collision.json` export.
+  - Native Godot 4.6.3 ARM64 import, collision instantiation, doorway/stair traversal and camera clearance: 14 headless and 20 rendered adapter checks on the corrected artifact.
 - **Plausible but unmeasured**:
   - Integrating an external monocular depth estimator such as Depth Anything V2 Small (Apache 2.0 weights) on ARM64 via ONNX Runtime/PyTorch; not installed or benchmarked in this minimal environment. Note: larger Depth Anything V2 variants (`Base`, `Large`) carry **CC BY-NC 4.0** noncommercial weights and were not downloaded.
-  - Importing `reconstructed_scene.glb` and `collision.json` into Godot 4 ARM64 for runtime character controller verification.
+  - Independent visual acceptance by Nemotron; both provider attempts remain blocked by refusal/quota. Kimi visually inspected the corrected native renders.
 - **Unsupported / blocked on this host**:
   - **Live Blender execution**: Official portable Blender `4.5.17` Windows ARM64 was downloaded into ignored `.runtime/blender-4.5.17-windows-arm64/` and SHA-256 verified, and `reconstruction/blender_automation.py` is implemented and syntactically validated (`ast.parse`), but invoking `blender.exe` on this host terminates immediately with Windows NTSTATUS `0xC0E90002` (`STATUS_SYSTEM_INTEGRITY_POLICY_VIOLATION` — Application Control policy blocking unsigned bundled DLLs such as `python311.dll`, `BlendThumb.dll`, and `blender.shared/*.dll`).
   - **Proprietary Resident Evil assets**: Explicitly excluded and untouched per task constraints.

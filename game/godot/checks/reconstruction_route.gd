@@ -55,10 +55,16 @@ func run() -> void:
 	var mesh := meshes[0] as MeshInstance3D if not meshes.is_empty() else null
 	var material := mesh.get_active_material(0) as StandardMaterial3D if mesh != null else null
 	var atlas := material.albedo_texture if material != null else null
-	expect("textured GLB and UV import", atlas != null and atlas.get_size() == Vector2(880, 880)
-		and mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV].size() == 48288)
+	var vertices: Array = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] if mesh != null else []
+	var uvs: Array = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV] if mesh != null else []
+	expect("textured GLB and UV import", atlas != null and atlas.get_size().x > 0 and atlas.get_size().y > 0
+		and not vertices.is_empty() and uvs.size() == vertices.size())
 	var fixture := args.find("--reconstruction")
 	var atlas_path := args[fixture + 1].path_join("projected_atlas.png") if fixture >= 0 and fixture + 1 < args.size() else ""
+	var expected_collision_count := 0
+	var collision_payload = JSON.parse_string(FileAccess.get_file_as_string(atlas_path.get_base_dir().path_join("collision.json")))
+	if collision_payload is Dictionary and collision_payload.get("boxes") is Array:
+		expected_collision_count = collision_payload.boxes.size()
 	expect("embedded atlas pixel-matches standalone projection", atlas != null and atlas_matches(atlas, atlas_path))
 	if mesh != null:
 		# The independent visual triangles are query-only. Player and camera see JSON layer 1.
@@ -70,7 +76,8 @@ func run() -> void:
 	if rendered:
 		expect("1280x720 viewport", root.get_texture().get_size() == Vector2(1280, 720))
 	var floor_hit := ray(Vector3(2.5, 0.3, -2.68), Vector3(2.5, -0.2, -2.68), WORLD)
-	expect("402 JSON colliders and real floor contact", solid != null and solid.get_child_count() == 402
+	expect("all JSON colliders and real floor contact", solid != null and expected_collision_count > 0
+		and solid.get_child_count() == expected_collision_count
 		and floor_hit.get("collider") == solid and player.is_on_floor())
 	compare_surface("doorway floor", Vector3(2.65, 0.25, -2.68), Vector3(2.65, -0.2, -2.68), 0.08)
 	compare_surface("partition wall", Vector3(2.50, 1.25, -1.3), Vector3(3.02, 1.25, -1.3), 0.13)

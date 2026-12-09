@@ -42,6 +42,27 @@ class TextureAndGltfTest(unittest.TestCase):
             coll_data = json.loads(coll_path.read_text(encoding="utf-8"))
             self.assertEqual(len(coll_data["boxes"]), len(coll.boxes))
 
+    def test_atlas_uses_connected_charts_without_dark_gutter_bleed(self):
+        scene = build_synthetic_scene(width=240, height=180)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            views = render_scene_views(scene, tmp_path / "views", width=240, height=180)
+            recon = reconstruct_surface_from_depth(views, scene.room_bounds, voxel_size=0.10)
+            uvs, atlas_img, tex_metrics = project_textures_to_mesh(recon, views)
+
+            num_quads = recon.vertices.shape[0] // 4
+            # Connected chart packing should consolidate thousands of quads into far fewer UV islands.
+            self.assertIn("chart_count", tex_metrics)
+            self.assertLess(tex_metrics["chart_count"], num_quads // 10)
+            self.assertGreater(tex_metrics["unseen_texel_ratio"], 0.01)
+            self.assertGreater(tex_metrics["projected_psnr_db"], 34.0)
+
+            # Atlas must not contain unpadded dark [48, 48, 48] gutter background pixels.
+            arr = np.asarray(atlas_img)
+            dark48 = np.all(arr == 48, axis=-1)
+            self.assertEqual(int(np.sum(dark48)), 0)
+            self.assertTrue(np.all((uvs >= 0.0) & (uvs <= 1.0)))
+
     def test_validate_glb_rejects_corrupt_binary(self):
         with tempfile.TemporaryDirectory() as tmp:
             bad_path = Path(tmp) / "bad.glb"

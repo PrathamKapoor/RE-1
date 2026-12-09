@@ -125,11 +125,86 @@ def _fill_unseen_grounded_cores(recon: ReconstructedMesh, solid: np.ndarray) -> 
     return filled
 
 
+def _align_boxes_to_tsdf(
+    boxes: list[CollisionBox],
+    recon: ReconstructedMesh,
+    solid: np.ndarray,
+) -> list[CollisionBox]:
+    """Align exposed solid-to-free box faces with the TSDF zero-crossing surface."""
+    tsdf = recon.tsdf
+    free = (recon.weight > 0.0) & (tsdf > 0.0)
+    v = recon.voxel_size
+    gmin = recon.grid_min
+    nx, ny, nz = solid.shape
+    dims = (nx, ny, nz)
+    aligned: list[CollisionBox] = []
+
+    for box in boxes:
+        bounds_idx = [
+            (
+                int(round((box.min_pt[ax] - gmin[ax]) / v)),
+                int(round((box.max_pt[ax] - gmin[ax]) / v)),
+            )
+            for ax in range(3)
+        ]
+        new_min = list(box.min_pt)
+        new_max = list(box.max_pt)
+
+        for ax in range(3):
+            i_start, i_end = bounds_idx[ax]
+            if i_start > 0:
+                sl_s = [slice(bounds_idx[k][0], bounds_idx[k][1]) for k in range(3)]
+                sl_f = list(sl_s)
+                sl_s[ax] = i_start
+                sl_f[ax] = i_start - 1
+                # Never shift a face that shares an interior boundary with neighboring solid voxels.
+                if not np.any(solid[tuple(sl_f)]):
+                    m = solid[tuple(sl_s)] & free[tuple(sl_f)]
+                    if np.any(m) and float(np.mean(free[tuple(sl_f)])) >= 0.5:
+                        vs = tsdf[tuple(sl_s)][m].astype(np.float64)
+                        vf = tsdf[tuple(sl_f)][m].astype(np.float64)
+                        alpha = np.clip(vf / np.maximum(vf - vs, 1e-6), 0.02, 0.98)
+                        s_c = gmin[ax] + (i_start + 0.5) * v
+                        f_c = gmin[ax] + (i_start - 0.5) * v
+                        zc_med = float(np.median(f_c + alpha * (s_c - f_c)))
+                        if new_max[ax] - zc_med >= 0.25 * v:
+                            new_min[ax] = round(zc_med, 5)
+
+            if i_end < dims[ax]:
+                sl_s = [slice(bounds_idx[k][0], bounds_idx[k][1]) for k in range(3)]
+                sl_f = list(sl_s)
+                sl_s[ax] = i_end - 1
+                sl_f[ax] = i_end
+                if not np.any(solid[tuple(sl_f)]):
+                    m = solid[tuple(sl_s)] & free[tuple(sl_f)]
+                    if np.any(m) and float(np.mean(free[tuple(sl_f)])) >= 0.5:
+                        vs = tsdf[tuple(sl_s)][m].astype(np.float64)
+                        vf = tsdf[tuple(sl_f)][m].astype(np.float64)
+                        alpha = np.clip(vf / np.maximum(vf - vs, 1e-6), 0.02, 0.98)
+                        s_c = gmin[ax] + (i_end - 0.5) * v
+                        f_c = gmin[ax] + (i_end + 0.5) * v
+                        zc_med = float(np.median(f_c + alpha * (s_c - f_c)))
+                        if zc_med - new_min[ax] >= 0.25 * v:
+                            new_max[ax] = round(zc_med, 5)
+
+        aligned.append(
+            CollisionBox(
+                id=box.id,
+                min_pt=(float(new_min[0]), float(new_min[1]), float(new_min[2])),
+                max_pt=(float(new_max[0]), float(new_max[1]), float(new_max[2])),
+                role=box.role,
+                material=box.material,
+            )
+        )
+    return aligned
+
+
 def generate_collision_from_tsdf(recon: ReconstructedMesh) -> GeneratedCollision:
     """Generate merged AABB collision primitives and stair detections from TSDF."""
     solid = (recon.weight > 0.0) & (recon.tsdf <= 0.0)
     solid = _fill_unseen_grounded_cores(recon, solid)
     boxes = _greedy_merge_voxels(solid, recon.grid_min, recon.voxel_size)
+    boxes = _align_boxes_to_tsdf(boxes, recon, solid)
     stair_levels = _detect_stair_levels(recon)
     return GeneratedCollision(
         boxes=boxes,
