@@ -1,0 +1,38 @@
+{
+  "RECON-REVIEW": {
+    "competence": "visual_qa",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "PACKFIX-001": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "urgent",
+    "policy": "allowed"
+  },
+  "PACKFIX-REVIEW": {
+    "competence": "engineering",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "RESOURCE-001": {
+    "competence": "architecture",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "AUDIT-GEMINI": {
+    "competence": "review",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "BUILD-001": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  }
+}
