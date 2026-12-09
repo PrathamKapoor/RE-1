@@ -36,6 +36,9 @@ INTEGRATION_COMMITS = {
     "RECON-VISUAL-001": "afedd23bf64ae8fed33eb618d758650471b80066",
     "PROG-001": "d13d1ee143fb487de3503618f49c6c551c79e773",
     "UNIFY-001": "29f1aa1863ca49db72de1eb8376f9dbda78e5cc8",
+    "PACKFIX-001": "ae6e7cbc43034869f987c5481596142ebc9ec356",
+    "PACKFIX-VERIFY": "ae6e7cbc43034869f987c5481596142ebc9ec356",
+    "INPUT-PAUSE-001": "ae6e7cbc43034869f987c5481596142ebc9ec356",
 }
 
 DIRECT_TASK_IDS = {"ASSET-001", "BUILD-001", "CTRL-REVIEW", "VISQA-REVIEW", "VISQA-REVIEW-2", "VISQA-REVIEW-3"}
@@ -353,6 +356,9 @@ def main() -> None:
     for event in forward:
         if event.get("event") == "execution_finished":
             event.setdefault("verification", {"status": "unverified", "evidence": "Process completion is not task acceptance"})
+            integration = INTEGRATION_COMMITS.get(event.get("task_id"))
+            if integration:
+                event.setdefault("integration_commit", integration)
             records.append(event)
     apply_verifications(records, forward)
     pending = uninvoked_tasks(queue, records, DIRECT_TASK_IDS)
