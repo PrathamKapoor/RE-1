@@ -13,9 +13,25 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/native.ps1 ex
 
 The script stages the project, caches and build under ignored `game/.runtime/native/`. Pass `-Editor <path>` if the editor lives elsewhere. Run the staged project from the signed editor for interactive play. Escape opens sensitivity and FOV controls. Use the movement, aim, fire, interaction and reset keys in the table below.
 
-Kimi ran the rendered route in the signed editor. It drove the game with Godot input events and fixture positioning, and recorded five viewport screenshots, first-draw time and frame intervals. Windows Application Control blocked the earlier unsigned release before launch. The regenerated export and physical OS keyboard and mouse input remain unverified. [Native evidence and build hashes](../CTRL-REFINE-1.result.json)
+Kimi ran 26 headless and 26 rendered checks. Physical Windows scancode/mouse events also moved through the shutter, fired, reset and opened settings; evidence is under `runs/NATIVE-OS/evidence-console-scancode/`. The exact portable build passed the same 26 rendered checks. Windows Application Control still blocks the unsigned single-file export, so the working package uses unmodified signed Godot binaries and `RelayAnnex.pck` via `build/RelayAnnex/Play.cmd`. [Portable build evidence](../build/RelayAnnex/BUILD-INFO.json)
 
 The environment layout, collision builders and procedural art are in `facility.gd` and `placeholder.gd`. The player, drone, shutter, pickup and HUD each have their own script.
+
+## Reconstruction adapter (experimental)
+
+`reconstruction_environment.gd` imports the authorised synthetic GLB and its collision sidecar; `reconstruction_room.tscn` is a separate scene and does not replace Relay Annex. The controller's camera mesh mask and step-height support are opt-in. The adapter instantiated all 402 collision boxes and passed 14 headless plus 20 rendered checks, including a continuous doorway/stair route and camera clearance against both JSON collision and visible triangles.
+
+```powershell
+$editor = "C:/Pratham/RE-1/agent-bootstrap/state/engines/godot-4.6.3/editor/Godot_v4.6.3-stable_windows_arm64_console.exe"
+$fixture = "C:/Pratham/RE-1/agent-bootstrap/runs/recon_demo"
+$evidence = "C:/Pratham/RE-1/agent-bootstrap/runs/ENV-001/local-rendered"
+New-Item -ItemType Directory -Force $evidence | Out-Null
+& $editor --headless --path game/godot --fixed-fps 60 --quit-after 600 --script res://checks/reconstruction_route.gd -- --reconstruction $fixture --evidence $evidence
+& $editor --path game/godot --resolution 1280x720 --max-fps 120 --quit-after 2400 --script res://checks/reconstruction_route.gd -- --reconstruction $fixture --evidence $evidence
+# Interactive: & $editor --path game/godot res://reconstruction_room.tscn -- --reconstruction $fixture
+```
+
+This is not yet visually accepted for free exploration. Source coverage gaps and seams remain, one sampled doorway collision protrusion is 2.36 cm, and off-route floor support is missing in both mesh and collision. Nemotron's visual review is quota/refusal blocked. Physical OS input is unverified for this adapter. [Adapter result and limitations](../runs/ENV-001/result.json)
 
 ## Historical browser prototype
 Relay Annex is an original third-person controller test with two rooms, a working shutter, a narrow hall, six steps, a drone and two pickups. All models and scenery are procedural placeholder boxes. The offline build uses Canvas 2D for presentation and requires a desktop browser with Pointer Lock.

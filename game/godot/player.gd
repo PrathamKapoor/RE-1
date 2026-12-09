@@ -4,6 +4,10 @@ const Art = preload("res://placeholder.gd")
 const SHOT_INTERVAL := 0.21
 const WORLD := 1
 const DRONE := 4
+const CAPSULE_RADIUS := 0.29
+
+@export var step_height := 0.0
+@export_flags_3d_physics var camera_collision_mask := WORLD
 
 var health := 100
 var ammo := 8
@@ -29,7 +33,7 @@ func _ready() -> void:
 	floor_snap_length = 0.35
 	floor_constant_speed = true
 	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.29
+	capsule.radius = CAPSULE_RADIUS
 	capsule.height = 1.66
 	var shape := CollisionShape3D.new()
 	shape.shape = capsule
@@ -73,7 +77,7 @@ func update_camera_pose(delta: float) -> void:
 	sweep.shape = boom_shape
 	sweep.transform = Transform3D(Basis.IDENTITY, anchor)
 	sweep.motion = arm
-	sweep.collision_mask = WORLD
+	sweep.collision_mask = camera_collision_mask
 	var fractions := get_world_3d().direct_space_state.cast_motion(sweep)
 	var safe := maxf(0.0, fractions[0] - 0.015) if fractions[0] < 1.0 else 1.0
 	camera_fraction = minf(safe, lerpf(camera_fraction, safe, 1.0 - exp(-14.0 * delta)))
@@ -107,6 +111,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	velocity.y -= 18.0 * delta
+	if step_height > 0.0 and is_on_floor() and direction.length_squared() > 0.001:
+		try_step(direction * speed * delta)
 	move_and_slide()
 	if aiming or direction.length_squared() > 0.001:
 		var heading := yaw if aiming else atan2(-direction.x, -direction.z)
@@ -114,6 +120,27 @@ func _physics_process(delta: float) -> void:
 	update_camera_pose(delta)
 	if Input.is_action_pressed("fire") and shot_cooldown <= 0.0001:
 		fire()
+
+func try_step(motion: Vector3) -> void:
+	var start := global_transform
+	if not test_move(start, motion):
+		return
+	var lift := Vector3.UP * step_height
+	# Move the rounded foot far enough over the edge to find a walkable normal.
+	# Every segment is swept, including the extra horizontal step reach.
+	var advance := motion + motion.normalized() * (CAPSULE_RADIUS * 0.5)
+	if test_move(start, lift) or test_move(start.translated(lift), advance):
+		return
+	var raised := start.translated(lift + advance)
+	var down := KinematicCollision3D.new()
+	if not test_move(raised, -lift, down):
+		return
+	if down.get_normal().dot(Vector3.UP) < cos(floor_max_angle) or lift.y + down.get_travel().y < 0.02:
+		return
+	global_position = raised.origin + down.get_travel()
+	# The horizontal motion has already been swept and applied for this tick.
+	velocity.x = 0.0
+	velocity.z = 0.0
 
 func fire() -> void:
 	shot_cooldown = SHOT_INTERVAL
