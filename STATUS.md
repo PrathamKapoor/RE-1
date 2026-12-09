@@ -18,6 +18,8 @@ Original procedural placeholders and authorised synthetic reconstruction only; t
 | Reconstruction | 17/17 tests; corrected GLB/collision/atlas; boundary edges reduced from 79.93% to 1.84% | `reconstruction/`, `runs/recon_visual/`, `runs/recon_visual_noisy/` |
 | REA | Pinned 7.0.0 + OMP MCP; managed-static sample recovered two methods/two call edges | `state/rea/`, `samples/` |
 | Audio reuse | vgmstream r2168 decoded authorised SNGW/Ogg to 30.0 s mono PCM16 | `runs/ASSET-001/` |
+| Execution audit | 29 verified external invocations: 24 completed and 5 failed; 3 separate OMP-internal subagents; no simulated external agents | `EXECUTION_AUDIT.json`, `state/execution-ledger.jsonl` |
+| Resource governance | 11 scheduler tests + 8 ledger/audit tests passed; six allocation decisions preserved | `tools/resource_manager.py`, `HEXSEMBLY_RESOURCE_MANAGEMENT.md` |
 | Visual QA | 48/48 tests; independent reviewer verdict **pass** | `visual_qa/`, `runs/VISQA-REVIEW-3/result.json` |
 | Reconstruction adapter | 14 headless + 20 rendered checks on corrected artifact; all input-derived colliders and camera clearance | `game/godot/reconstruction_*`, `runs/recon_visual/main-rendered/` |
 | Signal Station progression | 35 state + 5 restart + 15 headless + 20 rendered checks; fresh-process save/load | `game/godot/progression*`, `runs/PROG-001/` |
@@ -30,6 +32,8 @@ Visual-QA checkpoint: `1fa23e6f3cdf35fd8b3f69740eac9bc96b139506`.
 Native adapter checkpoint: `46b5107b46245e6681ab26d30c2495038c585217`.
 Corrected reconstruction checkpoint: `afedd23bf64ae8fed33eb618d758650471b80066`.
 Progression checkpoint: `d13d1ee143fb487de3503618f49c6c551c79e773`.
+Execution/resource governance checkpoint: `92a7e25ff26b46bd8779cfa2d7a544c01f5b447d`.
+Execution audit snapshot: `ae36d94bac77ad8e0084e32ce184e09542dcde40`.
 
 ## Open gates
 
