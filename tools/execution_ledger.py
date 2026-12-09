@@ -349,6 +349,19 @@ def run_worker(*, task_id: str, runtime: str, worktree: str | Path, prompt: str,
         parsed = parse_opencode_log(stdout_path)
     after = git_snapshot(worktree)
     git = git_changes(before, after)
+    files = git.pop("files")
+    tracked = {str((worktree / item["path"]).resolve()) for item in files}
+    for raw_path in dict.fromkeys(parsed.get("tool_paths", [])):
+        path = Path(raw_path)
+        resolved = (path if path.is_absolute() else worktree / path).resolve()
+        if str(resolved) in tracked:
+            continue
+        tracked.add(str(resolved))
+        files.append({
+            "path": str(resolved), "change": "created_or_modified",
+            "evidence": "provider_tool_event", "sha256_after": _sha256(resolved),
+            "outside_worktree": not resolved.is_relative_to(worktree),
+        })
     status = "failed" if spawn_error or exit_code != 0 else "completed"
     if spawn_error and spawn_error.get("class") == "timeout":
         status = "timed_out"
@@ -362,7 +375,7 @@ def run_worker(*, task_id: str, runtime: str, worktree: str | Path, prompt: str,
         "provider_request_id": parsed.get("provider_request_id"),
         "token_usage": parsed.get("token_usage"),
         "token_usage_scope": parsed.get("token_usage_scope"),
-        "files": git.pop("files"), "git": git,
+        "files": files, "git": git,
         "evidence": {"stdout": str(stdout_path), "stderr": str(stderr_path)},
     }
     append_event(ledger_path, record)

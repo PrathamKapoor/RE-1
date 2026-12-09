@@ -1,10 +1,10 @@
 # Execution audit
 
-- Verified external invocations: **32**
-- Completed external processes: **26**
+- Verified external invocations: **35**
+- Completed external processes: **29**
 - Failed external processes: **6**
 - OMP-internal subagents: **3** (not counted as external coding runtimes)
-- Kimi integration commits: **19**
+- Kimi integration commits: **20**
 - Planned but uninvoked task IDs: **none**
 - Simulated external agents: **0**
 

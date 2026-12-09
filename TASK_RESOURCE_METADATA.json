@@ -29,6 +29,18 @@
     "urgency": "urgent",
     "policy": "allowed"
   },
+  "ORCH-REFINE-4": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "ORCH-REVIEW-5": {
+    "competence": "review",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
   "RESOURCE-001": {
     "competence": "architecture",
     "complexity": "advanced",

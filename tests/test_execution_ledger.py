@@ -120,6 +120,29 @@ class ExecutionLedgerTest(unittest.TestCase):
             self.assertIsNone(rows[2]["tokens"])
             self.assertEqual(rows[2]["token_usage"], {"input_tokens": 9, "output_tokens": 2})
 
+    def test_opencode_edit_outside_worktree_is_attributed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repo = root / "repo"
+            repo.mkdir()
+            outside = root / "STATUS.md"
+            child = (
+                "import json,pathlib; "
+                f"p=pathlib.Path({str(outside)!r}); p.write_text('changed'); "
+                "print(json.dumps({'type':'tool_use','part':{'tool':'edit','state':"
+                "{'status':'completed','input':{'path':" + repr(str(outside)) + "}}}}))"
+            )
+            result = run_worker(
+                task_id="TEST-OUTSIDE", runtime="nemotron", worktree=repo,
+                prompt="test", log_dir=root / "logs", ledger_path=root / "ledger.jsonl",
+                argv=[sys.executable, "-c", child], duration_budget=10,
+            )
+            self.assertEqual(result["exit_code"], 0)
+            record = next(item for item in result["files"] if item.get("outside_worktree"))
+            self.assertEqual(record["path"], str(outside.resolve()))
+            self.assertEqual(record["evidence"], "provider_tool_event")
+            self.assertIsNotNone(record["sha256_after"])
+
     def test_windows_commands_resolve_installed_cmd_shims(self):
         mapping = {
             "codex.cmd": "C:/Tools/codex.cmd",

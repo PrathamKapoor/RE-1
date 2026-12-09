@@ -333,6 +333,18 @@ def raw_forward_events(forward: list[dict], records: list[dict]) -> list[dict]:
     )]
 
 
+def apply_file_attributions(records: list[dict], forward: list[dict]) -> None:
+    for record in records:
+        paths = {item.get("path") for item in record.get("files", [])}
+        for event in forward:
+            if event.get("event") != "file_attribution" or event.get("invocation_id") != record["invocation_id"]:
+                continue
+            for item in event.get("files", []):
+                if item.get("path") not in paths:
+                    record.setdefault("files", []).append(item)
+                    paths.add(item.get("path"))
+
+
 def apply_verifications(records: list[dict], forward: list[dict]) -> None:
     latest = {event["invocation_id"]: event for event in forward
               if event.get("event") == "verification" and event.get("invocation_id")}
@@ -361,6 +373,7 @@ def main() -> None:
                 event.setdefault("integration_commit", integration)
             records.append(event)
     apply_verifications(records, forward)
+    apply_file_attributions(records, forward)
     pending = uninvoked_tasks(queue, records, DIRECT_TASK_IDS)
     generated = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     audit = {

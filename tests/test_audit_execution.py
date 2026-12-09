@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.audit_execution import apply_verifications, build_record, preserved_forward_events, raw_forward_events, uninvoked_tasks
+from tools.audit_execution import apply_file_attributions, apply_verifications, build_record, preserved_forward_events, raw_forward_events, uninvoked_tasks
 
 
 class AuditExecutionTest(unittest.TestCase):
@@ -69,6 +69,17 @@ class AuditExecutionTest(unittest.TestCase):
         ]
         raw = raw_forward_events(forward, records)
         self.assertEqual([row["event_id"] for row in raw], ["start", "verify", "allocation"])
+
+    def test_forward_file_attribution_merges_outside_worktree_edit(self):
+        records = [{"invocation_id": "NEW-1", "files": [{"path": "result.json"}]}]
+        forward = [{
+            "event": "file_attribution", "invocation_id": "NEW-1",
+            "files": [{"path": "STATUS.md", "outside_worktree": True}],
+        }]
+        apply_file_attributions(records, forward)
+        self.assertEqual(records[0]["files"], [
+            {"path": "result.json"}, {"path": "STATUS.md", "outside_worktree": True},
+        ])
 
     def test_forward_verification_replaces_unverified_process_status(self):
         records = [{"invocation_id": "NEW-1", "verification": {"status": "unverified"}}]

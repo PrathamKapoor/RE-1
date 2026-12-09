@@ -17,11 +17,12 @@ Original procedural placeholders and authorised synthetic reconstruction only; t
 | Portable performance | 1.008 s engine-to-first-draw; 16.636 ms mean; 16.845 ms p95 at 1280×720, 1,182 samples | `build/RelayAnnex-evidence/route.json` |
 | Browser reference prototype | 15/15 tests; real Chromium movement/camera/fire | `game/tests/`, live browser smoke |
 | Reconstruction | 17/17 tests; corrected GLB/collision/atlas; boundary edges reduced from 79.93% to 1.84% | `reconstruction/`, `runs/recon_visual/`, `runs/recon_visual_noisy/` |
+| Independent reconstruction review | Nemotron **pass** after five confirmed image reads; no concrete visible defects; unseen-surface limits retained | `worktrees/nemotron/RECON-REVIEW.json`, `runs/RECON-REVIEW-RETRY/result.json` |
 | REA | Pinned 7.0.0 + OMP MCP; managed-static sample recovered two methods/two call edges | `state/rea/`, `samples/` |
 | Audio reuse | vgmstream r2168 decoded authorised SNGW/Ogg to 30.0 s mono PCM16 | `runs/ASSET-001/` |
-| Execution audit | 32 verified external invocations: 26 completed and 6 failed; 3 separate OMP-internal subagents; no simulated external agents | `EXECUTION_AUDIT.json`, `state/execution-ledger.jsonl` |
-| Ledger integrity | 104 JSONL records; zero duplicate execution keys and zero exact duplicate rows after regeneration | `tools/audit_execution.py`, canonical ledger validation |
-| Resource governance | 22 scheduler/ledger/audit tests passed; allocation and verification decisions preserved | `tools/resource_manager.py`, `HEXSEMBLY_RESOURCE_MANAGEMENT.md` |
+| Execution audit | 35 verified external invocations: 29 completed and 6 failed; 3 separate OMP-internal subagents; no simulated external agents | `EXECUTION_AUDIT.json`, `state/execution-ledger.jsonl` |
+| Ledger integrity | Duplicate-free canonical regeneration, including explicit out-of-worktree provider file attribution | `tools/audit_execution.py`, canonical ledger validation |
+| Resource governance | 24 scheduler/ledger/audit tests passed; allocation and verification decisions preserved | `tools/resource_manager.py`, `HEXSEMBLY_RESOURCE_MANAGEMENT.md` |
 | Visual QA | 48/48 tests; independent reviewer verdict **pass** | `visual_qa/`, `runs/VISQA-REVIEW-3/result.json` |
 | Reconstruction adapter | 14 headless + 20 rendered checks on corrected artifact; all input-derived colliders and camera clearance | `game/godot/reconstruction_*`, `runs/recon_visual/main-rendered/` |
 | Signal Station progression | 35 state + 5 restart + 15 headless + 20 rendered checks; fresh-process save/load | `game/godot/progression*`, `runs/PROG-001/` |
@@ -41,12 +42,11 @@ Current acceptance/audit code checkpoint: `ae6e7cbc43034869f987c5481596142ebc9ec
 
 | Gate | Current state | Required next evidence |
 |---|---|---|
-| Orchestration automation | Three refinement rounds ended with remaining Codex findings. The experimental dispatcher is not accepted; the persistent manual queue, ledgered external wrapper and real smoke evidence remain | No automatic integration control without a new reviewed fix plan |
-| Independent reconstruction visual review | Corrected renders pass physics/import checks and Kimi inspection. Residual unseen-surface limits are documented. Nemotron's first review hit content safety; a bounded same-provider retry hit quota | Independent visual verdict when the assigned provider is available; do not circumvent refusals |
+| Orchestration automation | Fourth bounded refinement passed 84 join tests; Codex passed 153 snapshot tests but found four resolved, six partial and new R5-01. Automatic dispatcher integration is rejected; the persistent manual queue and ledgered external wrapper remain accepted | A new fail-closed plan must address `worktrees/orch-review/ORCH-REVIEW-5.result.json`; no uncontrolled refinement loop |
 | Single-file exported launcher | Windows Application Control blocks the unsigned Godot export before launch | An authorised trusted signing/execution environment; do not bypass policy. The portable signed-runtime build is physically accepted |
 | Blender automation | Application Control blocks bundled Blender DLLs | Runnable authorised host or signed/allowed Blender distribution |
 | RE1 installation provenance | Only directory metadata is verified | Owner/provenance and affected operation authorisations before target analysis or asset reuse |
 
 ## Next integration milestone
 
-Complete the independent reconstruction visual verdict when the assigned provider is available and review any future orchestration-automation fix plan against the preserved manual queue. Do not inspect Resident Evil binaries or assets until provenance and affected authorisations are explicit. The accepted technical build validates reusable gameplay only; it does not complete the owner's Spencer Mansion objective.
+The independent reconstruction verdict is complete and accepted. Automatic dispatch remains outside integration until a new fail-closed plan resolves the preserved Codex findings. Do not inspect Resident Evil binaries or assets until provenance and affected authorisations are explicit. The accepted technical build validates reusable gameplay only; it does not complete the owner's Spencer Mansion objective.
