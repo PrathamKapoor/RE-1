@@ -2,9 +2,11 @@
 
 ## Playable technical foundation
 
-**Run:** `build/RelayAnnex/Play.cmd`
+**Package:** `build/RelayAnnex/`
 
-Original procedural placeholders only; this is not the Spencer Mansion campaign. The portable package includes the unmodified signed Godot 4.6.3 ARM64 runtime and `RelayAnnex.pck`, with licence notices and hashes in `BUILD-INFO.json`.
+**Interactive warning:** every packed interactive scene currently hits a native Godot application-error dialog before input. Automated rendered routes pass, but packed play is not accepted while Codex and Gemini investigate `PACKFIX-001`/`PACKFIX-REVIEW`.
+
+Original procedural placeholders and authorised synthetic reconstruction only; this is not the Spencer Mansion campaign. The package includes the unmodified signed Godot 4.6.3 ARM64 runtime, per-scene packs, corrected reconstruction assets, licence notices, and evidence in `BUILD-INFO.json`.
 
 | Area | Verified result | Evidence |
 |---|---|---|
@@ -33,7 +35,8 @@ Progression checkpoint: `d13d1ee143fb487de3503618f49c6c551c79e773`.
 
 | Gate | Current state | Required next evidence |
 |---|---|---|
-| Orchestration automation | Flash round one passed 46 tests but Codex found further races/lifecycle/parser defects; Gemini refinement round two is assigned | Codex third review, focused suite, migration of the preserved queue |
+| Packed interactive play | Native application-error dialog before input on every packed scene; automated routes and source-based input work separately | Codex implementation and Gemini independent root-cause investigation, then physical OS-input acceptance |
+| Orchestration automation | Three refinement rounds ended with remaining Codex findings. The experimental dispatcher is not accepted; the preserved manual queue and real smoke evidence remain | No automatic integration control without a new reviewed fix plan |
 | Independent reconstruction visual review | Corrected renders pass physics/import checks and Kimi inspection. Residual unseen-surface limits are documented. Nemotron's first review hit content safety; a bounded same-provider retry hit quota | Independent visual verdict when the assigned provider is available; do not circumvent refusals |
 | Single-file exported launcher | Windows Application Control blocks the unsigned Godot export before launch | An authorised trusted signing/execution environment; do not bypass policy. The portable signed-runtime build works separately |
 | Blender automation | Application Control blocks bundled Blender DLLs | Runnable authorised host or signed/allowed Blender distribution |
@@ -41,4 +44,4 @@ Progression checkpoint: `d13d1ee143fb487de3503618f49c6c551c79e773`.
 
 ## Next integration milestone
 
-Unify the validated progression systems with the corrected reconstruction adapter: prove room transitions and immutable saves across reconstructed rooms, preserve a single portable build, and rerun physical-input acceptance. In parallel, finish orchestration review/migration and the independent reconstruction visual verdict. Do not inspect Resident Evil binaries or assets until provenance and affected authorisations are explicit.
+First resolve the packed interactive crash and prove all three launchers through physical OS input. Then retain the unified reconstruction/progression package, complete the independent visual verdict when available, and review any future orchestration fix plan against the preserved manual queue. Do not inspect Resident Evil binaries or assets until provenance and affected authorisations are explicit.
