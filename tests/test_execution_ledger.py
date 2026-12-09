@@ -5,9 +5,11 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 from tools.execution_ledger import (
     append_event,
+    build_command,
     parse_agy_log,
     parse_codex_log,
     parse_opencode_log,
@@ -117,6 +119,18 @@ class ExecutionLedgerTest(unittest.TestCase):
             self.assertEqual(rows[2]["route_id"], "A1")
             self.assertIsNone(rows[2]["tokens"])
             self.assertEqual(rows[2]["token_usage"], {"input_tokens": 9, "output_tokens": 2})
+
+    def test_windows_commands_resolve_installed_cmd_shims(self):
+        mapping = {
+            "codex.cmd": "C:/Tools/codex.cmd",
+            "agy.cmd": "C:/Tools/agy.cmd",
+            "opencode.cmd": "C:/Tools/opencode.cmd",
+        }
+        with patch("tools.execution_ledger.os.name", "nt"), patch("shutil.which", side_effect=mapping.get):
+            for runtime, executable in (("codex", "codex.cmd"), ("gemini", "agy.cmd"), ("flash", "opencode.cmd")):
+                with self.subTest(runtime=runtime):
+                    command = build_command(runtime, Path("."), "test", Path("logs"))
+                    self.assertEqual(command[0], mapping[executable])
 
     def test_failed_child_and_missing_session_stay_explicit(self):
         with tempfile.TemporaryDirectory() as directory:

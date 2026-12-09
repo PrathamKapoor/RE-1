@@ -38,7 +38,7 @@ INTEGRATION_COMMITS = {
     "UNIFY-001": "29f1aa1863ca49db72de1eb8376f9dbda78e5cc8",
 }
 
-DIRECT_TASK_IDS = {"ASSET-001", "CTRL-REVIEW", "VISQA-REVIEW", "VISQA-REVIEW-2", "VISQA-REVIEW-3"}
+DIRECT_TASK_IDS = {"ASSET-001", "BUILD-001", "CTRL-REVIEW", "VISQA-REVIEW", "VISQA-REVIEW-2", "VISQA-REVIEW-3"}
 
 
 def spec(task_id, route, worktree, log, exit_code, duration, *, result=None, verification=None,
@@ -312,10 +312,33 @@ def preserved_forward_events(path: Path, historical_invocation_ids: set[str]) ->
             event = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if event.get("event") not in {"execution_started", "execution_finished", "execution_completed"} \
-                or event.get("invocation_id") not in historical_invocation_ids:
-            preserved.append(event)
+        event_type = event.get("event")
+        if event_type in {"orchestrator_internal_agent", "orchestrator_action", "resource_observation", "quota_observation"}:
+            continue
+        if event_type in {"external_execution", "execution_started", "execution_finished", "execution_completed"} \
+                and event.get("invocation_id") in historical_invocation_ids:
+            continue
+        preserved.append(event)
     return preserved
+
+
+def raw_forward_events(forward: list[dict], records: list[dict]) -> list[dict]:
+    normalized = {record["invocation_id"] for record in records}
+    return [event for event in forward if not (
+        event.get("event") in {"execution_finished", "execution_completed"}
+        and event.get("invocation_id") in normalized
+    )]
+
+
+def apply_verifications(records: list[dict], forward: list[dict]) -> None:
+    latest = {event["invocation_id"]: event for event in forward
+              if event.get("event") == "verification" and event.get("invocation_id")}
+    fields = ("status", "reviewer", "evidence", "tests", "occurred_at",
+              "resolution_task", "addresses_invocation")
+    for record in records:
+        event = latest.get(record["invocation_id"])
+        if event:
+            record["verification"] = {key: event[key] for key in fields if key in event}
 
 
 def main() -> None:
@@ -323,11 +346,16 @@ def main() -> None:
     with sqlite3.connect(ROOT / "state/tasks.db") as database:
         database.row_factory = sqlite3.Row
         queue = [dict(row) for row in database.execute("SELECT id,result FROM task")]
-    pending = uninvoked_tasks(queue, records, DIRECT_TASK_IDS)
     actions = git_actions()
     resources = resource_telemetry()
     ledger = ROOT / "state/execution-ledger.jsonl"
     forward = preserved_forward_events(ledger, {record["invocation_id"] for record in records})
+    for event in forward:
+        if event.get("event") == "execution_finished":
+            event.setdefault("verification", {"status": "unverified", "evidence": "Process completion is not task acceptance"})
+            records.append(event)
+    apply_verifications(records, forward)
+    pending = uninvoked_tasks(queue, records, DIRECT_TASK_IDS)
     generated = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     audit = {
         "schema_version": 1, "generated_at": generated,
@@ -371,7 +399,7 @@ def main() -> None:
             handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
         for record in resources:
             handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
-        for record in forward:
+        for record in raw_forward_events(forward, records):
             handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
     summary = [
         "# Execution audit", "",

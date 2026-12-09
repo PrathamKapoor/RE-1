@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.audit_execution import build_record, preserved_forward_events, uninvoked_tasks
+from tools.audit_execution import apply_verifications, build_record, preserved_forward_events, raw_forward_events, uninvoked_tasks
 
 
 class AuditExecutionTest(unittest.TestCase):
@@ -58,17 +58,47 @@ class AuditExecutionTest(unittest.TestCase):
             [{"task_id": "A"}], direct_task_ids={"B", "D"})
         self.assertEqual(pending, ["C"])
 
+    def test_normalized_forward_execution_is_not_written_twice(self):
+        records = [{"invocation_id": "NEW-1"}]
+        forward = [
+            {"event": "execution_started", "invocation_id": "NEW-1", "event_id": "start"},
+            {"event": "execution_finished", "invocation_id": "NEW-1", "event_id": "finish"},
+            {"event": "execution_completed", "invocation_id": "NEW-1", "event_id": "usage"},
+            {"event": "verification", "invocation_id": "NEW-1", "event_id": "verify"},
+            {"event": "resource_allocation", "event_id": "allocation"},
+        ]
+        raw = raw_forward_events(forward, records)
+        self.assertEqual([row["event_id"] for row in raw], ["start", "verify", "allocation"])
+
+    def test_forward_verification_replaces_unverified_process_status(self):
+        records = [{"invocation_id": "NEW-1", "verification": {"status": "unverified"}}]
+        forward = [{
+            "event": "verification", "invocation_id": "NEW-1", "status": "passed",
+            "reviewer": "Kimi", "evidence": ["physical/06-pause.png"],
+            "occurred_at": "2026-12-09T08:00:00Z", "internal": "not public",
+        }]
+        apply_verifications(records, forward)
+        self.assertEqual(records[0]["verification"], {
+            "status": "passed", "reviewer": "Kimi",
+            "evidence": ["physical/06-pause.png"], "occurred_at": "2026-12-09T08:00:00Z",
+        })
+
     def test_future_allocations_and_new_usage_are_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "ledger.jsonl"
             rows = [
                 {"event": "resource_allocation", "event_id": "allocation-1"},
+                {"event": "external_execution", "invocation_id": "OLD-1"},
+                {"event": "orchestrator_internal_agent", "agent": "Internal"},
+                {"event": "orchestrator_action", "commit": "abc123"},
+                {"event": "resource_observation", "route_id": "A2"},
+                {"event": "quota_observation", "route_id": "A2"},
                 {"event": "execution_completed", "invocation_id": "OLD-1", "event_id": "old-usage"},
                 {"event": "execution_completed", "invocation_id": "NEW-1", "event_id": "new-usage"},
             ]
             path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
             preserved = preserved_forward_events(path, {"OLD-1"})
-            self.assertEqual([row["event_id"] for row in preserved], ["allocation-1", "new-usage"])
+            self.assertEqual([row.get("event_id") for row in preserved], ["allocation-1", "new-usage"])
 
 
 if __name__ == "__main__":

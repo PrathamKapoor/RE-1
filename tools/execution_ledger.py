@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -210,19 +211,28 @@ def git_changes(before: dict, after: dict) -> dict:
     }
 
 
+def _runtime_executable(name: str) -> str:
+    candidates = (name + ".cmd", name) if os.name == "nt" else (name,)
+    for candidate in candidates:
+        resolved = shutil.which(candidate)
+        if resolved:
+            return resolved
+    return name
+
+
 def build_command(runtime: str, worktree: Path, prompt: str, log_dir: Path,
                   continue_session: bool = False, gemini_plan: bool = False) -> list[str]:
     if runtime == "codex":
-        return ["codex", "exec", "-C", str(worktree), "--sandbox", "workspace-write",
+        return [_runtime_executable("codex"), "exec", "-C", str(worktree), "--sandbox", "workspace-write",
                 "-m", ROUTES[runtime]["model"], "-c", 'model_reasoning_effort="medium"',
                 "--json", "-o", str(log_dir / "final.md"), "-"]
     if runtime == "gemini":
-        return ["agy", "--sandbox", "--dangerously-skip-permissions", "--mode",
+        return [_runtime_executable("agy"), "--sandbox", "--dangerously-skip-permissions", "--mode",
                 "plan" if gemini_plan else "accept-edits", "--model", ROUTES[runtime]["model"],
                 "--effort", "high", "--output-format", "json", "--print-timeout", "0",
                 "--print=" + prompt]
     if runtime in {"nemotron", "flash"}:
-        command = ["opencode", "run", "--standalone", "--auto", "--format", "json",
+        command = [_runtime_executable("opencode"), "run", "--standalone", "--auto", "--format", "json",
                    "--model", ROUTES[runtime]["model"]]
         if continue_session:
             command.append("--continue")

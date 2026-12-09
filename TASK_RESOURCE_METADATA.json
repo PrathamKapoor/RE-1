@@ -17,6 +17,18 @@
     "urgency": "normal",
     "policy": "allowed"
   },
+  "PACKFIX-VERIFY": {
+    "competence": "review",
+    "complexity": "routine",
+    "urgency": "urgent",
+    "policy": "allowed"
+  },
+  "INPUT-PAUSE-001": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "urgent",
+    "policy": "allowed"
+  },
   "RESOURCE-001": {
     "competence": "architecture",
     "complexity": "advanced",
