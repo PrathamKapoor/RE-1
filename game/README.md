@@ -23,7 +23,7 @@ The environment layout, collision builders and procedural art are in `facility.g
 
 ```powershell
 $editor = "C:/Pratham/RE-1/agent-bootstrap/state/engines/godot-4.6.3/editor/Godot_v4.6.3-stable_windows_arm64_console.exe"
-$fixture = "C:/Pratham/RE-1/agent-bootstrap/runs/recon_demo"
+$fixture = "C:/Pratham/RE-1/agent-bootstrap/runs/recon_visual"
 $evidence = "C:/Pratham/RE-1/agent-bootstrap/runs/ENV-001/local-rendered"
 New-Item -ItemType Directory -Force $evidence | Out-Null
 & $editor --headless --path game/godot --fixed-fps 60 --quit-after 600 --script res://checks/reconstruction_route.gd -- --reconstruction $fixture --evidence $evidence
@@ -31,7 +31,19 @@ New-Item -ItemType Directory -Force $evidence | Out-Null
 # Interactive: & $editor --path game/godot res://reconstruction_room.tscn -- --reconstruction $fixture
 ```
 
-This is not yet visually accepted for free exploration. Source coverage gaps and seams remain, one sampled doorway collision protrusion is 2.36 cm, and off-route floor support is missing in both mesh and collision. Nemotron's visual review is quota/refusal blocked. Physical OS input is unverified for this adapter. [Adapter result and limitations](../runs/ENV-001/result.json)
+The corrected artifact passes 17 reconstruction tests and all 14/20 adapter checks. Welded boundary edges fell to 1.84%, both named support gaps are closed, and the sampled 2.36 cm collision protrusion is removed. **16.80%** of atlas texels remain explicit unobserved fallback, 798 perimeter/occluded boundary edges remain, and noisy ceiling completion is limited; this is not full unseen-surface recovery. Kimi inspected the corrected renders. Independent Nemotron visual review remains refusal/quota blocked, and physical OS input is unverified for this adapter. [Corrected reconstruction result](../runs/RECON-VISUAL-001/result.json)
+
+## Signal Station progression slice
+
+`progression.tscn` is a separate three-room original slice with functional doors, a stack-limited inventory, a fuse-and-relay puzzle and versioned checkpoints. Save revisions are staged and published under unique immutable filenames; loading validates the newest complete revision without changing live state on failure. Fresh-process restoration, corrupt/incompatible files, death/reset and inventory limits are covered.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/progression.ps1 test
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/progression.ps1 render
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File game/godot/progression.ps1 play
+```
+
+The integrated route passed 35 state checks, 5 fresh-process checks, 15 headless controller checks and 20 rendered checks, with seven screenshots. At 1280×720 it measured 963.444 ms first draw, 16.665 ms mean and 16.738 ms p95 over 1,018 post-warm-up intervals. Input was Godot-injected; physical OS input is unmeasured for this slice. [Progression result](../runs/PROG-001/result.json)
 
 ## Historical browser prototype
 Relay Annex is an original third-person controller test with two rooms, a working shutter, a narrow hall, six steps, a drone and two pickups. All models and scenery are procedural placeholder boxes. The offline build uses Canvas 2D for presentation and requires a desktop browser with Pointer Lock.
