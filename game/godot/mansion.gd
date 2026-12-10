@@ -4,6 +4,11 @@ const MansionLayout = preload("res://mansion_layout.gd")
 const MansionState = preload("res://mansion_state.gd")
 const MansionWorld = preload("res://mansion_world.gd")
 const MansionHUD = preload("res://mansion_hud.gd")
+const MansionAudio = preload("res://mansion_audio.gd")
+
+var audio: Node
+var previous_health := 100
+var previous_shots := 0
 
 func _init() -> void:
 	state = MansionState.new(MansionLayout.new())
@@ -18,6 +23,21 @@ func _ready() -> void:
 	player.step_height = 0.24
 	super._ready()
 	state.layout.world = get_world_3d()
+	audio = MansionAudio.new()
+	audio.player = player
+	audio.state = state
+	add_child(audio)
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if audio == null:
+		return
+	if player.shots > previous_shots:
+		audio.play_player("shot")
+	if player.health < previous_health:
+		audio.play_player("hurt", -12.0)
+	previous_shots = player.shots
+	previous_health = player.health
 
 func sync_pose() -> bool:
 	var destination: String = state.layout.room_at_position(player.position)
@@ -55,6 +75,7 @@ func interact(target: Dictionary) -> void:
 			var id: String = target.id
 			if state.open_door(id):
 				message("Door opened.")
+				audio.play_at("door", MansionLayout.DOORS[id].at)
 			else:
 				var door: Dictionary = MansionLayout.DOORS[id]
 				if door.get("needs_power", false) and not state.powered:
@@ -66,6 +87,7 @@ func interact(target: Dictionary) -> void:
 		"pickup":
 			if state.take(target.id):
 				message(MansionLayout.ITEMS[MansionLayout.PICKUPS[target.id].item].label + " added to inventory.")
+				audio.play_at("pickup", MansionLayout.PICKUPS[target.id].at)
 			else:
 				message("Inventory full or stack at limit.")
 		"relay":
@@ -73,11 +95,13 @@ func interact(target: Dictionary) -> void:
 				message("Entrance relay online.")
 			elif state.install_fuse():
 				message("Fuse installed. Power restored to the upper door.")
+				audio.play_at("relay", MansionLayout.RELAY)
 			else:
 				message("A ceramic fuse is required. Search the dining room.")
 		"beacon":
 			if state.activate_beacon():
 				message("Route secured. The safe room is yours.")
+				audio.play_at("beacon", MansionLayout.BEACON)
 			else:
 				message("Safe room already secured.")
 		_:

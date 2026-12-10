@@ -10,7 +10,7 @@ func _ready() -> void:
 	world.environment.background_color = Color("#0c1117")
 	world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	world.environment.ambient_light_color = Color("#8795a6")
-	world.environment.ambient_light_energy = 0.30
+	world.environment.ambient_light_energy = 0.20
 	add_child(world)
 	for id: String in MansionLayout.ROOMS:
 		build_mansion_room(id)
@@ -35,8 +35,16 @@ func build_mansion_room(id: String) -> void:
 	var center := rect.get_center()
 	var floor_y: float = room.floor
 	var tint: Color = room.accent
-	var floor_color := tint.darkened(0.68)
+	var floor_color := tint.darkened(0.58)
 	var wall_color := tint.darkened(0.48)
+	var light_energy := 0.58
+	match id:
+		"entrance": light_energy = 0.82
+		"dining": light_energy = 0.72
+		"west_hall": light_energy = 0.46
+		"storage": light_energy = 0.44
+		"library": light_energy = 0.62
+		"safe": light_energy = 0.76
 	MansionArt.block(self, Vector3(center.x, floor_y - 0.15, center.y), Vector3(rect.size.x, 0.30, rect.size.y), floor_color)
 	MansionArt.block(self, Vector3(center.x, floor_y + 3.25, center.y), Vector3(rect.size.x, 0.16, rect.size.y), wall_color.darkened(0.45))
 	for side in [-1, 1]:
@@ -44,7 +52,9 @@ func build_mansion_room(id: String) -> void:
 		build_wall(id, "z", rect.position.y if side < 0 else rect.end.y, rect.position.x, rect.end.x, wall_color)
 	for index in 2:
 		var offset := Vector3(center.x + (index * 2 - 1) * 1.2, floor_y + 2.75, center.y)
-		MansionArt.lamp(self, offset, tint.lerp(Color.WHITE, 0.55), 5.2, 0.72)
+		var lamp_tint := tint.lerp(Color.WHITE, 0.48)
+		MansionArt.mesh(self, offset, Vector3(0.32, 0.07, 0.32), lamp_tint, true)
+		MansionArt.lamp(self, offset, lamp_tint, 4.8, light_energy)
 
 func build_wall(room_id: String, axis: String, fixed: float, start: float, end: float, tint: Color) -> void:
 	var openings: Array = []
@@ -181,6 +191,12 @@ func build_safe_props() -> void:
 	MansionArt.lamp(self, Vector3(5.0, 2.15, -15.2), Color("#e4bd7c"), 3.5, 0.62)
 
 func build_story_details() -> void:
+	MansionArt.mesh(self, Vector3(0, 0.010, 0.8), Vector3(2.45, 0.018, 3.25), Color("#8b7254"))
+	MansionArt.mesh(self, Vector3(0, 0.021, 0.8), Vector3(2.30, 0.018, 3.10), Color("#4b2529"))
+	for z in [-1.5, 1.5]:
+		MansionArt.mesh(self, Vector3(-9.89, 1.62, z), Vector3(0.055, 0.92, 0.72), Color("#574538"))
+		MansionArt.mesh(self, Vector3(-9.85, 1.62, z), Vector3(0.025, 0.72, 0.54), Color("#273a3b"))
+	MansionArt.mesh(self, Vector3(-6.6, 0.015, -13.6), Vector3(1.65, 0.025, 2.2), Color("#3d2b31"))
 	MansionArt.sign_label(self, Vector3(-8.2, 1.55, -12.98), "STAFF LOG  /  WEST WING SEALED", 28, Color("#b99a7b"))
 	MansionArt.sign_label(self, Vector3(-8.2, 1.10, -12.98), "THE STUDY EMBLEM IS MISSING", 22, Color("#8e7c70"))
 	for x in [-1.6, 0.0, 1.6]:
