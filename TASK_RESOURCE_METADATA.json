@@ -41,6 +41,84 @@
     "urgency": "normal",
     "policy": "allowed"
   },
+  "ORCH-FAILCLOSE-1": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "ORCH-FAILCLOSE-REVIEW": {
+    "competence": "review",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "ORCH-FAILCLOSE-VERIFY": {
+    "competence": "review",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "FAILCLOSE-SMOKE": {
+    "competence": "automation",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "ORCH-FAILCLOSE-FINAL": {
+    "competence": "review",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "ORCH-FAILCLOSE-ACCEPT": {
+    "competence": "review",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "CHAR-001": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "urgent",
+    "policy": "allowed"
+  },
+  "ENV-VIS-001": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "urgent",
+    "policy": "allowed"
+  },
+  "COMBAT-001": {
+    "competence": "engineering",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "VIS-REVIEW-001": {
+    "competence": "visual_qa",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "COMBAT-REVIEW": {
+    "competence": "review",
+    "complexity": "advanced",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "CHAR-REVIEW": {
+    "competence": "review",
+    "complexity": "routine",
+    "urgency": "normal",
+    "policy": "allowed"
+  },
+  "ENV-FIX-001": {
+    "competence": "engineering",
+    "complexity": "advanced",
+    "urgency": "urgent",
+    "policy": "allowed"
+  },
   "RESOURCE-001": {
     "competence": "architecture",
     "complexity": "advanced",
