@@ -14,6 +14,11 @@ func run() -> void:
 			print("FAIL: missing playable native scene for " + behavior)
 		quit(1)
 		return
+	var combat = load("res://checks/combat_feedback_test.gd").new()
+	annex.add_child(combat)
+	await combat.run()
+	if not combat.failures.is_empty():
+		return
 	var checks = load("res://checks/route.gd").new()
 	annex.add_child(checks)
 	checks.run(false)
