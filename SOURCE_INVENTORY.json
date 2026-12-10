@@ -137,6 +137,22 @@
             "limitations": "Robot proxy, not Chris Redfield or an RE1 asset; procedural facility and reconstruction remain technical placeholders"
         },
         {
+            "name": "KayKit Adventurers — Rogue_Hooded and 1H Crossbow",
+            "version": "main; Rogue_Hooded.glb blob 5d2b1403240d5f9ffff12e02c007572038eca2a8; crossbow_1handed.gltf blob a34c011544e29ada99ce9464edd1d040a1fa1621",
+            "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+            "license": "CC0-1.0; Kay Lousberg; LICENSE.txt retained in game/godot/assets/kaykit-adventurers/",
+            "permission": "Local playable character, weapon, animation and redistribution permitted for personal and commercial use; no attribution required",
+            "integration": "Accepted rendered and packaged humanoid with idle, walking, running, ranged aim/shoot, hit and death states; right-hand-slot weapon attachment",
+            "sha256": {
+                "Rogue_Hooded.glb": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545",
+                "crossbow_1handed.gltf": "04fb009d03becf748614610ab21c52cf3a68f4cb21fc0b9544309c498f404136",
+                "crossbow_1handed.bin": "0401a7f6a6264d60d17fee260518715161aac96f7b4e8e541fd562b1815f9a2a",
+                "rogue_texture.png": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5",
+                "LICENSE.txt": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+            },
+            "limitations": "Original stylized low-poly proxy, not Chris Redfield or an RE1 asset; RobotExpressive remains only a regression fixture"
+        },
+        {
             "name": "Microsoft .NET Framework compiler",
             "version": "4.0.30319",
             "source": "Installed Windows component",
