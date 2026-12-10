@@ -177,6 +177,7 @@ func fire() -> void:
 	var target := sight_target(space)
 	var muzzle := humanoid.muzzle.global_position
 	var ray := PhysicsRayQueryParameters3D.create(muzzle, target + (target - muzzle).normalized() * 0.02, WORLD | DRONE)
+	ray.hit_from_inside = true
 	var impact := space.intersect_ray(ray)
 	var collider = impact.get("collider")
 	if collider != null and collider.has_method("damage"):

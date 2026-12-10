@@ -10,6 +10,8 @@ var audio: Node
 var previous_health := 100
 var previous_shots := 0
 
+@onready var steward := $TheSteward
+
 func _init() -> void:
 	state = MansionState.new(MansionLayout.new())
 	world.free()
@@ -23,10 +25,15 @@ func _ready() -> void:
 	player.step_height = 0.24
 	super._ready()
 	state.layout.world = get_world_3d()
+	steward.player = player
 	audio = MansionAudio.new()
 	audio.player = player
 	audio.state = state
 	add_child(audio)
+
+func apply_state() -> void:
+	super.apply_state()
+	steward.reset()
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
