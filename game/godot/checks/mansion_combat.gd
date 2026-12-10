@@ -294,5 +294,7 @@ func finish() -> void:
 		report.store_string(JSON.stringify({"checks": checks, "failures": failures, "screenshot": screenshot,
 			"input": "Player pose fixtures and Godot-injected aim/fire; real physics and hitscan."}, "  "))
 		report.close()
+	mansion.audio.shutdown()
+	OS.delay_msec(120)
 	mansion.queue_free()
 	quit(1 if failures else 0)

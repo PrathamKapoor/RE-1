@@ -12,15 +12,13 @@ var prompt: Label
 var title := "SIGNAL STATION"
 
 func _ready() -> void:
-	var top := panel(Vector2(24, 22), Vector2(336, 114))
-	line(top, title, Vector2(15, 10), 16, ACCENT)
-	room_label = line(top, "", Vector2(15, 31), 30, LIGHT)
-	resources = line(top, "", Vector2(16, 70), 16, LIGHT)
-	var bottom := panel(Vector2(24, 591), Vector2(1232, 105))
-	objective = line(bottom, "", Vector2(15, 9), 19, LIGHT)
-	prompt = line(bottom, "", Vector2(15, 39), 17, ACCENT)
-	line(bottom, "WASD  Move    Shift  Run    Mouse  Look    RMB  Aim    LMB  Fire    E  Interact    1  Medkit    2  Charges    F5  Save    F9  Load    R  Reset    Esc  Pause",
-		Vector2(15, 73), 15, MUTED)
+	var top := panel(Vector2(24, 22), Vector2(320, 92))
+	line(top, title, Vector2(15, 8), 14, ACCENT)
+	room_label = line(top, "", Vector2(15, 27), 23, LIGHT)
+	resources = line(top, "", Vector2(16, 58), 14, LIGHT)
+	var bottom := panel(Vector2(24, 624), Vector2(1232, 72))
+	objective = line(bottom, "", Vector2(15, 8), 17, LIGHT)
+	prompt = line(bottom, "", Vector2(15, 37), 15, ACCENT)
 	var reticle := ColorRect.new()
 	reticle.position = Vector2(638, 358)
 	reticle.size = Vector2(4, 4)

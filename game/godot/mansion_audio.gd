@@ -93,6 +93,15 @@ func play_player(kind: String, volume_db: float = -15.0) -> void:
 	if is_instance_valid(player):
 		play_at(kind, player.global_position, volume_db)
 
+func shutdown() -> void:
+	set_physics_process(false)
+	for output in get_children():
+		if output is AudioStreamPlayer or output is AudioStreamPlayer3D:
+			output.stop()
+
+func _exit_tree() -> void:
+	shutdown()
+
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player) or not player.active or player.health <= 0:
 		footstep_clock = 0.0

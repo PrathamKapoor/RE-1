@@ -1,6 +1,5 @@
 extends SceneTree
 
-const MansionAudio = preload("res://mansion_audio.gd")
 var checks := {}
 
 func _initialize() -> void:
@@ -13,10 +12,7 @@ func expect(condition: bool, label: String) -> void:
 func run() -> void:
 	var mansion: Node3D = load("res://mansion.tscn").instantiate()
 	root.add_child(mansion)
-	var audio := MansionAudio.new()
-	audio.player = mansion.player
-	audio.state = mansion.state
-	mansion.add_child(audio)
+	var audio = mansion.audio
 	await frames(8)
 	expect(audio.ambience.playing and audio.ambience.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD,
 		"ambient PCM loops during play")
@@ -32,6 +28,8 @@ func run() -> void:
 	expect(audio.get_child_count() >= 3, "spatial one-shot is attached to the soundscape")
 	var failures := checks.values().count(false)
 	print("MANSION-AUDIO failures: ", failures)
+	mansion.audio.shutdown()
+	OS.delay_msec(120)
 	mansion.queue_free()
 	quit(1 if failures else 0)
 

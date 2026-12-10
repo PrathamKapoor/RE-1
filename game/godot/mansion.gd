@@ -5,8 +5,10 @@ const MansionState = preload("res://mansion_state.gd")
 const MansionWorld = preload("res://mansion_world.gd")
 const MansionHUD = preload("res://mansion_hud.gd")
 const MansionAudio = preload("res://mansion_audio.gd")
+const MansionUI = preload("res://mansion_ui.gd")
 
 var audio: Node
+var ui: CanvasLayer
 var previous_health := 100
 var previous_shots := 0
 
@@ -30,9 +32,22 @@ func _ready() -> void:
 	audio.player = player
 	audio.state = state
 	add_child(audio)
+	ui = MansionUI.new()
+	ui.game = self
+	add_child(ui)
+	ui.start()
 
 func apply_state() -> void:
 	super.apply_state()
+	player.shots = 0
+	player.humanoid.death_played = false
+	player.humanoid.fire_time = 0.0
+	player.humanoid.hit_time = 0.0
+	player.humanoid.current_animation = ""
+	if player.humanoid.animation_player != null:
+		player.humanoid.animation_player.stop()
+	previous_shots = 0
+	previous_health = player.health
 	steward.reset()
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +60,41 @@ func _physics_process(delta: float) -> void:
 		audio.play_player("hurt", -12.0)
 	previous_shots = player.shots
 	previous_health = player.health
+
+func new_game() -> void:
+	state.reset()
+	apply_state()
+	message("Search the dining room for a ceramic fuse.")
+
+func continue_game() -> void:
+	run_command("progression_load", interaction_target(), true)
+
+func save_checkpoint() -> void:
+	run_command("progression_save", interaction_target(), state.valid_pose(player.position, player.yaw, player.pitch))
+
+func use_inventory_item(item: String) -> void:
+	if item == "medkit":
+		run_command("progression_medkit", interaction_target(), true)
+	elif item == "ammo_pack":
+		run_command("progression_ammo", interaction_target(), true)
+
+func store_item(item: String) -> void:
+	if state.room == "safe" and state.store_item(item):
+		message("Item stored.")
+	else:
+		message("That item cannot be stored here.")
+
+func retrieve_item(item: String) -> void:
+	if state.room == "safe" and state.retrieve_item(item):
+		message("Item retrieved.")
+	else:
+		message("Inventory has no compatible free slot.")
+
+func set_mouse_sensitivity(value: float) -> void:
+	player.settings = Vector3(value, player.settings.y, player.settings.z)
+
+func set_field_of_view(value: float) -> void:
+	player.settings = Vector3(player.settings.x, value, player.settings.z)
 
 func sync_pose() -> bool:
 	var destination: String = state.layout.room_at_position(player.position)

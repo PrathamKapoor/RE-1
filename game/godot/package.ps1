@@ -21,7 +21,7 @@ function Export-Variant {
         Copy-Item -Destination $stage -Recurse -Force
     $config = Join-Path $stage 'project.godot'
     $declaration = 'run/main_scene="' + $MainScene + '"'
-    (Get-Content -Raw -LiteralPath $config).Replace('run/main_scene="res://annex.tscn"', $declaration) |
+    [regex]::Replace((Get-Content -Raw -LiteralPath $config), 'run/main_scene="[^"]+"', $declaration) |
         Set-Content -LiteralPath $config -Encoding ascii
     $output = Join-Path $build $OutputName
     $importLog = Join-Path $evidence ("import-" + $Name + '.log')
@@ -38,6 +38,4 @@ function Export-Variant {
     Write-Output "$Name $output $hash"
 }
 
-Export-Variant 'annex' 'res://annex.tscn' 'RelayAnnex.pck'
-Export-Variant 'reconstruction' 'res://reconstruction_progression.tscn' 'Reconstruction.pck'
-Export-Variant 'signal' 'res://progression.tscn' 'SignalStation.pck'
+Export-Variant 'mansion' 'res://mansion.tscn' 'RelayAnnex.pck'

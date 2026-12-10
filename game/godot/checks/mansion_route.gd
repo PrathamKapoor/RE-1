@@ -176,5 +176,7 @@ func finish() -> void:
 	file.store_string(JSON.stringify(report, "  ", true, true))
 	file.close()
 	print("MANSION-ROUTE failures: ", report.failures)
+	mansion.audio.shutdown()
+	OS.delay_msec(120)
 	mansion.queue_free()
 	quit(1 if report.failures else 0)

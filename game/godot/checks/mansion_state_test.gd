@@ -27,6 +27,15 @@ func run() -> void:
 	expect(state.open_door("signal_gate"), "power and study emblem unlock upper safe room")
 	state.room = "safe"
 	expect(state.activate_beacon(), "safe-room objective completes exploration loop")
+	state.room = "entrance"
+	expect(state.take("entrance_med"), "medkit can be collected for storage")
+	state.room = "safe"
+	expect(state.store_item("medkit"), "medkit moves into safe-room storage")
+	state.room = "west_hall"
+	expect(state.take("west_charge"), "charge pack can be collected for storage")
+	state.room = "safe"
+	expect(state.store_item("ammo_pack"), "charge pack moves into safe-room storage")
+	expect(not state.store_item("study_emblem"), "puzzle items cannot be stored or duplicated")
 	for id in ["dining_double", "landing_stairs", "service_passage", "storage_door", "study_arch"]:
 		state.doors[id] = true
 	state.position = layout.BEACON
@@ -39,6 +48,10 @@ func run() -> void:
 		"restore preserves unlocked progression doors")
 	expect(not restored.inventory.has("iron_key") and restored.inventory.has("study_emblem"),
 		"restore preserves consumed key and persistent emblem states")
+	expect(restored.storage.get("medkit") == 1 and restored.storage.get("ammo_pack") == 1,
+		"checkpoint restores stored resources")
+	expect(restored.retrieve_item("ammo_pack") and restored.inventory.get("ammo_pack") == 1 \
+		and not restored.storage.has("ammo_pack"), "retrieval respects inventory and empties storage slot")
 	var invalid := checkpoint.duplicate(true)
 	invalid.room = "library"
 	expect(not restored.restore(invalid), "checkpoint with contradictory room is rejected")
@@ -48,6 +61,12 @@ func run() -> void:
 	expect(layout.room_at_position(Vector3(0, 0, 1.8)) == "entrance", "entrance spatial layout resolves")
 	expect(layout.room_at_position(Vector3(-7.0, 0, 1.8)) == "dining", "dining spatial layout resolves")
 	expect(layout.room_at_position(Vector3(0, 1.08, -10.0)) == "landing", "upper landing spatial layout resolves")
+	var duplicated := checkpoint.duplicate(true)
+	duplicated.storage.medkit = 2
+	expect(not restored.restore(duplicated), "checkpoint cannot duplicate resources through storage")
+	var invalid_key := checkpoint.duplicate(true)
+	invalid_key.storage.iron_key = 1
+	expect(not restored.restore(invalid_key), "checkpoint rejects stored puzzle keys")
 	print("MANSION-STATE failures: ", failures)
 	quit(1 if failures else 0)
 
