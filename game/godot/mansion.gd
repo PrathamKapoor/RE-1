@@ -1,0 +1,85 @@
+extends "res://progression.gd"
+
+const MansionLayout = preload("res://mansion_layout.gd")
+const MansionState = preload("res://mansion_state.gd")
+const MansionWorld = preload("res://mansion_world.gd")
+const MansionHUD = preload("res://mansion_hud.gd")
+
+func _init() -> void:
+	state = MansionState.new(MansionLayout.new())
+	world.free()
+	world = MansionWorld.new()
+	world.name = "World"
+	hud.free()
+	hud = MansionHUD.new()
+	hud.title = "BLACKWOOD HOUSE"
+
+func _ready() -> void:
+	player.step_height = 0.24
+	super._ready()
+	state.layout.world = get_world_3d()
+
+func sync_pose() -> bool:
+	var destination: String = state.layout.room_at_position(player.position)
+	if destination != state.room:
+		if state.cross_doorway(player.position, player.yaw, player.pitch):
+			return true
+		player.position = state.position
+		player.velocity = Vector3.ZERO
+	return state.set_pose(player.position, player.yaw, player.pitch)
+
+func tick_hazard(_delta: float) -> void:
+	pass
+
+func interaction_target() -> Dictionary:
+	var best := {}
+	if state.health == 0:
+		return best
+	for id: String in MansionLayout.DOORS:
+		var door: Dictionary = MansionLayout.DOORS[id]
+		if state.room in door.rooms and not state.doors[id]:
+			best = consider(best, door.at, "door", id, door.label)
+	for id: String in MansionLayout.PICKUPS:
+		var pickup: Dictionary = MansionLayout.PICKUPS[id]
+		if pickup.room == state.room and not state.acquired.has(id):
+			best = consider(best, pickup.at, "pickup", id, "Take " + MansionLayout.ITEMS[pickup.item].label)
+	if state.room == MansionLayout.RELAY_ROOM:
+		best = consider(best, MansionLayout.RELAY, "relay", "", "Inspect relay" if state.powered else "Use fuse in entrance relay")
+	if state.room == MansionLayout.BEACON_ROOM:
+		best = consider(best, MansionLayout.BEACON, "beacon", "", "Rest and record route" if not state.completed else "Safe room secured")
+	return best
+
+func interact(target: Dictionary) -> void:
+	match target.get("kind"):
+		"door":
+			var id: String = target.id
+			if state.open_door(id):
+				message("Door opened.")
+			else:
+				var door: Dictionary = MansionLayout.DOORS[id]
+				if door.get("needs_power", false) and not state.powered:
+					message("No power. Install the fuse in the entrance relay.")
+				elif door.has("requires_item"):
+					message("Locked. Requires " + MansionLayout.ITEMS[door.requires_item].label.to_lower() + ".")
+				else:
+					message("Door cannot be opened here.")
+		"pickup":
+			if state.take(target.id):
+				message(MansionLayout.ITEMS[MansionLayout.PICKUPS[target.id].item].label + " added to inventory.")
+			else:
+				message("Inventory full or stack at limit.")
+		"relay":
+			if state.powered:
+				message("Entrance relay online.")
+			elif state.install_fuse():
+				message("Fuse installed. Power restored to the upper door.")
+			else:
+				message("A ceramic fuse is required. Search the dining room.")
+		"beacon":
+			if state.activate_beacon():
+				message("Route secured. The safe room is yours.")
+			else:
+				message("Safe room already secured.")
+		_:
+			return
+	world.sync(state)

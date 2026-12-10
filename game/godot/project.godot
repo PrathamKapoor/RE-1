@@ -1,8 +1,8 @@
 config_version=5
 
 [application]
-config/name="Relay Annex"
-run/main_scene="res://annex.tscn"
+config/name="Blackwood House"
+run/main_scene="res://mansion.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [display]
