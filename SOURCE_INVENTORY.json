@@ -127,6 +127,16 @@
             "limitations": "Decode-only; no RE1-wide variant coverage, encoding, or STQ editing established"
         },
         {
+            "name": "RobotExpressive",
+            "version": "three.js dev 9bf6d406a111e04d3cd7bb0bf772e5f575842420",
+            "source": "https://raw.githubusercontent.com/mrdoob/three.js/9bf6d406a111e04d3cd7bb0bf772e5f575842420/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
+            "license": "CC0-1.0; model by Tomás Laulhé with modifications by Don McCurdy",
+            "permission": "Local playable character, animation and redistribution permitted; attribution retained in game/godot/assets/robot-expressive/README.md",
+            "integration": "Skeletal player with Idle, Walking, Running, Punch and Death animations and right-hand weapon attachment",
+            "sha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+            "limitations": "Robot proxy, not Chris Redfield or an RE1 asset; procedural facility and reconstruction remain technical placeholders"
+        },
+        {
             "name": "Microsoft .NET Framework compiler",
             "version": "4.0.30319",
             "source": "Installed Windows component",
