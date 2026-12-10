@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import numpy as np
+from scipy.ndimage import binary_propagation
 from scipy.spatial import cKDTree
 
 from reconstruction.calibration import extract_planes
@@ -20,6 +21,7 @@ class ReconstructedMesh:
     weight: np.ndarray
     grid_min: np.ndarray
     voxel_size: float
+    quad_grid_coords: np.ndarray | None = None
 
 
 def _depth_discontinuity_mask(depth: np.ndarray, max_jump: float = 0.35) -> np.ndarray:
@@ -179,26 +181,39 @@ def _complete_observed_planes(
         has_free_above = np.any(obs_above & (tsdf > 0), axis=2)
         has_solid_below_2m = np.any(obs_above & (gz <= z_floor + 2.0) & (tsdf <= 0), axis=2)
         col_ok = in_xy & has_free_above & (~has_solid_below_2m)
-        slab = (gz >= z_floor - 1.5 * voxel_size) & (gz <= z_floor + 0.5 * voxel_size)
-        fill_mask = col_ok[:, :, None] & slab & (weight == 0)
-        tsdf[fill_mask] = np.clip((gz[fill_mask] - z_floor) / trunc_pos, -1.0, 1.0).astype(np.float32)
-        weight[fill_mask] = 0.5
+        # Propagate floor completion into unseen room corners bounded by floor-grounded solids.
+        floor_open_mask = in_xy & (~has_solid_below_2m)
+        col_ok = binary_propagation(col_ok, mask=floor_open_mask)
+        slab_solid = (gz >= z_floor - 1.5 * voxel_size) & (gz < z_floor)
+        slab_free = (gz >= z_floor) & (gz <= z_floor + 0.85 * voxel_size)
+        fill_solid = col_ok[:, :, None] & slab_solid & (weight == 0)
+        fill_free = col_ok[:, :, None] & slab_free & (weight == 0)
+        tsdf[fill_solid] = np.clip((gz[fill_solid] - z_floor) / trunc_pos, -1.0, 1.0).astype(np.float32)
+        tsdf[fill_free] = np.clip((gz[fill_free] - z_floor) / trunc_pos, -1.0, 1.0).astype(np.float32)
+        weight[fill_solid | fill_free] = 0.5
 
     if ceil_planes:
         cp = max(ceil_planes, key=lambda p: p.inlier_count)
         z_ceil = float(-cp.d / cp.normal[2])
-        below_z = (gz > 0.5 * z_ceil) & (gz < z_ceil - 0.2 * voxel_size)
+        below_z = (gz > 0.25) & (gz < z_ceil - 0.2 * voxel_size)
         obs_below = (weight > 0) & below_z
         has_free_below = np.any(obs_below & (tsdf > 0), axis=2)
-        has_solid_near_ceil = np.any(obs_below & (gz >= z_ceil - 1.0) & (tsdf <= 0), axis=2)
+        has_solid_near_ceil = np.any(obs_below & (gz >= z_ceil - 0.6) & (tsdf <= 0), axis=2)
         col_ok = in_xy & has_free_below & (~has_solid_near_ceil)
-        slab = (gz >= z_ceil - 0.5 * voxel_size) & (gz <= z_ceil + 1.5 * voxel_size)
-        fill_mask = col_ok[:, :, None] & slab & (weight == 0)
-        tsdf[fill_mask] = np.clip((z_ceil - gz[fill_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
-        weight[fill_mask] = 0.5
+        # Propagate ceiling completion into unobserved room corners without crossing full-height walls.
+        col_ok = binary_propagation(col_ok, mask=in_xy & (~has_solid_near_ceil))
+        slab_solid = (gz > z_ceil) & (gz <= z_ceil + 1.5 * voxel_size)
+        slab_free = (gz >= z_ceil - 0.85 * voxel_size) & (gz <= z_ceil)
+        fill_solid = col_ok[:, :, None] & slab_solid & (weight == 0)
+        fill_free = col_ok[:, :, None] & slab_free & (weight == 0)
+        tsdf[fill_solid] = np.clip((z_ceil - gz[fill_solid]) / trunc_pos, -1.0, 1.0).astype(np.float32)
+        tsdf[fill_free] = np.clip((z_ceil - gz[fill_free]) / trunc_pos, -1.0, 1.0).astype(np.float32)
+        weight[fill_solid | fill_free] = 0.5
 
-        # Seal upper perimeter gaps on observed outer bounding walls just below the completed ceiling.
-        upper_z = (gz >= z_ceil - 4.5 * voxel_size) & (gz <= z_ceil + 0.5 * voxel_size)
+        # Seal perimeter gaps on observed outer bounding walls up to the completed ceiling.
+        floor_z_lo = float(-max(floor_planes, key=lambda p: p.inlier_count).d / max(floor_planes, key=lambda p: p.inlier_count).normal[2]) if floor_planes else float(all_bmin[2])
+        wall_z_upper = (gz >= z_ceil - 4.5 * voxel_size) & (gz <= z_ceil + 0.5 * voxel_size)
+        wall_z_full = (gz >= floor_z_lo - 0.5 * voxel_size) & (gz <= z_ceil + 0.5 * voxel_size)
         x_coords = gx[:, 0, 0]
         y_coords = gy[0, :, 0]
         for wp in planes:
@@ -213,27 +228,37 @@ def _complete_observed_planes(
             if not (is_lo or is_hi):
                 continue
             coords_ax = x_coords if ax == 0 else y_coords
-            # Outward sign: if plane is at min boundary, solid is <= pos; at max boundary, solid is >= pos.
+            # Outward sign: at min boundary, solid is < pos; at max boundary, solid is > pos.
             sgn = -1.0 if is_lo else 1.0
-            perp_mask = (coords_ax >= pos - 1.5 * voxel_size) & (coords_ax <= pos + 0.5 * voxel_size) if is_lo else (
-                (coords_ax >= pos - 0.5 * voxel_size) & (coords_ax <= pos + 1.5 * voxel_size)
+            perp_solid = (coords_ax >= pos - 1.5 * voxel_size) & (coords_ax < pos) if is_lo else (
+                (coords_ax > pos) & (coords_ax <= pos + 1.5 * voxel_size)
+            )
+            perp_free = (coords_ax >= pos) & (coords_ax <= pos + 0.85 * voxel_size) if is_lo else (
+                (coords_ax >= pos - 0.85 * voxel_size) & (coords_ax <= pos)
             )
             orth_ok = (gy[0, :, 0] >= float(all_bmin[1]) - 0.02) & (gy[0, :, 0] <= float(all_bmax[1]) + 0.02) if ax == 0 else (
                 (gx[:, 0, 0] >= float(all_bmin[0]) - 0.02) & (gx[:, 0, 0] <= float(all_bmax[0]) + 0.02)
             )
-            # Only fill where the interior room column adjacent to the wall has observed free space below ceiling.
+            # Fill upper-wall perimeter along ceiling and unobserved interior-room wall corners.
             if ax == 0:
                 ix_adj = int(np.clip(np.searchsorted(x_coords, pos) + (0 if is_lo else -1), 0, x_coords.size - 1))
                 col_adj = col_ok[ix_adj, :] & orth_ok
-                wall_mask = perp_mask[:, None, None] & col_adj[None, :, None] & upper_z & (weight == 0)
-                val = sgn * (pos - gx[wall_mask])
+                # Only seal lower unobserved strips on min/max outer walls if adjacent interior column is open (not behind landing).
+                wall_z = wall_z_full if is_lo else wall_z_upper
+                solid_mask = perp_solid[:, None, None] & col_adj[None, :, None] & wall_z & (weight == 0)
+                free_mask = perp_free[:, None, None] & col_adj[None, :, None] & wall_z & (weight == 0)
+                tsdf[solid_mask] = np.clip(sgn * (pos - gx[solid_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
+                tsdf[free_mask] = np.clip(sgn * (pos - gx[free_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
+                weight[solid_mask | free_mask] = 0.5
             else:
                 iy_adj = int(np.clip(np.searchsorted(y_coords, pos) + (0 if is_lo else -1), 0, y_coords.size - 1))
                 col_adj = col_ok[:, iy_adj] & orth_ok
-                wall_mask = orth_ok[:, None, None] & perp_mask[None, :, None] & upper_z & (weight == 0)
-                val = sgn * (pos - gy[wall_mask])
-            tsdf[wall_mask] = np.clip(val / trunc_pos, -1.0, 1.0).astype(np.float32)
-            weight[wall_mask] = 0.5
+                wall_z = wall_z_full if is_lo else wall_z_upper
+                solid_mask = orth_ok[:, None, None] & perp_solid[None, :, None] & wall_z & (weight == 0)
+                free_mask = orth_ok[:, None, None] & perp_free[None, :, None] & wall_z & (weight == 0)
+                tsdf[solid_mask] = np.clip(sgn * (pos - gy[solid_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
+                tsdf[free_mask] = np.clip(sgn * (pos - gy[free_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
+                weight[solid_mask | free_mask] = 0.5
 
 
 def _extract_connected_dual_quads(
@@ -257,7 +282,7 @@ def _extract_connected_dual_quads(
     sum_dir = {(ax, d): np.zeros((nx + 1, ny + 1, nz + 1), dtype=np.float64) for ax in range(3) for d in (1, -1)}
     cnt_dir = {(ax, d): np.zeros((nx + 1, ny + 1, nz + 1), dtype=np.int32) for ax in range(3) for d in (1, -1)}
 
-    quad_records: list[tuple[int, int, np.ndarray]] = []
+    quad_records: list[tuple[int, int, np.ndarray, np.ndarray]] = []
     axis_pairs = [(0, 1, 2), (1, 2, 0), (2, 0, 1)]
     for ax, a1, a2 in axis_pairs:
         for direction in (1, -1):
@@ -308,7 +333,16 @@ def _extract_connected_dual_quads(
                 np.add.at(sum_dir[(ax, direction)], (c0, c1, c2), ax_pos)
                 np.add.at(cnt_dir[(ax, direction)], (c0, c1, c2), 1)
 
-            quad_records.append((ax, direction, corner_idx))
+            q_meta = np.column_stack(
+                [
+                    np.full(coords.shape[0], ax, dtype=np.int32),
+                    np.full(coords.shape[0], direction, dtype=np.int32),
+                    plane_idx,
+                    coords[:, a1],
+                    coords[:, a2],
+                ]
+            )
+            quad_records.append((ax, direction, corner_idx, q_meta))
 
     if not quad_records:
         raise RuntimeError("No surface geometry extracted from TSDF volume")
@@ -320,8 +354,9 @@ def _extract_connected_dual_quads(
     verts_list: list[np.ndarray] = []
     faces_list: list[np.ndarray] = []
     face_normals_list: list[np.ndarray] = []
+    q_meta_list: list[np.ndarray] = []
     v_offset = 0
-    for ax, direction, corner_idx in quad_records:
+    for ax, direction, corner_idx, q_meta in quad_records:
         m = corner_idx.shape[0]
         c0, c1, c2 = corner_idx[:, :, 0], corner_idx[:, :, 1], corner_idx[:, :, 2]
         quad = corner_grid[c0, c1, c2].copy()
@@ -332,6 +367,7 @@ def _extract_connected_dual_quads(
             quad[has_both, ax] = s_dir[has_both] / np.maximum(c_dir[has_both], 1)
 
         verts_list.append(quad.reshape(-1, 3))
+        q_meta_list.append(q_meta)
         base = v_offset + np.arange(m, dtype=np.int32) * 4
         t1 = np.column_stack([base, base + 1, base + 2])
         t2 = np.column_stack([base, base + 2, base + 3])
@@ -345,10 +381,11 @@ def _extract_connected_dual_quads(
     vertices = np.vstack(verts_list)
     faces = np.vstack(faces_list)
     face_normals = np.vstack(face_normals_list)
+    quad_grid_coords = np.vstack(q_meta_list)
     normals = np.zeros_like(vertices)
     for k in range(3):
         normals[faces[:, k]] = face_normals
-    return vertices, faces, normals, face_normals
+    return vertices, faces, normals, face_normals, quad_grid_coords
 
 
 def reconstruct_surface_from_depth(
@@ -437,7 +474,7 @@ def reconstruct_surface_from_depth(
 
         idx_k = idx_u[keep]
         sdf_k = sdf[keep]
-        w_obs = np.where(use_perp[keep], np.clip(cos_inc[keep], 0.25, 1.0), 0.5).astype(np.float32)
+        w_obs = np.where(use_perp[keep], np.clip(cos_inc[keep] ** 2, 0.15, 1.0), 0.35).astype(np.float32)
         tsdf_obs = np.clip(sdf_k / trunc_pos, -1.0, 1.0).astype(np.float32)
 
         w_old = weight_flat[idx_k]
@@ -468,7 +505,32 @@ def reconstruct_surface_from_depth(
     tsdf[solid_raw & (nbr_cnt == 0)] = 0.5
 
     _complete_observed_planes(tsdf, weight, gx, gy, gz, views, voxel_size, trunc_pos)
-    vertices, faces, normals, face_normals = _extract_connected_dual_quads(tsdf, weight, bmin, voxel_size)
+
+    # Seal tiny unseen (weight == 0) interior wall/lintel core voxels pinched between opposite solid voxels.
+    for _ in range(2):
+        solid_cur = (weight > 0.0) & (tsdf <= 0.0)
+        opp_x = np.zeros_like(solid_cur)
+        opp_y = np.zeros_like(solid_cur)
+        opp_z = np.zeros_like(solid_cur)
+        opp_x[1:-1, :, :] = solid_cur[:-2, :, :] & solid_cur[2:, :, :]
+        opp_y[:, 1:-1, :] = solid_cur[:, :-2, :] & solid_cur[:, 2:, :]
+        opp_z[:, :, 1:-1] = solid_cur[:, :, :-2] & solid_cur[:, :, 2:]
+        nbr_cnt = np.zeros_like(tsdf, dtype=np.int32)
+        nbr_cnt[1:, :, :] += solid_cur[:-1, :, :]
+        nbr_cnt[:-1, :, :] += solid_cur[1:, :, :]
+        nbr_cnt[:, 1:, :] += solid_cur[:, :-1, :]
+        nbr_cnt[:, :-1, :] += solid_cur[:, 1:, :]
+        nbr_cnt[:, :, 1:] += solid_cur[:, :, :-1]
+        nbr_cnt[:, :, :-1] += solid_cur[:, :, 1:]
+        pinched = (weight == 0.0) & (opp_x | opp_y | opp_z | (nbr_cnt >= 4))
+        if not np.any(pinched):
+            break
+        tsdf[pinched] = -0.25
+        weight[pinched] = 0.5
+
+    vertices, faces, normals, face_normals, quad_grid_coords = _extract_connected_dual_quads(
+        tsdf, weight, bmin, voxel_size
+    )
 
     return ReconstructedMesh(
         vertices=vertices,
@@ -479,6 +541,7 @@ def reconstruct_surface_from_depth(
         weight=weight,
         grid_min=bmin,
         voxel_size=voxel_size,
+        quad_grid_coords=quad_grid_coords,
     )
 
 
