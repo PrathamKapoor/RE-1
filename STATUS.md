@@ -42,11 +42,10 @@ Current acceptance/audit code checkpoint: `ae6e7cbc43034869f987c5481596142ebc9ec
 
 | Gate | Current state | Required next evidence |
 |---|---|---|
-| Orchestration automation | Fourth bounded refinement passed 84 join tests; Codex passed 153 snapshot tests but found four resolved, six partial and new R5-01. Automatic dispatcher integration is rejected; the persistent manual queue and ledgered external wrapper remain accepted | A new fail-closed plan must address `worktrees/orch-review/ORCH-REVIEW-5.result.json`; no uncontrolled refinement loop |
 | Single-file exported launcher | Windows Application Control blocks the unsigned Godot export before launch | An authorised trusted signing/execution environment; do not bypass policy. The portable signed-runtime build is physically accepted |
 | Blender automation | Application Control blocks bundled Blender DLLs | Runnable authorised host or signed/allowed Blender distribution |
 | RE1 installation provenance | Only directory metadata is verified | Owner/provenance and affected operation authorisations before target analysis or asset reuse |
 
 ## Next integration milestone
 
-The independent reconstruction verdict is complete and accepted. Automatic dispatch remains outside integration until a new fail-closed plan resolves the preserved Codex findings. Do not inspect Resident Evil binaries or assets until provenance and affected authorisations are explicit. The accepted technical build validates reusable gameplay only; it does not complete the owner's Spencer Mansion objective.
+Automatic dispatch is integrated through `dispatcher.py`, `queue_cli.py`, and `orchestration.json`: 126 focused tests and 197 full-project tests passed, Codex issued a final pass in `worktrees/flash/ORCH-ACCEPT-TELEMETRY.json`, and a real Flash task published `{"answer":42}` after deterministic acceptance. The first relative-path smoke correctly failed closed when OpenCode wrote outside its assigned worktree; automatic OpenCode tasks must use explicit absolute output paths. Evidence is in `runs/ORCH-REAL-SMOKE/status.json`. Do not inspect Resident Evil binaries or assets until provenance and affected authorisations are explicit. The accepted technical build validates reusable gameplay only; it does not complete the owner's Spencer Mansion objective.
