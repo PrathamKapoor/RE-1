@@ -17,7 +17,7 @@ func _ready() -> void:
 	var directory := args[source_index + 1]
 	var environment := EnvironmentAdapter.new()
 	environment.name = "Environment"
-	environment.display_baked_color = true
+	environment.display_baked_color = false
 	environment.camera_mesh_layer = CAMERA_MESH_LAYER
 	var status := environment.load_room(directory.path_join("reconstructed_scene.glb"),
 		directory.path_join("collision.json"))
@@ -27,6 +27,7 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	add_child(environment)
+	EnvironmentAdapter.add_indoor_lighting(self)
 	for entry in [["forward", KEY_W], ["back", KEY_S], ["left", KEY_A],
 			["right", KEY_D], ["run", KEY_SHIFT]]:
 		var key := InputEventKey.new()

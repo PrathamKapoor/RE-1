@@ -38,7 +38,8 @@ func _ready() -> void:
 	var directory := args[source_index + 1]
 	var environment := EnvironmentAdapter.new()
 	environment.name = "Environment"
-	environment.display_baked_color = true
+	environment.display_baked_color = false
+	environment.repair_unseen_atlas = true
 	environment.camera_mesh_layer = CAMERA_MESH_LAYER
 	var status := environment.load_room(directory.path_join("reconstructed_scene.glb"),
 		directory.path_join("collision.json"))

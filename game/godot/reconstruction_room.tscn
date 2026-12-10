@@ -5,7 +5,7 @@
 [sub_resource type="Environment" id="Environment_room"]
 ambient_light_source = 3
 ambient_light_color = Color(0.78, 0.85, 1, 1)
-ambient_light_energy = 0.85
+ambient_light_energy = 0.58
 
 [node name="ReconstructionRoom" type="Node3D"]
 script = ExtResource("1")

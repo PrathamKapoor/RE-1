@@ -7,7 +7,7 @@ background_mode = 1
 background_color = Color(0.06, 0.09, 0.11, 1)
 ambient_light_source = 3
 ambient_light_color = Color(0.82, 0.89, 1, 1)
-ambient_light_energy = 0.85
+ambient_light_energy = 0.58
 
 [node name="ReconstructionProgression" type="Node3D"]
 script = ExtResource("1")
