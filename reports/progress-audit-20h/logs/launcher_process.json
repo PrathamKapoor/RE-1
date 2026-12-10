@@ -1,0 +1,7 @@
+{
+  "launcher_pid": 3920,
+  "started_at_epoch": 1796835515.5678527,
+  "build": "build/RelayAnnex/PlayReconstruction.cmd",
+  "mode": "visible_foreground_real_time",
+  "save_isolation": "C:\\Pratham\\RE-1\\agent-bootstrap\\reports\\progress-audit-20h\\logs\\user-data"
+}

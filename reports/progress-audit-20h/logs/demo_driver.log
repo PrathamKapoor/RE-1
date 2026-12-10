@@ -1,0 +1,42 @@
+{"elapsed_seconds": 2.453, "action": "R reset to a deterministic west-room start"}
+{"elapsed_seconds": 2.594, "action": "capture 01-west-start.png: Fresh west-room start after physical R reset"}
+{"elapsed_seconds": 2.594, "action": "W forward for 1.50s"}
+{"elapsed_seconds": 4.406, "action": "S backward for 1.00s"}
+{"elapsed_seconds": 5.703, "action": "A left for 1.00s"}
+{"elapsed_seconds": 7.0, "action": "D right for 1.00s"}
+{"elapsed_seconds": 8.406, "action": "capture 02-directional-movement.png: Camera-relative movement in four directions"}
+{"elapsed_seconds": 8.406, "action": "Shift+W run for 2.00s"}
+{"elapsed_seconds": 10.813, "action": "capture 03-running.png: Running and character movement animation"}
+{"elapsed_seconds": 10.813, "action": "relative mouse move 360,0"}
+{"elapsed_seconds": 11.516, "action": "relative mouse move -360,0"}
+{"elapsed_seconds": 12.219, "action": "relative mouse move 0,90"}
+{"elapsed_seconds": 13.016, "action": "capture 04-camera-turn.png: Continuous mouse camera yaw and pitch"}
+{"elapsed_seconds": 13.031, "action": "RMB aim transition"}
+{"elapsed_seconds": 14.141, "action": "capture 05-shoulder-aim.png: Over-the-shoulder aim and FOV transition"}
+{"elapsed_seconds": 14.25, "action": "LMB fire"}
+{"elapsed_seconds": 15.047, "action": "capture 06-weapon-fire.png: Weapon firing and ammunition consumption"}
+{"elapsed_seconds": 15.047, "action": "RMB release"}
+{"elapsed_seconds": 15.453, "action": "capture 07-pause.png: Pause interface"}
+{"elapsed_seconds": 15.75, "action": "Esc resume"}
+{"elapsed_seconds": 16.047, "action": "R reset before progression demonstration"}
+{"elapsed_seconds": 16.047, "action": "W approach ceramic fuse for 2.00s"}
+{"elapsed_seconds": 18.656, "action": "E collect ceramic fuse"}
+{"elapsed_seconds": 18.766, "action": "capture 08-fuse-inventory.png: Environmental pickup and inventory update"}
+{"elapsed_seconds": 18.766, "action": "W approach relay for 1.20s"}
+{"elapsed_seconds": 20.578, "action": "E install ceramic fuse"}
+{"elapsed_seconds": 21.172, "action": "capture 09-powered-relay.png: Puzzle interaction and powered relay"}
+{"elapsed_seconds": 21.485, "action": "E open partition door"}
+{"elapsed_seconds": 21.485, "action": "W through partition doorway for 2.00s"}
+{"elapsed_seconds": 23.906, "action": "capture 10-east-transition.png: Doorway traversal and east-room transition"}
+{"elapsed_seconds": 24.203, "action": "F5 save checkpoint"}
+{"elapsed_seconds": 24.344, "action": "capture 11-checkpoint-save.png: Versioned checkpoint saving"}
+{"elapsed_seconds": 24.344, "action": "S move away from checkpoint for 1.00s"}
+{"elapsed_seconds": 25.938, "action": "F9 restore checkpoint"}
+{"elapsed_seconds": 26.094, "action": "capture 12-checkpoint-load.png: Checkpoint loading and state restoration"}
+{"elapsed_seconds": 26.391, "action": "1 use medkit interface"}
+{"elapsed_seconds": 26.688, "action": "2 use charge-pack interface"}
+{"elapsed_seconds": 26.828, "action": "capture 13-inventory-interface.png: Inventory and resource-management interface"}
+{"elapsed_seconds": 27.125, "action": "R reset after demonstration"}
+{"elapsed_seconds": 27.25, "action": "capture 14-reset.png: Gameplay reset without direct state manipulation"}
+{"elapsed_seconds": 27.688, "action": "capture 15-demo-complete-paused.png: Demonstration complete with inputs released"}
+{"duration_seconds": 27.688, "exit_code": 0, "video": {"file": "recordings/gameplay_demonstration.avi", "exists": true, "bytes": 111739390, "format": "Godot write-movie AVI"}}

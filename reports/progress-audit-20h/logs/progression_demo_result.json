@@ -1,0 +1,311 @@
+{
+  "task": "observable_reconstructed_gameplay_demo",
+  "build": {
+    "launcher": "C:\\Pratham\\RE-1\\agent-bootstrap\\build\\RelayAnnex\\Godot_v4.6.3-stable_windows_arm64_console.exe",
+    "pack": "C:\\Pratham\\RE-1\\agent-bootstrap\\build\\RelayAnnex\\Reconstruction.pck",
+    "pack_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+    "mode": "visible_foreground_real_time_with_godot_write_movie"
+  },
+  "save_isolation": "C:\\Pratham\\RE-1\\agent-bootstrap\\reports\\progress-audit-20h\\logs\\user-data",
+  "process_id": 7824,
+  "started_at": "2026-12-09T17:51:12.632008Z",
+  "actions": [
+    {
+      "elapsed_seconds": 2.765,
+      "action": "R reset to deterministic west-room start"
+    },
+    {
+      "elapsed_seconds": 2.781,
+      "action": "relative mouse move 628,0"
+    },
+    {
+      "elapsed_seconds": 3.5,
+      "action": "W approach locked partition for 0.19s"
+    },
+    {
+      "elapsed_seconds": 4.297,
+      "action": "E verify relay prerequisite"
+    },
+    {
+      "elapsed_seconds": 4.687,
+      "action": "capture p01-locked-partition.png: Unpowered partition and collision boundary"
+    },
+    {
+      "elapsed_seconds": 4.687,
+      "action": "relative mouse move 745,0"
+    },
+    {
+      "elapsed_seconds": 5.39,
+      "action": "Move toward charge pickup for 0.46s"
+    },
+    {
+      "elapsed_seconds": 6.14,
+      "action": "relative mouse move 512,0"
+    },
+    {
+      "elapsed_seconds": 6.844,
+      "action": "Approach west charge pack for 0.23s"
+    },
+    {
+      "elapsed_seconds": 7.687,
+      "action": "E collect west charge pack"
+    },
+    {
+      "elapsed_seconds": 7.953,
+      "action": "capture p02-charge-pickup.png: Charge-pack pickup and inventory update"
+    },
+    {
+      "elapsed_seconds": 7.953,
+      "action": "relative mouse move 0,0"
+    },
+    {
+      "elapsed_seconds": 8.656,
+      "action": "Approach west medkit for 0.34s"
+    },
+    {
+      "elapsed_seconds": 9.594,
+      "action": "E collect west medkit"
+    },
+    {
+      "elapsed_seconds": 9.75,
+      "action": "capture p03-medkit-pickup.png: Medkit pickup and inventory update"
+    },
+    {
+      "elapsed_seconds": 9.75,
+      "action": "relative mouse move 628,0"
+    },
+    {
+      "elapsed_seconds": 10.453,
+      "action": "Approach ceramic fuse for 1.11s"
+    },
+    {
+      "elapsed_seconds": 12.172,
+      "action": "E verify occupied inventory slots"
+    },
+    {
+      "elapsed_seconds": 12.469,
+      "action": "2 consume charge pack to free slot"
+    },
+    {
+      "elapsed_seconds": 12.781,
+      "action": "E collect ceramic fuse"
+    },
+    {
+      "elapsed_seconds": 13.172,
+      "action": "capture p04-fuse-collected.png: Ceramic fuse collected after inventory management"
+    },
+    {
+      "elapsed_seconds": 13.172,
+      "action": "relative mouse move 1008,0"
+    },
+    {
+      "elapsed_seconds": 13.875,
+      "action": "Approach west relay for 0.82s"
+    },
+    {
+      "elapsed_seconds": 15.297,
+      "action": "E install ceramic fuse"
+    },
+    {
+      "elapsed_seconds": 16.187,
+      "action": "capture p05-relay-powered.png: Relay puzzle completion and power activation"
+    },
+    {
+      "elapsed_seconds": 16.187,
+      "action": "relative mouse move -380,0"
+    },
+    {
+      "elapsed_seconds": 16.89,
+      "action": "Approach partition for 0.23s"
+    },
+    {
+      "elapsed_seconds": 17.734,
+      "action": "E open powered partition"
+    },
+    {
+      "elapsed_seconds": 17.734,
+      "action": "relative mouse move 0,0"
+    },
+    {
+      "elapsed_seconds": 18.437,
+      "action": "Walk through partition into east room for 0.43s"
+    },
+    {
+      "elapsed_seconds": 19.469,
+      "action": "E collect east charge pack"
+    },
+    {
+      "elapsed_seconds": 19.75,
+      "action": "capture p06-east-room.png: Continuous doorway transition and east-room pickup"
+    },
+    {
+      "elapsed_seconds": 20.047,
+      "action": "F5 save east checkpoint"
+    },
+    {
+      "elapsed_seconds": 20.062,
+      "action": "relative mouse move 628,0"
+    },
+    {
+      "elapsed_seconds": 20.765,
+      "action": "Move away from checkpoint for 0.19s"
+    },
+    {
+      "elapsed_seconds": 21.609,
+      "action": "F9 restore east checkpoint"
+    },
+    {
+      "elapsed_seconds": 22.094,
+      "action": "capture p07-checkpoint-restored.png: Restored east checkpoint through physical input"
+    },
+    {
+      "elapsed_seconds": 22.39,
+      "action": "1 use medkit interface"
+    },
+    {
+      "elapsed_seconds": 22.703,
+      "action": "2 use charge-pack interface"
+    },
+    {
+      "elapsed_seconds": 23.125,
+      "action": "capture p08-inventory-use.png: Inventory resource-use interface"
+    },
+    {
+      "elapsed_seconds": 23.422,
+      "action": "R reset after successful progression"
+    },
+    {
+      "elapsed_seconds": 24.312,
+      "action": "capture p09-progression-complete.png: Successful progression demonstration complete"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/p01-locked-partition.png",
+      "feature": "Unpowered partition and collision boundary",
+      "elapsed_seconds": 4.687,
+      "timestamp_utc": "2026-12-09T17:51:17.317616Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p02-charge-pickup.png",
+      "feature": "Charge-pack pickup and inventory update",
+      "elapsed_seconds": 7.953,
+      "timestamp_utc": "2026-12-09T17:51:20.585853Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p03-medkit-pickup.png",
+      "feature": "Medkit pickup and inventory update",
+      "elapsed_seconds": 9.75,
+      "timestamp_utc": "2026-12-09T17:51:22.384874Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p04-fuse-collected.png",
+      "feature": "Ceramic fuse collected after inventory management",
+      "elapsed_seconds": 13.172,
+      "timestamp_utc": "2026-12-09T17:51:25.806515Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p05-relay-powered.png",
+      "feature": "Relay puzzle completion and power activation",
+      "elapsed_seconds": 16.187,
+      "timestamp_utc": "2026-12-09T17:51:28.822758Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p06-east-room.png",
+      "feature": "Continuous doorway transition and east-room pickup",
+      "elapsed_seconds": 19.75,
+      "timestamp_utc": "2026-12-09T17:51:32.389282Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p07-checkpoint-restored.png",
+      "feature": "Restored east checkpoint through physical input",
+      "elapsed_seconds": 22.094,
+      "timestamp_utc": "2026-12-09T17:51:34.732925Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p08-inventory-use.png",
+      "feature": "Inventory resource-use interface",
+      "elapsed_seconds": 23.125,
+      "timestamp_utc": "2026-12-09T17:51:35.762876Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/p09-progression-complete.png",
+      "feature": "Successful progression demonstration complete",
+      "elapsed_seconds": 24.312,
+      "timestamp_utc": "2026-12-09T17:51:36.947061Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    }
+  ],
+  "window": 2163884,
+  "ended_at": "2026-12-09T17:51:36.950061Z",
+  "duration_seconds": 24.312,
+  "process_exit_code": 0,
+  "video": {
+    "file": "recordings/gameplay_progression.avi",
+    "exists": true,
+    "bytes": 91337776,
+    "format": "Godot write-movie AVI"
+  }
+}

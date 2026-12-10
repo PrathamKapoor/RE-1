@@ -1,0 +1,385 @@
+{
+  "task": "observable_reconstructed_gameplay_demo",
+  "build": {
+    "launcher": "C:\\Pratham\\RE-1\\agent-bootstrap\\build\\RelayAnnex\\Godot_v4.6.3-stable_windows_arm64_console.exe",
+    "pack": "C:\\Pratham\\RE-1\\agent-bootstrap\\build\\RelayAnnex\\Reconstruction.pck",
+    "pack_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+    "mode": "visible_foreground_real_time_with_godot_write_movie"
+  },
+  "save_isolation": "C:\\Pratham\\RE-1\\agent-bootstrap\\reports\\progress-audit-20h\\logs\\user-data",
+  "process_id": 25876,
+  "started_at": "2026-12-09T17:19:35.876383Z",
+  "actions": [
+    {
+      "elapsed_seconds": 2.453,
+      "action": "R reset to a deterministic west-room start"
+    },
+    {
+      "elapsed_seconds": 2.594,
+      "action": "capture 01-west-start.png: Fresh west-room start after physical R reset"
+    },
+    {
+      "elapsed_seconds": 2.594,
+      "action": "W forward for 1.50s"
+    },
+    {
+      "elapsed_seconds": 4.406,
+      "action": "S backward for 1.00s"
+    },
+    {
+      "elapsed_seconds": 5.703,
+      "action": "A left for 1.00s"
+    },
+    {
+      "elapsed_seconds": 7.0,
+      "action": "D right for 1.00s"
+    },
+    {
+      "elapsed_seconds": 8.406,
+      "action": "capture 02-directional-movement.png: Camera-relative movement in four directions"
+    },
+    {
+      "elapsed_seconds": 8.406,
+      "action": "Shift+W run for 2.00s"
+    },
+    {
+      "elapsed_seconds": 10.813,
+      "action": "capture 03-running.png: Running and character movement animation"
+    },
+    {
+      "elapsed_seconds": 10.813,
+      "action": "relative mouse move 360,0"
+    },
+    {
+      "elapsed_seconds": 11.516,
+      "action": "relative mouse move -360,0"
+    },
+    {
+      "elapsed_seconds": 12.219,
+      "action": "relative mouse move 0,90"
+    },
+    {
+      "elapsed_seconds": 13.016,
+      "action": "capture 04-camera-turn.png: Continuous mouse camera yaw and pitch"
+    },
+    {
+      "elapsed_seconds": 13.031,
+      "action": "RMB aim transition"
+    },
+    {
+      "elapsed_seconds": 14.141,
+      "action": "capture 05-shoulder-aim.png: Over-the-shoulder aim and FOV transition"
+    },
+    {
+      "elapsed_seconds": 14.25,
+      "action": "LMB fire"
+    },
+    {
+      "elapsed_seconds": 15.047,
+      "action": "capture 06-weapon-fire.png: Weapon firing and ammunition consumption"
+    },
+    {
+      "elapsed_seconds": 15.047,
+      "action": "RMB release"
+    },
+    {
+      "elapsed_seconds": 15.453,
+      "action": "capture 07-pause.png: Pause interface"
+    },
+    {
+      "elapsed_seconds": 15.75,
+      "action": "Esc resume"
+    },
+    {
+      "elapsed_seconds": 16.047,
+      "action": "R reset before progression demonstration"
+    },
+    {
+      "elapsed_seconds": 16.047,
+      "action": "W approach ceramic fuse for 2.00s"
+    },
+    {
+      "elapsed_seconds": 18.656,
+      "action": "E collect ceramic fuse"
+    },
+    {
+      "elapsed_seconds": 18.766,
+      "action": "capture 08-fuse-inventory.png: Environmental pickup and inventory update"
+    },
+    {
+      "elapsed_seconds": 18.766,
+      "action": "W approach relay for 1.20s"
+    },
+    {
+      "elapsed_seconds": 20.578,
+      "action": "E install ceramic fuse"
+    },
+    {
+      "elapsed_seconds": 21.172,
+      "action": "capture 09-powered-relay.png: Puzzle interaction and powered relay"
+    },
+    {
+      "elapsed_seconds": 21.485,
+      "action": "E open partition door"
+    },
+    {
+      "elapsed_seconds": 21.485,
+      "action": "W through partition doorway for 2.00s"
+    },
+    {
+      "elapsed_seconds": 23.906,
+      "action": "capture 10-east-transition.png: Doorway traversal and east-room transition"
+    },
+    {
+      "elapsed_seconds": 24.203,
+      "action": "F5 save checkpoint"
+    },
+    {
+      "elapsed_seconds": 24.344,
+      "action": "capture 11-checkpoint-save.png: Versioned checkpoint saving"
+    },
+    {
+      "elapsed_seconds": 24.344,
+      "action": "S move away from checkpoint for 1.00s"
+    },
+    {
+      "elapsed_seconds": 25.938,
+      "action": "F9 restore checkpoint"
+    },
+    {
+      "elapsed_seconds": 26.094,
+      "action": "capture 12-checkpoint-load.png: Checkpoint loading and state restoration"
+    },
+    {
+      "elapsed_seconds": 26.391,
+      "action": "1 use medkit interface"
+    },
+    {
+      "elapsed_seconds": 26.688,
+      "action": "2 use charge-pack interface"
+    },
+    {
+      "elapsed_seconds": 26.828,
+      "action": "capture 13-inventory-interface.png: Inventory and resource-management interface"
+    },
+    {
+      "elapsed_seconds": 27.125,
+      "action": "R reset after demonstration"
+    },
+    {
+      "elapsed_seconds": 27.25,
+      "action": "capture 14-reset.png: Gameplay reset without direct state manipulation"
+    },
+    {
+      "elapsed_seconds": 27.688,
+      "action": "capture 15-demo-complete-paused.png: Demonstration complete with inputs released"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-west-start.png",
+      "feature": "Fresh west-room start after physical R reset",
+      "elapsed_seconds": 2.594,
+      "timestamp_utc": "2026-12-09T17:19:38.469021Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/02-directional-movement.png",
+      "feature": "Camera-relative movement in four directions",
+      "elapsed_seconds": 8.406,
+      "timestamp_utc": "2026-12-09T17:19:44.275805Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/03-running.png",
+      "feature": "Running and character movement animation",
+      "elapsed_seconds": 10.813,
+      "timestamp_utc": "2026-12-09T17:19:46.678084Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/04-camera-turn.png",
+      "feature": "Continuous mouse camera yaw and pitch",
+      "elapsed_seconds": 13.016,
+      "timestamp_utc": "2026-12-09T17:19:48.886623Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/05-shoulder-aim.png",
+      "feature": "Over-the-shoulder aim and FOV transition",
+      "elapsed_seconds": 14.141,
+      "timestamp_utc": "2026-12-09T17:19:50.001583Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/06-weapon-fire.png",
+      "feature": "Weapon firing and ammunition consumption",
+      "elapsed_seconds": 15.047,
+      "timestamp_utc": "2026-12-09T17:19:50.915954Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/07-pause.png",
+      "feature": "Pause interface",
+      "elapsed_seconds": 15.453,
+      "timestamp_utc": "2026-12-09T17:19:51.315019Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/08-fuse-inventory.png",
+      "feature": "Environmental pickup and inventory update",
+      "elapsed_seconds": 18.766,
+      "timestamp_utc": "2026-12-09T17:19:54.634649Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/09-powered-relay.png",
+      "feature": "Puzzle interaction and powered relay",
+      "elapsed_seconds": 21.172,
+      "timestamp_utc": "2026-12-09T17:19:57.047359Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/10-east-transition.png",
+      "feature": "Doorway traversal and east-room transition",
+      "elapsed_seconds": 23.906,
+      "timestamp_utc": "2026-12-09T17:19:59.776922Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/11-checkpoint-save.png",
+      "feature": "Versioned checkpoint saving",
+      "elapsed_seconds": 24.344,
+      "timestamp_utc": "2026-12-09T17:20:00.210093Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/12-checkpoint-load.png",
+      "feature": "Checkpoint loading and state restoration",
+      "elapsed_seconds": 26.094,
+      "timestamp_utc": "2026-12-09T17:20:01.958037Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/13-inventory-interface.png",
+      "feature": "Inventory and resource-management interface",
+      "elapsed_seconds": 26.828,
+      "timestamp_utc": "2026-12-09T17:20:02.689823Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/14-reset.png",
+      "feature": "Gameplay reset without direct state manipulation",
+      "elapsed_seconds": 27.25,
+      "timestamp_utc": "2026-12-09T17:20:03.113253Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    },
+    {
+      "file": "screenshots/15-demo-complete-paused.png",
+      "feature": "Demonstration complete with inputs released",
+      "elapsed_seconds": 27.688,
+      "timestamp_utc": "2026-12-09T17:20:03.558934Z",
+      "build_sha256": "7959bf6c87b801bdb880b8bf6e47a303e693c53a91c168fd470d67f18c223355",
+      "client_bounds_px": [
+        320,
+        210,
+        1600,
+        930
+      ]
+    }
+  ],
+  "window": 10029388,
+  "ended_at": "2026-12-09T17:20:03.561884Z",
+  "duration_seconds": 27.688,
+  "process_exit_code": 0,
+  "video": {
+    "file": "recordings/gameplay_demonstration.avi",
+    "exists": true,
+    "bytes": 111739390,
+    "format": "Godot write-movie AVI"
+  }
+}
