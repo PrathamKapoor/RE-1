@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T10:33:57.567Z",
+  "generated_at": "2026-12-09T17:21:42.368Z",
   "summary": {
-    "verified_external_invocations": 35,
-    "completed_external_invocations": 29,
-    "failed_external_invocations": 6,
+    "verified_external_invocations": 41,
+    "completed_external_invocations": 33,
+    "failed_external_invocations": 7,
     "orchestrator_internal_agents": 3,
-    "orchestrator_integration_commits": 20,
-    "planned_uninvoked_task_ids": [],
+    "orchestrator_integration_commits": 21,
+    "planned_uninvoked_task_ids": [
+      "FAILCLOSE-SMOKE"
+    ],
     "simulated_external_agents": 0
   },
   "external_executions": [
@@ -2260,6 +2262,380 @@
         ],
         "occurred_at": "2026-12-09T10:29:18.883Z"
       }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FAILCLOSE-1-8d70eae54734",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FAILCLOSE-1",
+      "runtime": "flash",
+      "provider": "OpenCode Zen",
+      "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-09T10:53:44.916Z",
+      "ended_at": "2026-12-09T11:13:45.970Z",
+      "duration_seconds": 1200.734,
+      "process_id": 24108,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": "ses_da58fdbabffeZtwFfyBLECtZ5E",
+      "token_usage": {
+        "input": 433195,
+        "output": 29203,
+        "reasoning": 43692,
+        "cache": {
+          "read": 20385408,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "dispatcher.py",
+          "change": "modified",
+          "sha256_before": "303fbd7811677802ef3d5ccc3f2ac5e935a33368c741a46660c638362549d1ef",
+          "sha256_after": "efb283c8d7c91e2353c68d142d841375df7b7af4701236dd602e017ab47481d9"
+        },
+        {
+          "path": "queue_cli.py",
+          "change": "modified",
+          "sha256_before": "f9d9781b118c73613b4ea35f34497fb9f7a178c668b9d7756b15ff3c88a1b6df",
+          "sha256_after": "150e214eb7744cac4e628c729d0ecbe5fd7a3ea97ce0e5356ef97793b24ed62f"
+        },
+        {
+          "path": "tests/test_dispatcher.py",
+          "change": "modified",
+          "sha256_before": "3a295b56729d61c6e792b283583eec517d34ec56a7a816808e327cefe38b57cc",
+          "sha256_after": "5b4d3f78ac42dc85cd550d14baffb91de4dbc0234489b3d23061eaa68abcdca1"
+        },
+        {
+          "path": "tests/test_queue.py",
+          "change": "modified",
+          "sha256_before": "c9b145776a7bb32c01501831a6a7cb77a585b4a029fc65e55185d4cc00fcb6e6",
+          "sha256_after": "109ee693ed6a425424c9ca6b860c1dfcf32e45fac736622326c8e04362949cd7"
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-1\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-1\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "timed_out_partial",
+        "reviewer": "Kimi",
+        "evidence": [
+          "runs/ORCH-FAILCLOSE-1/wrapper.log",
+          "runs/ORCH-FAILCLOSE-1/integration-result.json"
+        ],
+        "tests": [
+          "93 tests run; 92 passed; one compatibility error; no direct child of timed-out root remained"
+        ],
+        "occurred_at": "2026-12-09T11:43:51.921Z"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FAILCLOSE-1-7947e8d4772c",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FAILCLOSE-1",
+      "runtime": "flash",
+      "provider": "OpenCode Zen",
+      "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-09T11:28:14.887Z",
+      "ended_at": "2026-12-09T11:34:13.945Z",
+      "duration_seconds": 358.703,
+      "process_id": 21696,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_da58fdbabffeZtwFfyBLECtZ5E",
+      "token_usage": {
+        "input": 16656,
+        "output": 5866,
+        "reasoning": 4105,
+        "cache": {
+          "read": 4581376,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "README.md",
+          "change": "modified",
+          "sha256_before": "9aefe79fa303bd211b020a85ab8fd2c8e88f8f52792a97b9bd17c442f66cfb00",
+          "sha256_after": "aa0699244ae09b20580562f9eeb482028b9272dea6085cad0f10f167f9c5de13"
+        },
+        {
+          "path": "dispatcher.py",
+          "change": "modified",
+          "sha256_before": "efb283c8d7c91e2353c68d142d841375df7b7af4701236dd602e017ab47481d9",
+          "sha256_after": "86fda507f157e3c497f7e84cd5a2727d9f4e0528cbcc2db07e1bdc98eb456854"
+        },
+        {
+          "path": "failclose-1.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "666a39ba3eab3338a3ce741d53c5f1d1990cae71f6ea1432d7726812af88937e"
+        },
+        {
+          "path": "tests/test_dispatcher.py",
+          "change": "modified",
+          "sha256_before": "5b4d3f78ac42dc85cd550d14baffb91de4dbc0234489b3d23061eaa68abcdca1",
+          "sha256_after": "f9de970f15ce0210c6ac2bb44e8ee3b02f652ba23e8c2c42814b50c3314b0a00"
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-1\\resume1\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-1\\resume1\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "implemented_pending_independent_review",
+        "reviewer": "Kimi",
+        "evidence": [
+          "worktrees/flash/failclose-1.result.json",
+          "runs/ORCH-FAILCLOSE-1/integration-result.json"
+        ],
+        "tests": [
+          "94 dispatcher/queue tests passed in 51.844 seconds"
+        ],
+        "occurred_at": "2026-12-09T11:43:51.921Z"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FAILCLOSE-REVIEW-2ce56929bb74",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FAILCLOSE-REVIEW",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\failclose-review",
+      "started_at": "2026-12-09T11:45:31.609Z",
+      "ended_at": "2026-12-09T11:52:04.890Z",
+      "duration_seconds": 392.813,
+      "process_id": 21448,
+      "exit_code": 1,
+      "status": "failed",
+      "error": {
+        "type": "turn.failed",
+        "error": {
+          "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying."
+        }
+      },
+      "provider_request_id": "01a25a9f-86f1-7c91-984f-c9f8cdbf2c94",
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "ORCH-FAILCLOSE-REVIEW.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "4a4615743a79687c28e5f27aede259a9e642da863cb4a71e3d24ff9a7f973343"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-REVIEW\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-REVIEW\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "changes_required_provider_refusal_after_report",
+        "reviewer": "A1 / Codex",
+        "evidence": [
+          "worktrees/failclose-review/ORCH-FAILCLOSE-REVIEW.result.json",
+          "runs/ORCH-FAILCLOSE-REVIEW/result.json"
+        ],
+        "tests": [
+          "165 full-discovery tests passed",
+          "41 independent probes reproduced residuals",
+          "Two bounded Windows fixtures accepted answer 42"
+        ],
+        "occurred_at": "2026-12-09T13:58:19.563Z"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FAILCLOSE-VERIFY-707278472929",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FAILCLOSE-VERIFY",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\failclose-verify",
+      "started_at": "2026-12-09T14:04:02.859Z",
+      "ended_at": "2026-12-09T14:10:05.251Z",
+      "duration_seconds": 362.235,
+      "process_id": 32524,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25b1e-53fd-70c2-b506-097dff3bab1e",
+      "token_usage": {
+        "input_tokens": 1416325,
+        "cached_input_tokens": 1337088,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13373,
+        "reasoning_output_tokens": 969
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-FAILCLOSE-VERIFY.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "62f5eb479506ff9fe188565f58b9fd440092e31b3657cbc3e2e07bb0d430c576"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-VERIFY\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-VERIFY\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "changes_required",
+        "reviewer": "A1 / Codex",
+        "evidence": [
+          "worktrees/failclose-verify/ORCH-FAILCLOSE-VERIFY.result.json"
+        ],
+        "tests": [
+          "172 discovery tests passed",
+          "Bounded Windows provider and acceptance fixtures published answer 42",
+          "Independent probes reproduced VERIFY-01 through VERIFY-07"
+        ],
+        "occurred_at": "2026-12-09T15:22:30.089Z"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FAILCLOSE-FINAL-bb4f05cc9360",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FAILCLOSE-FINAL",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\failclose-final",
+      "started_at": "2026-12-09T15:31:49.589Z",
+      "ended_at": "2026-12-09T15:36:47.229Z",
+      "duration_seconds": 297.469,
+      "process_id": 23932,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25b6e-aea2-7942-a0d7-5ba12e404b6f",
+      "token_usage": {
+        "input_tokens": 1300777,
+        "cached_input_tokens": 1222272,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11340,
+        "reasoning_output_tokens": 1049
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-FAILCLOSE-FINAL.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "ec4178a07ba170394f002402b4a63666ec56a3885c71a31c9c7dfba07f7447c9"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-FINAL\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-FINAL\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "changes_required",
+        "reviewer": "A1 / Codex",
+        "evidence": [
+          "worktrees/failclose-final/ORCH-FAILCLOSE-FINAL.result.json"
+        ],
+        "tests": [
+          "180 discovery tests passed",
+          "Bounded Windows fixture published answer 42 and released owned resources",
+          "Independent probes reproduced FINAL-01 through FINAL-05"
+        ],
+        "occurred_at": "2026-12-09T16:13:02.298Z"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FAILCLOSE-ACCEPT-fde30091b57a",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FAILCLOSE-ACCEPT",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\failclose-accept",
+      "started_at": "2026-12-09T16:23:41.669Z",
+      "ended_at": "2026-12-09T16:27:58.159Z",
+      "duration_seconds": 256.344,
+      "process_id": 10124,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25b9e-2c90-7e60-87f6-19609c1e6046",
+      "token_usage": {
+        "input_tokens": 813016,
+        "cached_input_tokens": 747008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10160,
+        "reasoning_output_tokens": 623
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-FAILCLOSE-ACCEPT.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "6de4e3998c25d7f7510ebd765b36a9d732a7f9ecc79edf0a27557479fea2540c"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-ACCEPT\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FAILCLOSE-ACCEPT\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
     }
   ],
   "orchestrator_internal_agents": [
@@ -2497,6 +2873,15 @@
       "commit": "8e992910c7585ed8c623e88f7117aff0f6dace50",
       "timestamp": "2026-12-09T14:31:37+05:30",
       "subject": "docs: checkpoint verified execution and playable acceptance",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+      "timestamp": "2026-12-09T16:11:35+05:30",
+      "subject": "chore: record multi-agent acceptance and review boundaries",
       "source_tasks": [],
       "actor": "Kimi integration authority"
     }
@@ -10330,6 +10715,3399 @@
       "reason": "policy_reviewed_single_same_route_retry: authorised synthetic empty-room imagery; prior 422 reviewed; same OpenRouter Nemotron only; stop on renewed refusal; no alternative provider or paid fallback",
       "route_id": "A3",
       "parent_decision": "858ca4d2b1dadf4642206f08bdda8508e8071266f4fb2433e07d4a8e035d0a0b",
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T10:52:22.276070Z",
+      "task_id": "ORCH-FAILCLOSE-1",
+      "queue_agent": "flash",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "advanced_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T10:52:22.276070Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "engineering",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T10:52:22.276070Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T10:52:22.276070Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "normal",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T10:52:22.276070Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T10:52:22.276070Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T10:52:22.276070Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 72,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-13T15:13:34Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z"
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 91,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-09T10:05:04Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T09:12:45.132817Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 244375,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 2,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 411021,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 2,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 411021,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T10:52:22.276070Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "b6f8a61276bd991cb27bc441b8f66904a1c045ec11073cd54cb20bdf68cad7fa"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T10:52:22.650Z",
+      "task_id": "ORCH-FAILCLOSE-1",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: owner explicitly requested Task A with Flash; Kimi supplied exact fail-closed contracts; free OpenCode Zen route; one bounded implementation; Codex independent review required; quota telemetry unavailable; no paid fallback",
+      "route_id": "A4",
+      "parent_decision": "b6f8a61276bd991cb27bc441b8f66904a1c045ec11073cd54cb20bdf68cad7fa",
+      "quota": {
+        "status": "unavailable",
+        "reason": "OpenCode aggregate history has no remaining allowance or reset"
+      },
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T11:28:13.941Z",
+      "task_id": "ORCH-FAILCLOSE-1",
+      "decision": "delegate",
+      "reason": "interrupted_session_recovery: resume same Flash provider/session once after bounded timeout; 92/93 tests green; one compatibility error; no alternative provider or paid fallback",
+      "route_id": "A4",
+      "parent_execution": "ORCH-FAILCLOSE-1-8d70eae54734",
+      "quota": {
+        "status": "unavailable"
+      },
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T11:44:33.472868Z",
+      "task_id": "ORCH-FAILCLOSE-REVIEW",
+      "queue_agent": "codex",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "advanced_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T11:44:33.472868Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "review",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T11:44:33.472868Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T11:44:33.472868Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "normal",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T11:44:33.472868Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T11:44:33.472868Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T11:44:33.472868Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 18,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 72,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-13T15:13:34Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 91,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-09T10:05:04Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T09:12:45.132817Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 2,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 532717,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T11:44:33.472868Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "443ce396cf4af05591f5b928a6e53ceb33c36838a17c75a7c94e7febfe3e167a"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T11:44:33.961Z",
+      "task_id": "ORCH-FAILCLOSE-REVIEW",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: Task A requires independent Codex acceptance of Flash implementation and all prior race reproductions; no paid fallback",
+      "route_id": "A1",
+      "parent_decision": "443ce396cf4af05591f5b928a6e53ceb33c36838a17c75a7c94e7febfe3e167a",
+      "cost": "unavailable",
+      "purchase_authorized": false
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T14:02:40.173043Z",
+      "task_id": "ORCH-FAILCLOSE-VERIFY",
+      "queue_agent": "codex",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "advanced_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T14:02:40.173043Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "review",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T14:02:40.173043Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T14:02:40.173043Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "normal",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T14:02:40.173043Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T14:02:40.173043Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T14:02:40.173043Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 19,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 19,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 19,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 19,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 72,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-13T15:13:34Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 91,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-09T10:05:04Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T09:12:45.132817Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T14:02:40.173043Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "de6a5c11eb104b8e92a0008ff8d71942553fa621830aaaee3520581cb481eeee"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T14:02:40.310Z",
+      "task_id": "ORCH-FAILCLOSE-VERIFY",
+      "decision": "delegate",
+      "reason": "policy_reviewed_same_provider_retry: narrow defensive local scheduler correctness review after prior report completed; no alternate provider or paid fallback",
+      "route_id": "A1",
+      "parent_decision": "de6a5c11eb104b8e92a0008ff8d71942553fa621830aaaee3520581cb481eeee",
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T15:30:30.855695Z",
+      "task_id": "ORCH-FAILCLOSE-FINAL",
+      "queue_agent": "codex",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "advanced_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T15:30:30.855695Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "review",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T15:30:30.855695Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T15:30:30.855695Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "normal",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T15:30:30.855695Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T15:30:30.855695Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T15:30:30.855695Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 20,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 20,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 20,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 20,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 72,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-13T15:13:34Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 91,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-09T10:05:04Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T09:12:45.132817Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T15:30:30.855695Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "455f5639706a6c79be9de0683eddda679807787872bbd5c92d0da801fada6545"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T15:30:30.993Z",
+      "task_id": "ORCH-FAILCLOSE-FINAL",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: same independent Codex reviewer must verify all seven previously reproduced lifecycle residuals before real dispatch; no paid fallback",
+      "route_id": "A1",
+      "parent_decision": "455f5639706a6c79be9de0683eddda679807787872bbd5c92d0da801fada6545",
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T16:23:41.241052Z",
+      "task_id": "ORCH-FAILCLOSE-ACCEPT",
+      "queue_agent": "codex",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "advanced_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T16:23:41.241052Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "review",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T16:23:41.241052Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T16:23:41.241052Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "normal",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T16:23:41.241052Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T16:23:41.241052Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T16:23:41.241052Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 21,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 21,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 21,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 21,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 72,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "stale_capture",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-13T15:13:34Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": 91,
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T09:12:45.132817Z",
+                  "reason": "reset_passed_refresh_required",
+                  "previous_observation": {
+                    "status": "verified",
+                    "value": "2026-12-09T10:05:04Z",
+                    "source": "state\\resources\\agy-usage.txt",
+                    "observed_at": "2026-12-09T09:12:45.132817Z"
+                  }
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T09:12:45.132817Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T16:23:41.241052Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "80c2110b88d434223ae43e4078abbf961a10210ffd5834d425f477d576b1e226"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T16:23:41.383Z",
+      "task_id": "ORCH-FAILCLOSE-ACCEPT",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: same Codex reviewer must verify FINAL-01 through FINAL-05 before real provider dispatch; no paid fallback",
+      "route_id": "A1",
+      "parent_decision": "80c2110b88d434223ae43e4078abbf961a10210ffd5834d425f477d576b1e226",
       "cost": "unavailable",
       "purchase_authorized": false,
       "retry_budget": 1
