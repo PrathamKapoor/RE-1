@@ -12,6 +12,7 @@ $project = Join-Path $runtime 'project'
 $build = Join-Path $runtime 'build'
 $evidence = Join-Path $runtime 'evidence'
 $executable = Join-Path $build 'RelayAnnex.exe'
+$pack = Join-Path $build 'RelayAnnex.pck'
 $priorRoaming = $env:APPDATA
 $priorLocal = $env:LOCALAPPDATA
 $exitCode = 1
@@ -23,36 +24,63 @@ try {
         Get-ChildItem $source -File | Where-Object Extension -In '.cfg','.gd','.godot','.tscn' |
             Copy-Item -Destination $project -Force
         Copy-Item (Join-Path $source 'checks') $project -Recurse -Force
+        if (Test-Path -LiteralPath (Join-Path $source 'assets')) {
+            Copy-Item (Join-Path $source 'assets') $project -Recurse -Force
+        }
+        $importLog = Join-Path $evidence 'import.log'
+        & $Editor --headless --path $project --log-file $importLog --import
+        if ($LASTEXITCODE -ne 0 -or (Select-String -LiteralPath $importLog -Pattern '^ERROR:', 'SCRIPT ERROR:' -Quiet)) {
+            throw "Godot asset import failed; see $importLog"
+        }
     }
     switch ($Mode) {
         test {
             $testLog = Join-Path $evidence 'headless.log'
-            & $Editor --headless --path $project --log-file $testLog --script res://checks/headless.gd --fixed-fps 60 --quit-after 1800
+            & $Editor --headless --path $project --log-file $testLog --script res://checks/headless.gd --fixed-fps 60 --quit-after 3600
             $exitCode = $LASTEXITCODE
-            if ($exitCode -eq 0 -and -not (Select-String -LiteralPath $testLog -SimpleMatch 'Native route failures: 0' -Quiet)) {
+            if ($exitCode -eq 0 -and (-not (Select-String -LiteralPath $testLog -SimpleMatch 'Native route failures: 0' -Quiet) -or
+                    (Select-String -LiteralPath $testLog -Pattern '^ERROR:', 'SCRIPT ERROR:' -Quiet))) {
+                $exitCode = 1
+            }
+            $characterLog = Join-Path $evidence 'character.log'
+            & $Editor --headless --path $project --log-file $characterLog --script res://checks/character_controller.gd --fixed-fps 60 --quit-after 3600
+            if ($LASTEXITCODE -ne 0 -or -not (Select-String -LiteralPath $characterLog -SimpleMatch 'CHAR-001 controller failures: 0' -Quiet) -or
+                    (Select-String -LiteralPath $characterLog -Pattern '^ERROR:', 'SCRIPT ERROR:' -Quiet)) {
                 $exitCode = 1
             }
         }
         export {
-            $installed = Join-Path $priorRoaming 'Godot/export_templates/4.6.3.stable'
+            $installed = Join-Path (Split-Path (Split-Path $Editor -Parent) -Parent) 'export_templates/templates'
             $templates = Join-Path $runtime 'Godot/export_templates/4.6.3.stable'
             New-Item -ItemType Directory -Force $templates | Out-Null
             Copy-Item "$installed/windows_release_arm64.exe","$installed/version.txt" $templates -Force
-            & $Editor --headless --path $project --log-file (Join-Path $evidence 'export.log') --export-release 'Windows ARM64' $executable
+            $exportLog = Join-Path $evidence 'export.log'
+            & $Editor --headless --path $project --log-file $exportLog --export-release 'Windows ARM64' $executable
             $exitCode = $LASTEXITCODE
+            if ($exitCode -eq 0 -and (Select-String -LiteralPath $exportLog -Pattern '^ERROR:', 'SCRIPT ERROR:' -Quiet)) {
+                $exitCode = 1
+            }
+            $packLog = Join-Path $evidence 'export-pack.log'
+            & $Editor --headless --path $project --log-file $packLog --export-pack 'Windows ARM64' $pack
+            if ($LASTEXITCODE -ne 0 -or (Select-String -LiteralPath $packLog -Pattern '^ERROR:', 'SCRIPT ERROR:' -Quiet)) {
+                $exitCode = 1
+            }
         }
         smoke {
             $capture = Join-Path $evidence ('smoke-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff'))
             New-Item -ItemType Directory $capture | Out-Null
-            $arguments = @('--log-file', '"' + (Join-Path $capture 'native.log') + '"', '--', '--smoke', '"' + $capture + '"')
-            $sha256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
+            $arguments = @('--main-pack', '"' + $pack + '"', '--log-file', '"' + (Join-Path $capture 'native.log') + '"', '--', '--smoke', '"' + $capture + '"')
+            $sha256 = (Get-FileHash -LiteralPath $Editor -Algorithm SHA256).Hash.ToLowerInvariant()
+            $packSha256 = (Get-FileHash -LiteralPath $pack -Algorithm SHA256).Hash.ToLowerInvariant()
             $clock = [Diagnostics.Stopwatch]::StartNew()
             try {
-                $process = Start-Process -FilePath $executable -ArgumentList $arguments -PassThru -WindowStyle Normal -WorkingDirectory $build
+                $process = Start-Process -FilePath $Editor -ArgumentList $arguments -PassThru -WindowStyle Normal -WorkingDirectory $build
             } catch {
                 [ordered]@{
-                    executable = $executable
+                    executable = $Editor
                     sha256 = $sha256
+                    game_pack = $pack
+                    game_pack_sha256 = $packSha256
                     arguments = $arguments -join ' '
                     exit_code = $null
                     launch_error = $_.Exception.Message
@@ -85,8 +113,10 @@ try {
             $nz = @($memory | Where-Object { $_ -gt 0 })
             $statistics = $nz | Measure-Object -Average -Maximum
             $report = [ordered]@{
-                executable = $executable
+                executable = $Editor
                 sha256 = $sha256
+                game_pack = $pack
+                game_pack_sha256 = $packSha256
                 native_window_observed = $windowSeen
                 arguments = $arguments -join ' '
                 exit_code = $exitCode
