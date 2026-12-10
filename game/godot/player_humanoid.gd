@@ -18,10 +18,12 @@ var boots: Array[MeshInstance3D] = []
 var stride := Vector3.ZERO
 var phase := 0.0
 var breath := 0.0
-var robot: Node3D
-var robot_player: AnimationPlayer
-var robot_animation := ""
+var character: Node3D
+var animation_player: AnimationPlayer
+var current_animation := ""
+var character_load_failed := false
 var fire_time := 0.0
+var hit_time := 0.0
 var death_played := false
 
 func _ready() -> void:
@@ -85,53 +87,79 @@ func _ready() -> void:
 		thighs.append(limb(0.086, 0.064, trousers))
 		shins.append(limb(0.066, 0.043, trousers))
 		boots.append(ellipsoid(self, Vector3.ZERO, Vector3(0.132, 0.147, 0.241), rubber))
-	_load_robot()
+	_load_character()
 	animate(0.0, Vector3.ZERO, false, false, 0.0, Vector3.FORWARD)
 
-func _load_robot() -> void:
-	if not ResourceLoader.exists("res://assets/robot-expressive/RobotExpressive.glb"):
+func _load_character() -> void:
+	var model_path := "res://assets/kaykit-adventurers/Rogue_Hooded.glb"
+	var weapon_path := "res://assets/kaykit-adventurers/crossbow_1handed.gltf"
+	if not ResourceLoader.exists(model_path) or not ResourceLoader.exists(weapon_path):
+		_fail_character_load("Licensed character or weapon asset is missing")
 		return
-	var scene: PackedScene = load("res://assets/robot-expressive/RobotExpressive.glb")
-	robot = scene.instantiate()
-	robot.scale = Vector3.ONE * 0.34
-	robot.rotation.y = PI
-	add_child(robot)
-	robot_player = robot.find_child("AnimationPlayer", true, false)
-	if robot_player == null:
-		robot.queue_free()
-		robot = null
+	var scene: PackedScene = load(model_path)
+	character = scene.instantiate()
+	character.scale = Vector3.ONE * 0.80
+	character.rotation.y = PI
+	add_child(character)
+	animation_player = character.find_child("AnimationPlayer", true, false)
+	if animation_player == null:
+		character.queue_free()
+		character = null
+		_fail_character_load("Licensed character has no AnimationPlayer")
 		return
-	for animation_name in ["Idle", "Walking", "Running"]:
-		var animation: Animation = robot_player.get_animation(animation_name)
+	for accessory in ["Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Knife", "Throwable"]:
+		var mesh := character.get_node_or_null(accessory) as MeshInstance3D
+		if mesh != null:
+			mesh.hide()
+	for animation_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B", "1H_Ranged_Aiming"]:
+		var animation: Animation = animation_player.get_animation(animation_name)
 		if animation != null:
 			animation.loop_mode = Animation.LOOP_LINEAR
-	var skeletons := robot.find_children("*", "Skeleton3D", true, false)
-	if not skeletons.is_empty():
-		var skeleton: Skeleton3D = skeletons[0]
-		if skeleton.find_bone("Palm2.R") >= 0:
-			var attachment := BoneAttachment3D.new()
-			attachment.name = "WeaponGrip"
-			attachment.bone_name = "Palm2.R"
-			skeleton.add_child(attachment)
-			weapon.reparent(attachment, false)
-			weapon.position = Vector3.ZERO
-			weapon.rotation = Vector3.ZERO
-			var grip_scale := attachment.global_basis.get_scale().x
-			if grip_scale > 0.0001:
-				weapon.scale = Vector3.ONE / grip_scale
+	var skeletons := character.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		_fail_character_load("Licensed character has no skeleton")
+		return
+	var skeleton: Skeleton3D = skeletons[0]
+	if skeleton.find_bone("handslot.r") < 0:
+		_fail_character_load("Licensed character has no right-hand slot")
+		return
+	var attachment := BoneAttachment3D.new()
+	attachment.name = "WeaponGrip"
+	attachment.bone_name = "handslot.r"
+	skeleton.add_child(attachment)
+	for child in weapon.get_children():
+		if child != muzzle:
+			child.queue_free()
+	var crossbow: Node3D = load(weapon_path).instantiate()
+	weapon.add_child(crossbow)
+	weapon.reparent(attachment, false)
+	weapon.position = Vector3.ZERO
+	weapon.rotation = Vector3.ZERO
+	muzzle.position = Vector3(0, 0, -0.58)
+	var grip_scale := attachment.global_basis.get_scale().x
+	if grip_scale > 0.0001:
+		weapon.scale = Vector3.ONE / grip_scale
 	torso.hide()
 	head.hide()
 	for limb_mesh in upper_arms + forearms + hands + thighs + shins + boots:
 		limb_mesh.hide()
 
+func _fail_character_load(reason: String) -> void:
+	character_load_failed = true
+	push_error("Character load failed: " + reason)
+
 func fire_animation() -> void:
-	if robot_player != null and not death_played:
+	if animation_player != null and not death_played:
 		fire_time = 0.35
 
+func play_hit() -> void:
+	if animation_player != null and not death_played:
+		hit_time = 0.35
+
 func play_death() -> void:
-	if robot_player != null and not death_played:
+	if animation_player != null and not death_played:
 		death_played = true
-		robot_player.play("Death", 0.08)
+		animation_player.play("Death_A", 0.08)
 
 func animate(delta: float, travel: Vector3, running: bool, aiming: bool, aim: float, view: Vector3, target := Vector3.INF) -> void:
 	var speed := travel.length()
@@ -154,7 +182,7 @@ func animate(delta: float, travel: Vector3, running: bool, aiming: bool, aim: fl
 	head.rotation.x = view.y * aim * 0.42
 	head.rotation.y = torso.rotation.y * 0.4
 
-	if robot == null:
+	if character == null:
 		weapon.position = torso.transform * Vector3(lerpf(0.085, 0.145, aim), lerpf(1.12, 1.305, aim),
 			lerpf(-0.239, -0.283, aim))
 	var sight := view
@@ -163,21 +191,22 @@ func animate(delta: float, travel: Vector3, running: bool, aiming: bool, aim: fl
 		var toward_target := (target - weapon_origin).normalized()
 		if toward_target.dot(view) > 0.65 and absf(toward_target.y) < 0.97:
 			sight = toward_target
-	if robot == null:
+	if character == null:
 		weapon.basis = Basis.looking_at(Vector3(-0.17, -0.37, -1.0).normalized().slerp(sight, aim))
 	else:
 		var grip_scale := weapon.global_basis.get_scale()
 		weapon.global_basis = Basis.looking_at(global_basis * sight).scaled(grip_scale)
-	if robot != null:
+	if character != null:
 		if death_played:
 			return
 		fire_time = maxf(0.0, fire_time - delta)
-		robot.position.y = bob * 0.25
-		robot.rotation.y = PI + torso.rotation.y
-		var desired := "Punch" if fire_time > 0.0 else "Running" if running and speed > 0.12 else "Walking" if speed > 0.12 else "Idle"
-		if robot_animation != desired or not robot_player.is_playing():
-			robot_animation = desired
-			robot_player.play(desired, 0.12)
+		hit_time = maxf(0.0, hit_time - delta)
+		character.position.y = bob * 0.25
+		character.rotation.y = PI + torso.rotation.y
+		var desired := "Hit_A" if hit_time > 0.0 else "1H_Ranged_Shoot" if fire_time > 0.0 else "1H_Ranged_Aiming" if aiming else "Running_A" if running and speed > 0.12 else "Walking_A" if speed > 0.12 else "Idle"
+		if current_animation != desired or not animation_player.is_playing():
+			current_animation = desired
+			animation_player.play(desired, 0.12)
 		return
 
 	for index in 2:

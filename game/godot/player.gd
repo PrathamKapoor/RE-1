@@ -103,6 +103,8 @@ func damage(amount: int) -> void:
 		visual.position.y = 0.34
 		visual.rotation.z = 1.45
 		humanoid.play_death()
+	else:
+		humanoid.play_hit()
 
 func _physics_process(delta: float) -> void:
 	hit_flash = maxf(0.0, hit_flash - delta)

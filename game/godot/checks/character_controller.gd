@@ -16,16 +16,16 @@ func run() -> void:
 	await physics_frames(6)
 	var rig := player.visual.get_node_or_null("Humanoid")
 	expect(rig != null, "player instantiates an articulated humanoid")
-	expect(rig != null and rig.robot != null, "licensed skeletal model loads instead of fallback")
+	expect(rig != null and rig.character != null, "licensed skeletal model loads instead of fallback")
 	player.yaw = PI / 2.0
 	Input.action_press("forward")
 	await physics_frames(12)
 	expect(player.position.x < -0.35 and absf(player.position.z) < 0.05, "forward input follows camera yaw")
 	if rig != null:
 		expect(rig.get("motion") == &"walk", "moving without sprint selects walk")
-		if rig.robot != null:
+		if rig.character != null:
 			await physics_frames(2)
-			expect(rig.robot_player.current_animation == "Walking" and rig.robot_player.is_playing(),
+			expect(rig.animation_player.current_animation == "Walking_A" and rig.animation_player.is_playing(),
 				"walk plays the skeletal Walking animation")
 		else:
 			var boots: Array = rig.get("boots")
@@ -41,8 +41,8 @@ func run() -> void:
 	await physics_frames(12)
 	if rig != null:
 		expect(rig.get("motion") == &"idle", "releasing controls settles into idle")
-		expect(rig.robot_player.get_animation("Walking").loop_mode == Animation.LOOP_LINEAR
-			and rig.robot_player.get_animation("Running").loop_mode == Animation.LOOP_LINEAR,
+		expect(rig.animation_player.get_animation("Walking_A").loop_mode == Animation.LOOP_LINEAR
+			and rig.animation_player.get_animation("Running_A").loop_mode == Animation.LOOP_LINEAR,
 			"locomotion animations loop without end-of-clip stalls")
 
 	var start_fov := player.camera.fov
@@ -62,11 +62,11 @@ func run() -> void:
 			"held emitter converges on the camera sight line at the floor")
 		var weapon := muzzle.get_parent() as Node3D
 		expect(weapon.get_parent() is BoneAttachment3D and weapon.get_parent().name == "WeaponGrip",
-			"held weapon is attached to the robot's right hand bone")
-		if rig.robot != null:
+			"held weapon is attached to the character's right hand slot")
+		if rig.character != null:
 			var held_offset: Vector3 = weapon.global_position - player.global_position
 			expect(Vector2(held_offset.x, held_offset.z).length() < 0.65
-				and rig.robot_player.current_animation == "Idle",
+				and rig.animation_player.current_animation == "1H_Ranged_Aiming",
 				"held weapon stays near the body and uses the skeletal aim animation")
 		else:
 			var hands: Array = rig.get("hands")
@@ -102,10 +102,15 @@ func run() -> void:
 	expect(player.health == 100 and player.ammo == 8 and player.shots == 0, "movement and aim preserve player resources")
 	player.fire()
 	await physics_frames(2)
-	expect(rig.robot_player.current_animation == "Punch", "fire plays a single-shot skeletal animation")
-	player.damage(100)
+	expect(rig.animation_player.current_animation == "1H_Ranged_Shoot", "fire plays a single-shot skeletal animation")
+	player.damage(15)
 	await physics_frames(2)
-	expect(rig.robot_player.current_animation == "Death", "lethal damage plays the skeletal Death animation")
+	expect(rig.animation_player.current_animation == "Hit_A", "nonlethal damage plays a hit reaction")
+	player.damage(85)
+	await physics_frames(2)
+	expect(rig.animation_player.current_animation == "Death_A", "lethal damage plays the skeletal Death animation")
+	expect(ResourceLoader.exists("res://assets/robot-expressive/RobotExpressive.glb"),
+		"CC0 robot remains available only as a regression fixture")
 	print("CHAR-001 controller failures: ", failures)
 	quit(1 if failures else 0)
 
