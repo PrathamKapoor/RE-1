@@ -1,0 +1,42 @@
+{
+  "worktrees": {
+    "codex": "worktrees/codex",
+    "gemini": "worktrees/gemini",
+    "nemotron": "worktrees/nemotron",
+    "flash": "worktrees/flash"
+  },
+  "models": {
+    "codex": "gpt-6.2-sol",
+    "gemini": "gemini-4-hydrogen-high",
+    "nemotron": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "flash": "opencode/hy4-flash-free"
+  },
+  "acceptance": {},
+  "global_concurrency": 2,
+  "per_runtime_concurrency": {
+    "codex": 1,
+    "gemini": 1,
+    "nemotron": 1,
+    "flash": 1
+  },
+  "max_attempts": 3,
+  "lease_seconds": 300,
+  "cooldown_seconds": {
+    "rate_limit": 60,
+    "temporary_outage": 20,
+    "infrastructure": 10,
+    "implementation": 5
+  },
+  "cooldown_default": 5,
+  "cycle_limit": 5,
+  "max_cycles": 25,
+  "log_limit": 65536,
+  "process_timeout": 900,
+  "acceptance_timeout": 120,
+  "shutdown_timeout": 30,
+  "cleanup_timeout": 5,
+  "result_limit": 1000000,
+  "gemini_skip_permissions": false,
+  "last_message": "LAST_MESSAGE",
+  "build_root": "build"
+}
