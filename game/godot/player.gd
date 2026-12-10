@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 const Art = preload("res://placeholder.gd")
+const Humanoid = preload("res://player_humanoid.gd")
 const SHOT_INTERVAL := 0.21
 const WORLD := 1
 const DRONE := 4
@@ -20,6 +21,8 @@ var settings := Vector3(0.0025, 66, 42)
 var active := true
 var camera := Camera3D.new()
 var visual := Node3D.new()
+var humanoid := Humanoid.new()
+var camera_shoulder := 0.53
 var boom_shape := SphereShape3D.new()
 var tracer: MeshInstance3D
 var tracer_time := 0.0
@@ -40,20 +43,16 @@ func _ready() -> void:
 	add_child(shape)
 	shape.position.y = 0.83
 	add_child(visual)
-	for x in [-0.14, 0.14]:
-		Art.mesh(visual, Vector3(x, 0.32, 0), Vector3(0.21, 0.64, 0.29), Art.INK)
-	Art.mesh(visual, Vector3.UP * 0.92, Vector3(0.52, 0.61, 0.33), Art.DECK)
-	Art.mesh(visual, Vector3(0, 0.94, 0.21), Vector3(0.43, 0.47, 0.13), Art.INK)
-	Art.mesh(visual, Vector3(0, 1.01, 0.281), Vector3(0.29, 0.064, 0.014), Art.TEAL, true)
-	Art.mesh(visual, Vector3.UP * 1.42, Vector3(0.40, 0.37, 0.34), Art.INK)
-	Art.mesh(visual, Vector3(0, 1.44, -0.18), Vector3(0.34, 0.078, 0.035), Art.PALE, true)
-	Art.mesh(visual, Vector3(0.31, 1.05, -0.12), Vector3(0.15, 0.25, 0.54), Art.DECK)
+	humanoid.name = "Humanoid"
+	visual.add_child(humanoid)
 	add_child(camera)
 	camera.current = true
 	camera.near = 0.055
 	camera.far = 55
 	boom_shape.radius = 0.15
 	tracer = Art.mesh(self, Vector3.ZERO, Vector3.ONE, Art.AMBER, true)
+	tracer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	(tracer.material_override as StandardMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	tracer.top_level = true
 	tracer.hide()
 	update_camera_pose(1.0)
@@ -71,19 +70,31 @@ func update_camera_pose(delta: float) -> void:
 	var yaw_basis := Basis(Vector3.UP, yaw)
 	var view_basis := yaw_basis * Basis(Vector3.RIGHT, pitch)
 	var anchor := global_position + Vector3.UP * 1.43
-	var arm := yaw_basis.x * lerpf(0.53, 0.77, aim) + Vector3.UP * lerpf(0.31, 0.12, aim)
-	arm += view_basis.z * lerpf(3.20, 1.86, aim)
+	var desired_shoulder := lerpf(0.65, 1.05, aim)
+	var space := get_world_3d().direct_space_state
 	var sweep := PhysicsShapeQueryParameters3D.new()
 	sweep.shape = boom_shape
 	sweep.transform = Transform3D(Basis.IDENTITY, anchor)
-	sweep.motion = arm
 	sweep.collision_mask = camera_collision_mask
-	var fractions := get_world_3d().direct_space_state.cast_motion(sweep)
-	var safe := maxf(0.0, fractions[0] - 0.015) if fractions[0] < 1.0 else 1.0
-	camera_fraction = minf(safe, lerpf(camera_fraction, safe, 1.0 - exp(-14.0 * delta)))
+	var side_fraction := safe_camera_motion(space, sweep, yaw_basis.x * desired_shoulder)
+	var shoulder_limit := desired_shoulder * side_fraction
+	var recovery := 1.0 - exp(-14.0 * delta)
+	camera_shoulder = minf(shoulder_limit, lerpf(camera_shoulder, shoulder_limit, recovery))
+	var arm := yaw_basis.x * camera_shoulder + Vector3.UP * lerpf(0.31, 0.16, aim)
+	arm += view_basis.z * lerpf(3.20, 2.20, aim)
+	# Tuck the shoulder beside a side wall before sacrificing rear visibility.
+	var safe := minf(safe_camera_motion(space, sweep, arm), lerpf(0.90, 1.0, side_fraction))
+	camera_fraction = minf(safe, lerpf(camera_fraction, safe, recovery))
 	camera.global_transform = Transform3D(view_basis, anchor + arm * camera_fraction)
 	camera.fov = lerpf(settings.y, settings.z, aim)
-	visual.visible = arm.length() * camera_fraction > 0.68
+	visual.visible = arm.length() * camera_fraction > 0.85 \
+		and camera.global_position.distance_to(global_position + Vector3.UP * 0.9) > 2.0
+
+func safe_camera_motion(space: PhysicsDirectSpaceState3D, sweep: PhysicsShapeQueryParameters3D,
+		motion: Vector3) -> float:
+	sweep.motion = motion
+	var safe := space.cast_motion(sweep)[0]
+	return maxf(0.0, safe - 0.015 / motion.length()) if safe < 1.0 else 1.0
 
 func damage(amount: int) -> void:
 	health = maxi(0, health - amount)
@@ -91,6 +102,7 @@ func damage(amount: int) -> void:
 	if health == 0:
 		visual.position.y = 0.34
 		visual.rotation.z = 1.45
+		humanoid.play_death()
 
 func _physics_process(delta: float) -> void:
 	hit_flash = maxf(0.0, hit_flash - delta)
@@ -106,18 +118,27 @@ func _physics_process(delta: float) -> void:
 	aim = lerpf(aim, 1.0 if aiming else 0.0, 1.0 - exp(-11.0 * delta))
 	var controls := Input.get_vector("left", "right", "forward", "back")
 	var direction := Basis(Vector3.UP, yaw) * Vector3(controls.x, 0, controls.y)
-	var speed := 4.55 if Input.is_action_pressed("run") and not aiming else 2.65
+	var running := Input.is_action_pressed("run") and not aiming
+	var speed := 4.55 if running else 2.65
 	speed = lerpf(speed, 1.58, aim)
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	velocity.y -= 18.0 * delta
+	var before_move := global_position
 	if step_height > 0.0 and is_on_floor() and direction.length_squared() > 0.001:
 		try_step(direction * speed * delta)
 	move_and_slide()
+	var travel := (global_position - before_move) / delta
+	travel.y = 0.0
 	if aiming or direction.length_squared() > 0.001:
 		var heading := yaw if aiming else atan2(-direction.x, -direction.z)
-		visual.rotation.y = lerp_angle(visual.rotation.y, heading, 1.0 - exp(-20.0 * delta))
+		visual.rotation.y = lerp_angle(visual.rotation.y, heading, 1.0 - exp(-26.0 * delta))
 	update_camera_pose(delta)
+	var view := visual.global_basis.inverse() * -camera.global_basis.z
+	var target := Vector3.INF
+	if aim > 0.04:
+		target = visual.to_local(sight_target(get_world_3d().direct_space_state))
+	humanoid.animate(delta, visual.global_basis.inverse() * travel, running, aiming, aim, view, target)
 	if Input.is_action_pressed("fire") and shot_cooldown <= 0.0001:
 		fire()
 
@@ -149,12 +170,10 @@ func fire() -> void:
 		return
 	ammo -= 1
 	shots += 1
+	humanoid.fire_animation()
 	var space := get_world_3d().direct_space_state
-	var origin := camera.global_position
-	var target := origin - camera.global_basis.z * 40.0
-	var sight := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, target, WORLD | DRONE))
-	target = sight.get("position", target)
-	var muzzle := global_position + Vector3.UP * 1.25
+	var target := sight_target(space)
+	var muzzle := humanoid.muzzle.global_position
 	var ray := PhysicsRayQueryParameters3D.create(muzzle, target + (target - muzzle).normalized() * 0.02, WORLD | DRONE)
 	var impact := space.intersect_ray(ray)
 	var collider = impact.get("collider")
@@ -164,9 +183,23 @@ func fire() -> void:
 	else:
 		shot_message = "Charge fired"
 	var end: Vector3 = impact.get("position", target)
-	var length := muzzle.distance_to(end)
+	# Keep the established hit ray, while drawing from the held emitter when it is clear.
+	var display_muzzle := muzzle
+	var held_muzzle := humanoid.muzzle.global_position
+	if visual.visible and (end - held_muzzle).dot(end - muzzle) > 0.0:
+		var obstruction := PhysicsRayQueryParameters3D.create(muzzle, held_muzzle, WORLD)
+		obstruction.hit_from_inside = true
+		if space.intersect_ray(obstruction).is_empty():
+			display_muzzle = held_muzzle
+	var length := display_muzzle.distance_to(end)
 	if length > 0.04:
-		tracer.global_position = (muzzle + end) / 2.0
+		tracer.global_position = (display_muzzle + end) / 2.0
 		tracer.look_at(end)
 		tracer.scale = Vector3(0.021, 0.021, length)
 		tracer_time = 0.075
+
+func sight_target(space: PhysicsDirectSpaceState3D) -> Vector3:
+	var origin := camera.global_position
+	var far_point := origin - camera.global_basis.z * 40.0
+	var sight := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, far_point, WORLD | DRONE))
+	return sight.get("position", far_point)
