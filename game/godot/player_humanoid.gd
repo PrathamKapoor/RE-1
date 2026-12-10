@@ -97,6 +97,9 @@ func _load_character() -> void:
 		_fail_character_load("Licensed character or weapon asset is missing")
 		return
 	var scene: PackedScene = load(model_path)
+	if scene == null:
+		_fail_character_load("Licensed character scene could not be loaded")
+		return
 	character = scene.instantiate()
 	character.scale = Vector3.ONE * 0.80
 	character.rotation.y = PI
@@ -107,9 +110,8 @@ func _load_character() -> void:
 		character = null
 		_fail_character_load("Licensed character has no AnimationPlayer")
 		return
-	for accessory in ["Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Knife", "Throwable"]:
-		var mesh := character.get_node_or_null(accessory) as MeshInstance3D
-		if mesh != null:
+	for mesh in character.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name in ["Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Knife", "Throwable"]:
 			mesh.hide()
 	for animation_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B", "1H_Ranged_Aiming"]:
 		var animation: Animation = animation_player.get_animation(animation_name)
@@ -130,7 +132,12 @@ func _load_character() -> void:
 	for child in weapon.get_children():
 		if child != muzzle:
 			child.queue_free()
-	var crossbow: Node3D = load(weapon_path).instantiate()
+	var crossbow_scene: PackedScene = load(weapon_path)
+	if crossbow_scene == null:
+		_fail_character_load("Licensed weapon scene could not be loaded")
+		return
+	var crossbow: Node3D = crossbow_scene.instantiate()
+	crossbow.rotation.y = PI
 	weapon.add_child(crossbow)
 	weapon.reparent(attachment, false)
 	weapon.position = Vector3.ZERO
@@ -146,15 +153,26 @@ func _load_character() -> void:
 
 func _fail_character_load(reason: String) -> void:
 	character_load_failed = true
+	if is_instance_valid(character):
+		character.queue_free()
+	character = null
+	animation_player = null
+	current_animation = ""
 	push_error("Character load failed: " + reason)
 
 func fire_animation() -> void:
 	if animation_player != null and not death_played:
-		fire_time = 0.35
+		var clip := animation_player.get_animation("1H_Ranged_Shoot")
+		fire_time = clip.length if clip != null else 0.35
+		animation_player.stop()
+		current_animation = ""
 
 func play_hit() -> void:
 	if animation_player != null and not death_played:
-		hit_time = 0.35
+		var clip := animation_player.get_animation("Hit_A")
+		hit_time = clip.length if clip != null else 0.35
+		animation_player.stop()
+		current_animation = ""
 
 func play_death() -> void:
 	if animation_player != null and not death_played:

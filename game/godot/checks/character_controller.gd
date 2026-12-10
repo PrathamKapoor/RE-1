@@ -73,6 +73,11 @@ func run() -> void:
 			expect(weapon.to_local(hands[1].global_position).distance_to(Vector3(0, -0.055, 0.035)) < 0.005
 				and weapon.to_local(hands[0].global_position).distance_to(Vector3(-0.025, -0.046, -0.157)) < 0.005,
 				"both hands stay planted on their grips through pitched aim")
+		for mesh in rig.character.find_children("*", "MeshInstance3D", true, false):
+			expect(mesh.name not in ["Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Knife", "Throwable"] or not mesh.visible,
+				"bundled accessory is hidden: " + mesh.name)
+		var crossbow := weapon.get_child(weapon.get_child_count() - 1) as Node3D
+		expect(absf(crossbow.rotation.y - PI) < 0.01, "crossbow front aligns with the muzzle sight direction")
 	Input.action_release("aim")
 
 	var wall := StaticBody3D.new()
@@ -103,6 +108,12 @@ func run() -> void:
 	player.fire()
 	await physics_frames(2)
 	expect(rig.animation_player.current_animation == "1H_Ranged_Shoot", "fire plays a single-shot skeletal animation")
+	await physics_frames(11)
+	player.fire()
+	await physics_frames(2)
+	expect(rig.animation_player.current_animation == "1H_Ranged_Shoot"
+		and rig.animation_player.current_animation_position < 0.08,
+		"successive shots restart the firing animation")
 	player.damage(15)
 	await physics_frames(2)
 	expect(rig.animation_player.current_animation == "Hit_A", "nonlethal damage plays a hit reaction")
