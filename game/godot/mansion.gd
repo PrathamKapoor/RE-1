@@ -11,6 +11,9 @@ var audio: Node
 var ui: CanvasLayer
 var previous_health := 100
 var previous_shots := 0
+var acceptance_telemetry_path := ""
+var acceptance_telemetry_clock := 0.0
+var acceptance_telemetry_generation := 0
 
 @onready var steward := $TheSteward
 
@@ -36,6 +39,10 @@ func _ready() -> void:
 	ui.game = self
 	add_child(ui)
 	ui.start()
+	var args := OS.get_cmdline_user_args()
+	var telemetry_index := args.find("--acceptance-telemetry")
+	if telemetry_index >= 0 and telemetry_index + 1 < args.size():
+		acceptance_telemetry_path = args[telemetry_index + 1]
 
 func apply_state() -> void:
 	super.apply_state()
@@ -60,6 +67,33 @@ func _physics_process(delta: float) -> void:
 		audio.play_player("hurt", -12.0)
 	previous_shots = player.shots
 	previous_health = player.health
+	write_acceptance_telemetry(delta)
+
+func write_acceptance_telemetry(delta: float) -> void:
+	if acceptance_telemetry_path.is_empty():
+		return
+	acceptance_telemetry_clock -= delta
+	if acceptance_telemetry_clock > 0.0:
+		return
+	acceptance_telemetry_clock = 0.10
+	var data := state.snapshot()
+	data["paused"] = paused
+	data["ui_mode"] = ui.mode if ui != null else "boot"
+	data["shots"] = player.shots
+	data["enemy_health"] = steward.health
+	data["enemy_state"] = steward.state
+	DirAccess.make_dir_recursive_absolute(acceptance_telemetry_path)
+	acceptance_telemetry_generation = maxi(int(Time.get_unix_time_from_system() * 1000000),
+		acceptance_telemetry_generation + 1)
+	var filename := "%020d-%s.json" % [acceptance_telemetry_generation,
+		Crypto.new().generate_random_bytes(16).hex_encode()]
+	var temporary := acceptance_telemetry_path.path_join(filename + ".tmp")
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify(data))
+	file.close()
+	DirAccess.rename_absolute(temporary, acceptance_telemetry_path.path_join(filename))
 
 func new_game() -> void:
 	state.reset()
