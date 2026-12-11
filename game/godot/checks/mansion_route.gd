@@ -6,9 +6,22 @@ var mansion: Node3D
 var output := ""
 var report := {"input": "Godot-injected movement/actions; no teleports or item grants", "checks": {}, "screenshots": [], "transitions": 0}
 var rendered := false
+var started_msec := 0
+var first_capture_ms := -1
+var frame_samples: Array[float] = []
+var peak_static_memory := 0
+var measuring := true
 
 func _initialize() -> void:
+	started_msec = Time.get_ticks_msec()
 	call_deferred("run")
+
+func _process(delta: float) -> bool:
+	if rendered and measuring:
+		frame_samples.append(delta * 1000.0)
+		peak_static_memory = maxi(peak_static_memory,
+			int(Performance.get_monitor(Performance.MEMORY_STATIC)))
+	return false
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -158,6 +171,8 @@ func ticks(count: int) -> void:
 func capture(filename: String) -> void:
 	if not rendered:
 		return
+	if first_capture_ms < 0:
+		first_capture_ms = Time.get_ticks_msec() - started_msec
 	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
 	var ok := image.get_size() == Vector2i(1280, 720) and image.save_png(output.path_join(filename)) == OK
@@ -169,9 +184,34 @@ func expect(condition: bool, label: String) -> void:
 	report.checks[label] = condition
 	print("PASS: " if condition else "FAIL: ", label)
 
+func performance_report() -> Dictionary:
+	measuring = false
+	if not rendered or frame_samples.is_empty():
+		return {"mode": "headless_not_measured"}
+	var samples := frame_samples.duplicate()
+	samples.sort()
+	var total := 0.0
+	var spikes := 0
+	for sample in samples:
+		total += sample
+		if sample > 50.0:
+			spikes += 1
+	var average := total / samples.size()
+	return {
+		"mode": "native_real_time", "sample_count": samples.size(),
+		"average_frame_ms": average, "average_fps": 1000.0 / average,
+		"p95_frame_ms": samples[int((samples.size() - 1) * 0.95)],
+		"p99_frame_ms": samples[int((samples.size() - 1) * 0.99)],
+		"maximum_frame_ms": samples[-1], "spikes_over_50ms": spikes,
+		"peak_static_memory_bytes": peak_static_memory,
+		"first_capture_ms": first_capture_ms,
+		"fixed_fps_argument": OS.get_cmdline_args().has("--fixed-fps"),
+	}
+
 func finish() -> void:
 	report["failures"] = report.checks.values().count(false)
 	report["final"] = mansion.state.snapshot()
+	report["performance"] = performance_report()
 	var file := FileAccess.open(output.path_join("route.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(report, "  ", true, true))
 	file.close()
