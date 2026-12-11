@@ -115,6 +115,8 @@ func run() -> void:
 	await check_doorway()
 	await check_point_blank()
 	await check_leash()
+	await check_storage_portal()
+	await check_storage_pursuit_resumes()
 	finish()
 
 func check_checkpoint() -> void:
@@ -222,6 +224,50 @@ func check_leash() -> void:
 	await ticks(135)
 	expect(enemy.position.z > -5.9 and enemy.position.z <= -5.25 and player.health == 100,
 		"pursuit stays inside the corridor while the service passage is open")
+
+func check_storage_portal() -> void:
+	mansion.state.room = "west_hall"
+	mansion.state.open_door("storage_door")
+	mansion.world.sync(mansion.state)
+	enemy.position = Vector3(-9.64, 0.02, -7.0)
+	enemy.velocity = Vector3.ZERO
+	place_player("storage", Vector3(-10.7, 0.02, -7.0))
+	enemy.damage(30)
+	enemy.update_portal_yield()
+	expect(enemy.current_leash().position.x > enemy.leash.position.x,
+		"Steward yields the storage approach while the player is outside the portal")
+	var stunned_position := enemy.position
+	await ticks(5)
+	expect(enemy.state == "stagger" and enemy.position.distance_to(stunned_position) < 0.03,
+		"portal yielding does not override hit stagger")
+	player.yaw = -PI / 2.0
+	Input.action_press("forward")
+	await ticks(180)
+	Input.action_release("forward")
+	print("STORAGE_PORTAL player=", player.position, " enemy=", enemy.position, " room=", mansion.state.room)
+	expect(player.position.x > -7.5 and mansion.state.room == "west_hall",
+		"player can return from storage through the previously blocked portal")
+
+func check_storage_pursuit_resumes() -> void:
+	await command("progression_reset", 8)
+	mansion.state.room = "west_hall"
+	mansion.state.open_door("storage_door")
+	mansion.world.sync(mansion.state)
+	enemy.position = Vector3(-9.64, 0.02, -7.0)
+	enemy.velocity = Vector3.ZERO
+	place_player("storage", Vector3(-10.7, 0.02, -7.0))
+	enemy.damage(30)
+	player.yaw = -PI / 2.0
+	Input.action_press("forward")
+	for tick in 240:
+		await physics_frame
+		if player.position.x >= -8.3:
+			break
+	Input.action_release("forward")
+	expect(not enemy.portal_yielding, "portal yield releases after the player reaches the corridor interior")
+	var health: int = player.health
+	await ticks(240)
+	expect(player.health < health, "Steward resumes pursuit and attacks after the player stops")
 
 func command(action: String, frames: int = 2) -> void:
 	var event := InputEventAction.new()

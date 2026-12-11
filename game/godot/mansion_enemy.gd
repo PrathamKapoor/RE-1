@@ -24,6 +24,7 @@ var home: Vector3
 var patrol_target: Vector3
 var last_seen: Vector3
 var strike_heading := Vector3.FORWARD
+var portal_yielding := false
 
 var visual := Node3D.new()
 var torso: Node3D
@@ -59,6 +60,7 @@ func reset() -> void:
 	patrol_target = patrol_end
 	last_seen = home
 	strike_heading = Vector3.FORWARD
+	portal_yielding = false
 	phase("patrol")
 	visual.position = Vector3.ZERO
 	visual.rotation = Vector3(0.0, heading(patrol_end - home), 0.0)
@@ -109,10 +111,25 @@ func face(direction: Vector3, delta: float) -> void:
 	if direction.length_squared() > 0.0001:
 		visual.rotation.y = lerp_angle(visual.rotation.y, heading(direction), 1.0 - exp(-11.0 * delta))
 
+func update_portal_yield() -> void:
+	var nearby := player.position.z > leash.position.y - 0.8 and player.position.z < leash.end.y + 0.8
+	if nearby and player.position.x < leash.position.x - 0.2:
+		portal_yielding = true
+	elif not nearby or player.position.x > leash.position.x + 1.2:
+		portal_yielding = false
+
+func current_leash() -> Rect2:
+	var result := leash
+	if portal_yielding:
+		result.position.x += 1.0
+		result.size.x -= 1.0
+	return result
+
 func steer(target: Vector3, speed: float, delta: float) -> void:
 	# Keep the capsule in the corridor even when it can see through a portal.
-	var bounded := Vector3(clampf(target.x, leash.position.x, leash.end.x), position.y,
-		clampf(target.z, leash.position.y, leash.end.y))
+	var bounds := current_leash()
+	var bounded := Vector3(clampf(target.x, bounds.position.x, bounds.end.x), position.y,
+		clampf(target.z, bounds.position.y, bounds.end.y))
 	var offset := bounded - position
 	var motion := (offset / delta).limit_length(speed)
 	velocity.x = motion.x
@@ -127,7 +144,15 @@ func _physics_process(delta: float) -> void:
 	velocity.z = 0.0
 	var before := position
 	if state != "dead":
+		update_portal_yield()
 		update_behavior(delta)
+		var bounds := current_leash()
+		if portal_yielding and state not in ["stagger", "windup"] and player.position.x < position.x + 0.8:
+			if position.x < bounds.position.x:
+				velocity.x = maxf(velocity.x, 3.0)
+			var refuge_z := bounds.position.y + 0.35 if player.position.z >= bounds.get_center().y \
+				else bounds.end.y - 0.35
+			velocity.z = clampf((refuge_z - position.z) / delta, -2.0, 2.0)
 		velocity.y -= 18.0 * delta
 		move_and_slide()
 	animate(delta, Vector2(position.x - before.x, position.z - before.z).length() / delta)
