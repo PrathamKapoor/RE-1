@@ -80,8 +80,17 @@ func write_acceptance_telemetry(delta: float) -> void:
 	data["paused"] = paused
 	data["ui_mode"] = ui.mode if ui != null else "boot"
 	data["shots"] = player.shots
+	data["aim"] = player.aim
 	data["enemy_health"] = steward.health
 	data["enemy_state"] = steward.state
+	var target := interaction_target()
+	data["interaction_id"] = target.get("id", "")
+	data["interaction_kind"] = target.get("kind", "")
+	data["interaction_label"] = target.get("label", "")
+	data["notice"] = notice
+	var checkpoint := Store.latest_path(state)
+	data["checkpoint_file"] = checkpoint.get_file()
+	data["checkpoint_sha256"] = "" if checkpoint.is_empty() else FileAccess.get_file_as_string(checkpoint).sha256_text()
 	DirAccess.make_dir_recursive_absolute(acceptance_telemetry_path)
 	acceptance_telemetry_generation = maxi(int(Time.get_unix_time_from_system() * 1000000),
 		acceptance_telemetry_generation + 1)

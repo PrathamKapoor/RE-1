@@ -37,7 +37,9 @@ func _ready() -> void:
 	root.hide()
 
 func start() -> void:
-	if DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().is_empty():
+	var args := OS.get_cmdline_user_args()
+	var scripted := args.has("--automated") or args.has("--physical-acceptance") or args.has("--evidence")
+	if DisplayServer.get_name() != "headless" and not scripted:
 		show_main()
 	else:
 		close()
@@ -98,7 +100,8 @@ func show_main() -> void:
 	var body := clear_screen()
 	heading(body, "BLACKWOOD HOUSE", "Survival-horror exploration")
 	text(body, "Search the west wing. Restore power. Reach the safe room.", 17)
-	button(body, "New Game", start_new_game)
+	var new_game_button := button(body, "New Game", start_new_game)
+	new_game_button.grab_focus()
 	button(body, "Continue", continue_game, Store.latest_path(game.state).is_empty())
 	button(body, "Settings", show_settings.bind("main"))
 	button(body, "Quit", quit_game)
