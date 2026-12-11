@@ -81,6 +81,8 @@ func write_acceptance_telemetry(delta: float) -> void:
 	data["ui_mode"] = ui.mode if ui != null else "boot"
 	data["shots"] = player.shots
 	data["aim"] = player.aim
+	data["run_pressed"] = Input.is_action_pressed("run")
+	data["horizontal_speed"] = Vector2(player.velocity.x, player.velocity.z).length()
 	data["enemy_health"] = steward.health
 	data["enemy_state"] = steward.state
 	var target := interaction_target()
