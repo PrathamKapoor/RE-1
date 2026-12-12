@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Player = preload("res://player.gd")
+const Progression = preload("res://progression.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -122,8 +123,91 @@ func run() -> void:
 	expect(rig.animation_player.current_animation == "Death_A", "lethal damage plays the skeletal Death animation")
 	expect(ResourceLoader.exists("res://assets/robot-expressive/RobotExpressive.glb"),
 		"CC0 robot remains available only as a regression fixture")
+	player.free()
+	side_wall.free()
+	await check_camera_visibility()
+	await check_restored_camera()
 	print("CHAR-001 controller failures: ", failures)
 	quit(1 if failures else 0)
+
+func check_camera_visibility() -> void:
+	var player := Player.new()
+	root.add_child(player)
+	await physics_frames(30)
+	expect(player.camera.global_position.distance_to(Vector3(0.65, 1.74, 3.20)) < 0.02,
+		"open space retains the right-shoulder composition")
+
+	var corner := StaticBody3D.new()
+	add_box(corner, Vector3(0.65, 3.2, 0.30), Vector3(0.075, 1.6, 1.60))
+	await physics_frames(2)
+	var space := player.get_world_3d().direct_space_state
+	var anchor := player.global_position + Vector3.UP * 1.43
+	var ray := PhysicsRayQueryParameters3D.create(player.camera.global_position, anchor, 1)
+	expect(space.intersect_ray(ray).is_empty(),
+		"camera sees the player anchor even when the preferred boom clears an occluding corner")
+	expect(player.camera.global_position.z - player.global_position.z > 2.6,
+		"an unobstructed alternate shoulder retains rear distance (%s)" % player.camera.global_position)
+	corner.free()
+
+	var wide_corner := StaticBody3D.new()
+	add_box(wide_corner, Vector3(0.90, 3.2, 0.30), Vector3(0.0, 1.6, 1.60))
+	await physics_frames(2)
+	ray.from = player.camera.global_position
+	expect(space.intersect_ray(ray).is_empty() and player.camera.global_position.z < 1.45,
+		"camera contracts in front of a corner when both full-length shoulders lose sight of the anchor")
+	wide_corner.free()
+
+	var shelf := StaticBody3D.new()
+	add_box(shelf, Vector3(4.0, 0.06, 0.6), Vector3(0.0, 1.51, 1.0))
+	await physics_frames(12)
+	ray.from = player.camera.global_position
+	var lens := PhysicsShapeQueryParameters3D.new()
+	var lens_shape := SphereShape3D.new()
+	lens_shape.radius = 0.15
+	lens.shape = lens_shape
+	lens.transform.origin = ray.from
+	lens.collision_mask = 1
+	expect(ray.from.z < 0.7 and space.intersect_ray(ray).is_empty() and space.intersect_shape(lens).is_empty(),
+		"an elevated occluder triggers the direct fallback with clear sight and lens clearance")
+	shelf.free()
+
+	var rear_wall := StaticBody3D.new()
+	add_box(rear_wall, Vector3(6.0, 3.2, 0.2), Vector3(0.0, 1.6, 1.150))
+	var side_wall := StaticBody3D.new()
+	side_wall.collision_layer = 8
+	add_box(side_wall, Vector3(0.2, 3.2, 4.0), Vector3(0.30, 1.6, 0.0))
+	var left_wall := StaticBody3D.new()
+	left_wall.collision_layer = 8
+	add_box(left_wall, Vector3(0.2, 3.2, 4.0), Vector3(-0.30, 1.6, 0.0))
+	player.camera_collision_mask = 1 | 8
+	await physics_frames(30)
+	var rear := player.camera.global_position.z - player.global_position.z
+	expect(absf(player.camera.global_position.x - player.global_position.x) < 0.10
+		and absf(rear - 0.87) < 0.03, "close-camera fixture centers the boom at about 0.87 m rear clearance (%s)"
+		% (player.camera.global_position - player.global_position))
+	expect(not player.visual.visible, "centered close camera hides the avatar")
+	rear_wall.free()
+	side_wall.free()
+	left_wall.free()
+	player.free()
+
+func check_restored_camera() -> void:
+	var scene := Progression.new()
+	root.add_child(scene)
+	await physics_frames(3)
+	scene.set_paused(true)
+	await process_frame
+	var previous_basis := scene.player.camera.global_basis
+	scene.state.yaw = PI / 2.0
+	scene.state.pitch = 0.18
+	scene.apply_state()
+	expect(scene.player.camera.global_basis.is_equal_approx(previous_basis),
+		"restoring from an idle callback leaves the camera solve for physics")
+	await physics_frames(2)
+	var restored_basis := Basis(Vector3.UP, PI / 2.0) * Basis(Vector3.RIGHT, 0.18)
+	expect(scene.player.camera.global_basis.is_equal_approx(restored_basis),
+		"the first physics tick refreshes restored yaw and pitch while paused")
+	scene.free()
 
 func add_box(body: StaticBody3D, size: Vector3, location: Vector3) -> void:
 	var box := BoxShape3D.new()
@@ -131,8 +215,8 @@ func add_box(body: StaticBody3D, size: Vector3, location: Vector3) -> void:
 	var collider := CollisionShape3D.new()
 	collider.shape = box
 	body.add_child(collider)
-	root.add_child(body)
 	body.position = location
+	root.add_child(body)
 
 func physics_frames(count: int) -> void:
 	for frame in count:

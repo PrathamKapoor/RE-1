@@ -204,7 +204,7 @@ func apply_state() -> void:
 	player.yaw = state.yaw
 	player.pitch = state.pitch
 	player.aim = 0.0
-	player.camera_fraction = 1.0
+	player.request_camera_reset()
 	player.visual.position = Vector3.ZERO
 	player.visual.rotation = Vector3(0, state.yaw, 0)
 	player.health = state.health

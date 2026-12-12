@@ -6,6 +6,9 @@ const SHOT_INTERVAL := 0.21
 const WORLD := 1
 const DRONE := 4
 const CAPSULE_RADIUS := 0.29
+const CAMERA_ANCHOR_HEIGHT := 1.43
+const HIP_SHOULDER := 0.65
+const MIN_VISIBLE_REAR := 1.05
 
 @export var step_height := 0.0
 @export_flags_3d_physics var camera_collision_mask := WORLD
@@ -22,7 +25,8 @@ var active := true
 var camera := Camera3D.new()
 var visual := Node3D.new()
 var humanoid := Humanoid.new()
-var camera_shoulder := 0.53
+var camera_shoulder := HIP_SHOULDER
+var camera_reset_pending := true
 var boom_shape := SphereShape3D.new()
 var tracer: MeshInstance3D
 var tracer_time := 0.0
@@ -47,15 +51,17 @@ func _ready() -> void:
 	visual.add_child(humanoid)
 	add_child(camera)
 	camera.current = true
+	camera.position.y = CAMERA_ANCHOR_HEIGHT
+	camera.fov = settings.y
 	camera.near = 0.055
 	camera.far = 55
+	visual.hide()
 	boom_shape.radius = 0.15
 	tracer = Art.mesh(self, Vector3.ZERO, Vector3.ONE, Art.AMBER, true)
 	tracer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	(tracer.material_override as StandardMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	tracer.top_level = true
 	tracer.hide()
-	update_camera_pose(1.0)
 
 func set_camera_settings(sensitivity: float, hip_fov: float, aim_fov: float) -> void:
 	settings = Vector3(clampf(sensitivity, 0.001, 0.008),
@@ -66,35 +72,118 @@ func look(relative: Vector2) -> void:
 	yaw = wrapf(yaw - relative.x * scale, -PI, PI)
 	pitch = clampf(pitch - relative.y * scale, -1.25, 1.25)
 
+func request_camera_reset() -> void:
+	camera_reset_pending = true
+
 func update_camera_pose(delta: float) -> void:
+	var recovery := 1.0 - exp(-14.0 * maxf(delta, 0.0))
+	if camera_reset_pending:
+		camera_shoulder = HIP_SHOULDER
+		camera_fraction = 1.0
+		recovery = 1.0
+		camera_reset_pending = false
 	var yaw_basis := Basis(Vector3.UP, yaw)
 	var view_basis := yaw_basis * Basis(Vector3.RIGHT, pitch)
-	var anchor := global_position + Vector3.UP * 1.43
-	var desired_shoulder := lerpf(0.65, 1.05, aim)
+	var anchor := global_position + Vector3.UP * CAMERA_ANCHOR_HEIGHT
+	var desired_shoulder := lerpf(HIP_SHOULDER, 1.05, aim * clampf((camera_fraction - 0.45) / 0.55, 0.0, 1.0))
+	var desired_up := lerpf(0.31, 0.16, aim)
+	var desired_rear := lerpf(3.20, 2.20, aim)
 	var space := get_world_3d().direct_space_state
 	var sweep := PhysicsShapeQueryParameters3D.new()
 	sweep.shape = boom_shape
 	sweep.transform = Transform3D(Basis.IDENTITY, anchor)
 	sweep.collision_mask = camera_collision_mask
-	var side_fraction := safe_camera_motion(space, sweep, yaw_basis.x * desired_shoulder)
-	var shoulder_limit := desired_shoulder * side_fraction
-	var recovery := 1.0 - exp(-14.0 * delta)
-	camera_shoulder = minf(shoulder_limit, lerpf(camera_shoulder, shoulder_limit, recovery))
-	var arm := yaw_basis.x * camera_shoulder + Vector3.UP * lerpf(0.31, 0.16, aim)
-	arm += view_basis.z * lerpf(3.20, 2.20, aim)
-	# Tuck the shoulder beside a side wall before sacrificing rear visibility.
-	var safe := minf(safe_camera_motion(space, sweep, arm), lerpf(0.90, 1.0, side_fraction))
+	sweep.exclude = [get_rid()]
+	var sight := PhysicsRayQueryParameters3D.create(anchor, anchor, camera_collision_mask, sweep.exclude)
+	sight.hit_from_inside = true
+	var right_fraction := safe_camera_motion(space, sweep, yaw_basis.x * desired_shoulder)
+	var left_fraction := safe_camera_motion(space, sweep, -yaw_basis.x * desired_shoulder)
+	var right_clear := desired_shoulder * right_fraction
+	var left_clear := desired_shoulder * left_fraction
+	# Keep lateral clearance from a close right wall instead of hugging the wall face.
+	var target_shoulder := clampf(right_clear - lerpf(0.55, 0.0, right_fraction),
+		-maxf(0.0, left_clear - 0.22), right_clear)
+	var rear_arm := view_basis.z * desired_rear
+	var rear_limit := lerpf(0.90, 1.0, right_fraction)
+	var best_shoulder := target_shoulder
+	var best_origin := shoulder_offset_position(space, sweep, anchor, yaw_basis.x * best_shoulder, desired_up)
+	var best_rear := minf(rear_clearance_from(space, sweep, best_origin, rear_arm), rear_limit)
+	var preferred_visible := camera_sees_anchor(space, sight, best_origin + rear_arm * best_rear, anchor)
+	var best_visible := preferred_visible
+	# A clear segment-by-segment path can still put a corner between the lens and the player.
+	var candidates: Array[float] = []
+	if absf(target_shoulder) > 0.05 and (best_rear < 0.75 or not best_visible):
+		candidates.assign([target_shoulder * 0.6, target_shoulder * 0.3, 0.0])
+	if not best_visible:
+		candidates.append(-left_clear if target_shoulder >= 0.0 else right_clear)
+	for candidate in candidates:
+		var origin := shoulder_offset_position(space, sweep, anchor, yaw_basis.x * candidate, desired_up)
+		var rear := minf(rear_clearance_from(space, sweep, origin, rear_arm), rear_limit)
+		var visible := camera_sees_anchor(space, sight, origin + rear_arm * rear, anchor)
+		if (visible and not best_visible) or (visible == best_visible and rear > best_rear + 0.15):
+			best_shoulder = candidate
+			best_origin = origin
+			best_rear = rear
+			best_visible = visible
+			if best_visible and best_rear >= 0.85:
+				break
+	var origin := anchor
+	var safe: float
+	if best_visible:
+		# Crossing the blocked shoulder can collapse the boom even when the alternate has room.
+		var next_shoulder := lerpf(camera_shoulder, best_shoulder, recovery) if preferred_visible else best_shoulder
+		sweep.transform = Transform3D(Basis.IDENTITY, anchor)
+		camera_shoulder = next_shoulder * safe_camera_motion(space, sweep, yaw_basis.x * next_shoulder)
+		origin = shoulder_offset_position(space, sweep, anchor, yaw_basis.x * camera_shoulder, desired_up)
+		safe = minf(rear_clearance_from(space, sweep, origin, rear_arm), rear_limit)
+	else:
+		# Stay on a directly swept path until a shoulder has a clear view.
+		camera_shoulder = 0.0
+		safe = minf(rear_clearance_from(space, sweep, anchor, rear_arm), rear_limit)
 	camera_fraction = minf(safe, lerpf(camera_fraction, safe, recovery))
-	camera.global_transform = Transform3D(view_basis, anchor + arm * camera_fraction)
+	var camera_pos := origin + rear_arm * camera_fraction
+	if not camera_sees_anchor(space, sight, camera_pos, anchor):
+		if best_visible:
+			camera_shoulder = best_shoulder
+			camera_fraction = best_rear
+			camera_pos = best_origin + rear_arm * best_rear
+		else:
+			camera_fraction = 0.0
+			camera_pos = anchor
+	camera.global_transform = Transform3D(view_basis, camera_pos)
 	camera.fov = lerpf(settings.y, settings.z, aim)
-	visual.visible = arm.length() * camera_fraction > 0.85 \
-		and camera.global_position.distance_to(global_position + Vector3.UP * 0.9) > 2.0
+	visual.visible = desired_rear * camera_fraction > MIN_VISIBLE_REAR \
+		and camera.global_position.distance_to(anchor) > 0.92 \
+		and camera.global_position.distance_to(global_position + Vector3.UP * 0.9) > 1.18
+
+func shoulder_offset_position(space: PhysicsDirectSpaceState3D, sweep: PhysicsShapeQueryParameters3D,
+		anchor: Vector3, lateral: Vector3, desired_up: float) -> Vector3:
+	sweep.transform = Transform3D(Basis.IDENTITY, anchor)
+	var origin := anchor + lateral * safe_camera_motion(space, sweep, lateral)
+	sweep.transform = Transform3D(Basis.IDENTITY, origin)
+	return origin + Vector3.UP * (desired_up * safe_camera_motion(space, sweep, Vector3.UP * desired_up))
+
+func camera_sees_anchor(space: PhysicsDirectSpaceState3D, sight: PhysicsRayQueryParameters3D,
+		camera_pos: Vector3, anchor: Vector3) -> bool:
+	if camera_pos.is_equal_approx(anchor):
+		return true
+	sight.from = camera_pos
+	sight.to = anchor
+	return space.intersect_ray(sight).is_empty()
+
+func rear_clearance_from(space: PhysicsDirectSpaceState3D, sweep: PhysicsShapeQueryParameters3D,
+		origin: Vector3, rear_arm: Vector3) -> float:
+	sweep.transform = Transform3D(Basis.IDENTITY, origin)
+	return safe_camera_motion(space, sweep, rear_arm)
 
 func safe_camera_motion(space: PhysicsDirectSpaceState3D, sweep: PhysicsShapeQueryParameters3D,
 		motion: Vector3) -> float:
+	var length := motion.length()
+	if length <= 0.0001:
+		return 1.0
 	sweep.motion = motion
 	var safe := space.cast_motion(sweep)[0]
-	return maxf(0.0, safe - 0.015 / motion.length()) if safe < 1.0 else 1.0
+	return maxf(0.0, safe - 0.015 / length) if safe < 1.0 else 1.0
 
 func damage(amount: int) -> void:
 	health = maxi(0, health - amount)
@@ -110,10 +199,9 @@ func _physics_process(delta: float) -> void:
 	hit_flash = maxf(0.0, hit_flash - delta)
 	tracer_time = maxf(0.0, tracer_time - delta)
 	tracer.visible = tracer_time > 0
-	if not active:
-		return
-	if health == 0:
-		update_camera_pose(delta)
+	if not active or health == 0:
+		if active or camera_reset_pending:
+			update_camera_pose(delta)
 		return
 	shot_cooldown = maxf(shot_cooldown - delta, 0)
 	var aiming := Input.is_action_pressed("aim")
