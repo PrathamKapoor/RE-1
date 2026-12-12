@@ -160,7 +160,9 @@ func interaction_target() -> Dictionary:
 	for id: String in MansionLayout.DOORS:
 		var door: Dictionary = MansionLayout.DOORS[id]
 		if state.room in door.rooms and not state.doors[id]:
-			best = consider(best, door.at, "door", id, door.label)
+			var target_at: Vector3 = state.layout.door_interaction_point(state.room, id, player.position)
+			if has_door_line_of_sight(id, door, target_at):
+				best = consider(best, target_at, "door", id, door.label)
 	for id: String in MansionLayout.PICKUPS:
 		var pickup: Dictionary = MansionLayout.PICKUPS[id]
 		if pickup.room == state.room and not state.acquired.has(id):
@@ -170,6 +172,20 @@ func interaction_target() -> Dictionary:
 	if state.room == MansionLayout.BEACON_ROOM:
 		best = consider(best, MansionLayout.BEACON, "beacon", "", "Rest and record route" if not state.completed else "Safe room secured")
 	return best
+
+func has_door_line_of_sight(id: String, door: Dictionary, portal_point: Vector3) -> bool:
+	if not is_inside_tree() or get_world_3d() == null:
+		return true
+	var space := get_world_3d().direct_space_state
+	var origin := player.global_position + Vector3.UP * 1.05
+	var target := Vector3(door.at.x, door.at.y + 1.05, portal_point.z) if door.axis == "x" \
+		else Vector3(portal_point.x, door.at.y + 1.05, door.at.z)
+	var exclude: Array[RID] = [player.get_rid()]
+	var panel: StaticBody3D = world.panels.get(id)
+	if panel != null:
+		exclude.append(panel.get_rid())
+	var ray := PhysicsRayQueryParameters3D.create(origin, target, Player.WORLD, exclude)
+	return space.intersect_ray(ray).is_empty()
 
 func interact(target: Dictionary) -> void:
 	match target.get("kind"):

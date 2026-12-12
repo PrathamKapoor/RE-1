@@ -84,6 +84,28 @@ func in_aperture(door: Dictionary, at: Vector3) -> bool:
 	var portal_y: float = door.get("portal_at", door.at).y
 	return lateral < 0.70 and at.y >= portal_y - 0.03 and at.y <= portal_y + door.size.y - 1.66
 
+func door_interaction_point(room: String, id: String, at: Vector3) -> Vector3:
+	var door: Dictionary = DOORS.get(id, {})
+	if door.is_empty() or not ROOMS.has(room):
+		return door.get("at", at)
+	var point: Vector3 = door.at
+	var rect: Rect2 = ROOMS[room].rect
+	if door.axis == "x":
+		var half_span: float = maxf(0.0, door.size.z * 0.5 - 0.15)
+		point.z = clampf(at.z, point.z - half_span, point.z + half_span)
+		if point.x < rect.position.x:
+			point.x = clampf(at.x, point.x, rect.position.x)
+		elif point.x > rect.end.x:
+			point.x = clampf(at.x, rect.end.x, point.x)
+	else:
+		var half_span: float = maxf(0.0, door.size.x * 0.5 - 0.15)
+		point.x = clampf(at.x, point.x - half_span, point.x + half_span)
+		if point.z < rect.position.y:
+			point.z = clampf(at.z, point.z, rect.position.y)
+		elif point.z > rect.end.y:
+			point.z = clampf(at.z, rect.end.y, point.z)
+	return point
+
 func crosses_portal(id: String, from: Vector3, to: Vector3) -> bool:
 	var door: Dictionary = DOORS[id]
 	var span := (to.x - from.x) if door.axis == "x" else (to.z - from.z)

@@ -98,6 +98,9 @@ func sync(state) -> void:
 		var opened: bool = state.doors[id]
 		panel.visible = not opened
 		panel.collision_layer = 0 if opened else 1
+		for child in panel.get_children():
+			if child is CollisionShape3D:
+				child.disabled = opened
 		var ready: bool = opened or id == "signal_gate" and state.powered
 		set_indicator(indicators[id], Art.TEAL if ready else WARNING)
 	for id: String in pickups:
