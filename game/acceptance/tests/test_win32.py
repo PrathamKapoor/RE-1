@@ -1,0 +1,1 @@
+        driver.user32.MapVirtualKeyW.return_value = 0
