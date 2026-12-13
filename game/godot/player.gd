@@ -23,6 +23,7 @@ var camera_fraction := 1.0
 var settings := Vector3(0.0025, 66, 42)
 var active := true
 var camera := Camera3D.new()
+var camera_base := Vector3.ZERO
 var visual := Node3D.new()
 var humanoid := Humanoid.new()
 var camera_shoulder := HIP_SHOULDER
@@ -150,6 +151,7 @@ func update_camera_pose(delta: float) -> void:
 		else:
 			camera_fraction = 0.0
 			camera_pos = anchor
+	camera_base = camera_pos + view_basis.z * (desired_rear * camera_fraction)
 	camera.global_transform = Transform3D(view_basis, camera_pos)
 	camera.fov = lerpf(settings.y, settings.z, aim)
 	visual.visible = desired_rear * camera_fraction > MIN_VISIBLE_REAR \

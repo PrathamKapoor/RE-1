@@ -138,6 +138,7 @@ func write_acceptance_telemetry(delta: float) -> void:
 	data["enemy_state"] = steward.state
 	data["enemy_position"] = [steward.global_position.x, steward.global_position.y, steward.global_position.z]
 	data["camera_position"] = [player.camera.global_position.x, player.camera.global_position.y, player.camera.global_position.z]
+	data["camera_base"] = [player.camera_base.x, player.camera_base.y, player.camera_base.z]
 	var target := interaction_target()
 	data["interaction_id"] = target.get("id", "")
 	data["interaction_kind"] = target.get("kind", "")
