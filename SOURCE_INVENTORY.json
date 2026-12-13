@@ -110,6 +110,31 @@
             "limitations": "Synthetic geometry and Godot-injected input only; small planar mesh patches do not establish reconstruction coverage of unseen surfaces"
         }
     ],
+    "environment_repair": {
+        "source": "Original local synthetic_indoor_stair_door_v1 fixture; no proprietary game assets",
+        "asset_permission": "Original procedural fixture authorised for local RE1 engineering",
+        "corrected_assets": {
+            "glb": "worktrees/b-env/runs/B-ENV-002/texture-finish/corrected/reconstructed_scene.glb",
+            "atlas": "worktrees/b-env/runs/B-ENV-002/texture-finish/corrected/projected_atlas.png",
+            "collision": "worktrees/b-env/runs/B-ENV-002/texture-finish/corrected/collision.json",
+            "comparison": "worktrees/b-env/runs/B-ENV-002/texture-finish/comparisons/contact-sheet.png"
+        },
+        "sha256": {
+            "reconstructed_scene.glb": "44f9f5df9f48dd18702ea84ec468066afe7ee1cf02bd388312d24db56a0de0cf",
+            "projected_atlas.png": "e1b68bb53e8567f756d246b5dbf6ec33d48b995ee207101b4cda6bf6f2870572",
+            "collision.json": "6ef4d19830e6711c40559a1d7fea2510ec8fa2b4fb70998b2ef489281a9b645c"
+        },
+        "verification": {
+            "observed_texel_ratio": 0.8959119037054964,
+            "projected_psnr_db": 40.36008866992568,
+            "fallback_atlas_pixels": 0,
+            "doorway_traversable": true,
+            "interior_solid_iou": 0.9803785137767882,
+            "interior_free_space_iou": 0.99835024044368,
+            "focused_tests": "Texture, depth/collision, visual environment, GLB, Godot adapter and progression checks passed"
+        },
+        "limitations": "Offline synthetic fixture only. Authored completion is explicitly labelled and is not recovered observation; thin seams and unseen-surface uncertainty remain."
+    },
     "reused_dependencies":  [
         {
             "name": "Reverse Engineer Anything",

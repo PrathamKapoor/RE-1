@@ -55,7 +55,7 @@ python -B -m unittest discover -s reconstruction/tests -v
 python -B -m unittest discover -s tests -v
 ```
 
-For a gameplay milestone, also run the exact packaged surface and inspect rendered output. `build/RelayAnnex/Play.cmd -- --smoke <absolute-output-dir>` runs the rendered acceptance route. Godot-injected events and physical OS input are different evidence levels; report them separately. Record actual performance, executable hashes, build paths, and blockers.
+For a gameplay milestone, run `python -B phase_b_test_gate.py` and the exact packaged physical route in `game/acceptance/mansion_route.py` with explicit package, executable, and source pins; inspect the rendered output. `build/RelayAnnex/Play.cmd -- --smoke <absolute-output-dir>` is the older technical-scene route, not the current Blackwood House acceptance gate. Godot-injected events and physical OS input are different evidence levels; report them separately. Record actual performance, executable hashes, build paths, and blockers.
 
 Use OMP `commit.draft()`/`commit()` for selective integration commits. Never stage unrelated worker or owner changes. Keep generated binaries, caches, and logs out of source commits. Update `STATUS.md` after each accepted checkpoint.
 
