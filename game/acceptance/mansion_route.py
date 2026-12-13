@@ -15,6 +15,7 @@ from .win32 import Win32Platform
 
 A, D, W, S = 0x41, 0x44, 0x57, 0x53
 E, F5, F9, ESC, SHIFT = 0x45, 0x74, 0x78, 0x1B, 0xA0
+TAB, DOWN, ENTER = 0x09, 0x28, 0x0D
 WALK = 2.65
 ROOMS = frozenset({"entrance", "dining", "west_hall", "storage", "library", "landing", "safe"})
 
@@ -92,13 +93,16 @@ def route() -> tuple[Milestone, ...]:
                   "Initial checkpoint restores position and heading after locomotion tests",
                   baseline=False, flush=False, live=True),
         Milestone("move-to-dining", (
-            move(A, "strafe left", 2.4), move(W, "run forward", 1.8, running=True),
-            move(W, "walk final alignment", 0.25), shot("04-camera-relative-run.png"),
+            Step("position", ((-2.40, 1.80), (-2.40, 0.00)),
+                 "strafe and approach the dining door"),
+            shot("04-camera-relative-run.png"),
         ), lambda before, after: near(after, (-2.4, 0.0, 0.0)),
-                  "Camera-relative strafe and run to the dining door"),
+                  "Camera-relative strafe and run to the dining door",
+                  baseline=False, flush=False, live=True),
         Milestone("dining-open", (tap(E, "open dining doors"), shot("04b-dining-open.png"),),
                   lambda before, after: after["doors"]["dining_double"] and not before["doors"]["dining_double"],
-                  "Dining doors opened by physical interaction"),
+                  "Dining doors opened by physical interaction",
+                  baseline=False, flush=False, live=True),
         Milestone("shoulder-aim", (
             Step("mouse_button", "right", "aim down", dx=1), shot("02-shoulder-aim.png"),
         ), lambda before, after: after["aim"] > 0.35 and after["shots"] == before["shots"]
@@ -143,20 +147,43 @@ def route() -> tuple[Milestone, ...]:
                   and after["inventory"].get("iron_key") == 1,
                   "Storage door opened and iron key collected",
                   baseline=False, flush=False, live=True),
+        Milestone("steward-combat", (
+            Step("position", ((-11.20, -7.00), (-9.85, -7.00), (-7.00, -7.00)),
+                 "return to the west-corridor encounter"),
+            Step("mouse_button", "right", "combat aim down", dx=1),
+            Step("aim_enemy", None, "track steward before shot 1"),
+            Step("mouse_button", "left", "combat shot 1 down", dx=1),
+            Step("mouse_button", "left", "combat shot 1 up", dx=0),
+            Step("aim_enemy", None, "track steward before shot 2"),
+            Step("mouse_button", "left", "combat shot 2 down", dx=1),
+            Step("mouse_button", "left", "combat shot 2 up", dx=0),
+            Step("aim_enemy", None, "track steward before shot 3"),
+            Step("mouse_button", "left", "combat shot 3 down", dx=1),
+            Step("mouse_button", "left", "combat shot 3 up", dx=0),
+            Step("mouse_button", "right", "combat aim up", dx=0),
+            shot("06c-steward-combat.png"),
+            Step("heading", (0.0, 0.0), "restore north after combat"),
+        ), lambda before, after: before["enemy_health"] > 0 and after["enemy_health"] == 0
+                  and after["enemy_state"] == "dead" and after["health"] > 0
+                  and after["shots"] == before["shots"] + 3
+                  and after["ammo"] == before["ammo"] - 3,
+                  "Physical aim and three shots disable the steward while the player survives",
+                  baseline=False, flush=False, live=True),
         Milestone("library-unlock", (
-            move(D, "return through storage", 2.60), move(D, "return west corridor", 3.5),
-            move(W, "approach library", 2.65), tap(E, "unlock library"),
-            shot("06b-library-unlock.png"),
+            Step("position", ((-7.00, -9.00),), "approach the library after combat"),
+            tap(E, "unlock library"), shot("06b-library-unlock.png"),
         ), lambda before, after: after["doors"]["library_lock"]
                   and not after["inventory"].get("iron_key", 0),
-                  "Iron key consumed by the library lock"),
+                  "Iron key consumed by the library lock",
+                  baseline=False, flush=False, live=True),
         Milestone("study-emblem", (
-            move(W, "clear library doorway", 2.5), move(D, "move around desk", 1.5),
-            move(W, "approach study aisle", 1.7), move(A, "approach emblem", 1.35),
+            Step("position", ((-7.00, -11.80), (-5.50, -11.80), (-5.50, -13.50), (-6.40, -13.50)),
+                 "enter the library and move around the desk to the emblem"),
             tap(E, "collect study emblem"), shot("07-study-emblem.png"),
         ), lambda before, after: "study_emblem" in after["acquired"]
                   and after["inventory"].get("study_emblem") == 1,
-                  "Study emblem collected in the library"),
+                  "Study emblem collected in the library",
+                  baseline=False, flush=False, live=True),
         Milestone("inventory-full", (
             move(D, "approach library charge", 1.4), tap(E, "attempt full-inventory pickup"),
             shot("08-inventory-full.png"),
@@ -170,10 +197,13 @@ def route() -> tuple[Milestone, ...]:
             move(D, "approach study arch", 1.1), tap(E, "open study arch"),
             shot("08b-study-arch.png"),
         ), lambda before, after: after["doors"]["study_arch"],
-                  "Study arch opened beside the library charge"),
+                  "Study arch opened beside the library charge",
+                  baseline=False, flush=False, live=True),
         Milestone("upper-locked", (
-            move(D, "climb study steps", 3.9), move(D, "cross upper landing", 2.6),
-            tap(E, "try unpowered safe door"), move(A, "step clear of safe doorway", 0.8),
+            Step("position", ((-3.00, -13.50), (0.00, -13.50), (2.60, -13.50)),
+                 "climb the study steps and approach the unpowered safe door"),
+            tap(E, "try unpowered safe door"),
+            Step("position", ((2.00, -13.50),), "step clear of the safe doorway"),
             shot("09-upper-locked.png"),
         ), lambda before, after: after["room"] == "landing" and after["position"][1] > 0.95
                   and not after["doors"]["signal_gate"] and not before["doors"]["signal_gate"]
@@ -181,16 +211,16 @@ def route() -> tuple[Milestone, ...]:
                   "Study stairs are traversable and safe door rejects missing power with a reason",
                   baseline=False, flush=False, live=True),
         Milestone("relay-powered", (
-            move(A, "descend toward library", 5.3), move(A, "leave study steps", 2.0),
-            move(S, "clear library doorway", 1.7), move(A, "center library exit", 1.5),
-            move(S, "return west corridor", 4.8), move(S, "return service passage", 3.0),
-            move(S, "return dining", 2.0), move(D, "return east of table", 2.5),
-            move(S, "center dining exit", 2.0), move(D, "exit dining", 1.0),
-            move(D, "approach entrance relay", 5.4), move(S, "align relay", 0.5),
+            Step("position", ((-3.00, -13.50), (-5.50, -13.50), (-5.50, -11.80),
+                              (-7.00, -11.80), (-7.00, -9.00), (-7.00, -7.00),
+                              (-7.00, -4.50), (-7.00, -2.50), (-4.60, -2.00),
+                              (-4.60, 0.15), (-2.60, 0.15), (1.40, 0.15), (1.40, 0.50)),
+                 "backtrack through the library and dining room to the entrance relay"),
             tap(E, "install ceramic fuse"), shot("10-relay-powered.png"),
         ), lambda before, after: after["powered"] and not before["powered"]
                   and not after["inventory"].get("fuse", 0),
-                  "Backtracking installs the fuse and powers the upper door"),
+                  "Backtracking installs the fuse and powers the upper door",
+                  baseline=False, flush=False, live=True),
         Milestone("landing-stairs", (
             Step("position", ((1.40, 0.50), (0.00, 0.50), (0.00, -2.90)),
                  "center the main staircase approach"),
@@ -236,6 +266,43 @@ def route() -> tuple[Milestone, ...]:
                   and same_resources(before, after),
                   "F9 restores the actual safe-room checkpoint after movement",
                   baseline=False, flush=False, live=True),
+        Milestone("inventory-open", (
+            tap(TAB, "open inventory"), shot("15-inventory.png"),
+        ), lambda before, after: after["ui_mode"] == "inventory" and after["paused"]
+                  and after["inventory"] == before["inventory"],
+                  "Physical Tab opens the carried-item inventory", baseline=False, flush=False, live=True),
+        Milestone("inventory-inspect", (
+            tap(ENTER, "inspect focused item"), shot("16-item-inspection.png"),
+        ), lambda before, after: after["ui_mode"] == "item" and after["paused"],
+                  "Physical Enter inspects the focused puzzle item", baseline=False, flush=False, live=True),
+        Milestone("inventory-close", (
+            tap(ENTER, "return to inventory"), tap(TAB, "close inventory"),
+            shot("17-inventory-closed.png"),
+        ), lambda before, after: after["ui_mode"] == "none" and not after["paused"]
+                  and after["position"] == before["position"],
+                  "Physical controls return from inspection to gameplay", baseline=False, flush=False, live=True),
+        Milestone("journal-open", (
+            tap(ESC, "pause for journal"), tap(DOWN, "focus inventory action"),
+            tap(DOWN, "focus journal action"), tap(ENTER, "open journal"),
+            shot("18-journal.png"),
+        ), lambda before, after: after["ui_mode"] == "journal" and after["paused"],
+                  "Physical arrows and Enter open the objective journal", baseline=False, flush=False, live=True),
+        Milestone("journal-close", (
+            tap(ENTER, "return from journal"), tap(ESC, "resume after journal"),
+            shot("19-journal-closed.png"),
+        ), lambda before, after: after["ui_mode"] == "none" and not after["paused"],
+                  "Journal Back and Escape restore gameplay", baseline=False, flush=False, live=True),
+        Milestone("settings-open", (
+            tap(ESC, "pause for settings"), tap(DOWN, "focus inventory for settings"),
+            tap(DOWN, "focus journal for settings"), tap(DOWN, "focus settings action"),
+            tap(ENTER, "open settings"), shot("20-settings.png"),
+        ), lambda before, after: after["ui_mode"] == "settings" and after["paused"],
+                  "Physical arrows and Enter open settings", baseline=False, flush=False, live=True),
+        Milestone("settings-close", (
+            tap(ENTER, "return from settings"), tap(ESC, "resume after settings"),
+            shot("21-settings-closed.png"),
+        ), lambda before, after: after["ui_mode"] == "none" and not after["paused"],
+                  "Settings Back and Escape restore gameplay", baseline=False, flush=False, live=True),
         Milestone("pause-open", (
             tap(ESC, "pause"), shot("13-pause.png"),
         ), lambda before, after: before.get("paused") is False
@@ -273,7 +340,9 @@ def verify_mansion_report(report: dict) -> list[str]:
             problems.append(f"{milestone.name}: recorded state does not satisfy its predicate")
         outcome_attempts = [attempts[item] for item in outcome.get("attempt_ids", []) if item in attempts]
         for step in milestone.steps:
-            if step.kind != "capture" and not any(a.get("label") == step.label for a in outcome_attempts):
+            # Condition steps can already be satisfied without sending another input.
+            if step.kind not in ("capture", "aim_enemy", "heading") and not any(
+                    a.get("label") == step.label for a in outcome_attempts):
                 problems.append(f"{milestone.name}: required input {step.label!r} is not bound to this outcome")
         summary = outcome.get("telemetry", {}).get("state", {})
         for key in ("room", "position", "inventory", "acquired", "doors", "powered", "completed"):
@@ -314,7 +383,7 @@ def main() -> int:
     parser.add_argument("--expected-package-sha256", required=True)
     parser.add_argument("--expected-executable-sha256", required=True)
     parser.add_argument("--expected-source-commit", required=True)
-    parser.add_argument("--movie", action="store_true", help="Record gameplay.avi at a real-time 60 FPS cap")
+    parser.add_argument("--movie", action="store_true", help="Record gameplay.avi at a real-time 30 FPS cap")
     args = parser.parse_args()
     source = args.source.resolve()
     package = args.package.resolve()

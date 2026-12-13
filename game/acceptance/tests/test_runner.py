@@ -87,8 +87,8 @@ class RunnerTests(unittest.TestCase):
         movie = Path(argv[argv.index("--write-movie") + 1])
         self.assertEqual(movie.parent, Path(report["sandbox"]["evidence"]))
         self.assertEqual(movie.suffix, ".avi")
-        self.assertEqual(argv[argv.index("--fixed-fps") + 1], "60")
-        self.assertEqual(argv[argv.index("--max-fps") + 1], "60")
+        self.assertEqual(argv[argv.index("--fixed-fps") + 1], "30")
+        self.assertEqual(argv[argv.index("--max-fps") + 1], "30")
 
     def test_wall_clock_performance_is_attached_to_the_same_run(self):
         platform = FakePlatform()

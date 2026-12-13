@@ -94,6 +94,57 @@ def _follow_waypoints(step, inputs, telemetry, current, *, sleeper, timeout, fai
                 stalled += 1
 
 
+def _track_enemy(step, inputs, telemetry, current, *, sleeper, timeout, fail):
+    for correction in range(21):
+        data = current.data
+        try:
+            x, y, z = data["position"]
+            enemy_x, enemy_y, enemy_z = data["enemy_position"]
+            yaw = data["yaw"]
+            pitch = data["pitch"]
+        except (KeyError, TypeError, ValueError) as exc:
+            fail(current, f"{step.label}: incomplete enemy tracking telemetry ({exc})")
+        camera_x, camera_y, camera_z = data.get(
+            "camera_base", data.get("camera_position", [x, y + 1.43, z]))
+        dx, dz = enemy_x - camera_x, enemy_z - camera_z
+        desired_yaw = math.atan2(-dx, -dz)
+        desired_pitch = math.atan2(enemy_y + 1.15 - camera_y, math.hypot(dx, dz))
+        yaw_error = (desired_yaw - yaw + math.pi) % (2.0 * math.pi) - math.pi
+        pitch_error = desired_pitch - pitch
+        if abs(yaw_error) < 0.035 and abs(pitch_error) < 0.035:
+            return
+        if correction == 20:
+            break
+        sensitivity = 0.0025 * (1.0 - 0.42 * data.get("aim", 0.0))
+        mouse_x = max(-180, min(180, round(-yaw_error / sensitivity)))
+        mouse_y = max(-180, min(180, round(-pitch_error / sensitivity)))
+        inputs.mouse_move(mouse_x, mouse_y, step.label)
+        current = _wait_for_checkpoint(telemetry, current, timeout=timeout, sleeper=sleeper)
+        if current is None:
+            fail(current, f"{step.label}: no fresh live telemetry after aiming")
+    fail(current, f"{step.label}: enemy tracking did not converge")
+
+
+def _align_heading(step, inputs, telemetry, current, *, sleeper, timeout, fail):
+    target_yaw, target_pitch = step.value
+    for correction in range(21):
+        data = current.data
+        yaw_error = (target_yaw - data["yaw"] + math.pi) % (2.0 * math.pi) - math.pi
+        pitch_error = target_pitch - data["pitch"]
+        if abs(yaw_error) < 0.035 and abs(pitch_error) < 0.035:
+            return
+        if correction == 20:
+            break
+        sensitivity = 0.0025 * (1.0 - 0.42 * data.get("aim", 0.0))
+        mouse_x = max(-180, min(180, round(-yaw_error / sensitivity)))
+        mouse_y = max(-180, min(180, round(-pitch_error / sensitivity)))
+        inputs.mouse_move(mouse_x, mouse_y, step.label)
+        current = _wait_for_checkpoint(telemetry, current, timeout=timeout, sleeper=sleeper)
+        if current is None:
+            fail(current, f"{step.label}: no fresh live telemetry while restoring heading")
+    fail(current, f"{step.label}: heading restoration did not converge")
+
+
 def run_milestone(milestone: Milestone, inputs, capture, telemetry,
                   attempts: AttemptLog, evidence: EvidenceLog, *,
                   sleeper: Callable[[float], None] = time.sleep,
@@ -157,6 +208,12 @@ def _measure_milestone(milestone, inputs, capture, telemetry, attempts, evidence
             _follow_waypoints(step, inputs, telemetry, telemetry.read_latest() or before,
                               sleeper=sleeper, timeout=checkpoint_timeout, fail=fail)
             positioned = True
+        elif step.kind == "aim_enemy":
+            _track_enemy(step, inputs, telemetry, telemetry.read_latest() or before,
+                         sleeper=sleeper, timeout=checkpoint_timeout, fail=fail)
+        elif step.kind == "heading":
+            _align_heading(step, inputs, telemetry, telemetry.read_latest() or before,
+                           sleeper=sleeper, timeout=checkpoint_timeout, fail=fail)
         elif step.kind == "mouse_button":
             inputs.mouse_button(step.value, bool(step.dx), step.label)
         elif step.kind == "mouse_move":

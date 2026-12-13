@@ -95,7 +95,10 @@ class PhysicalAcceptanceRunner:
         sandbox.save_layout = self.save_layout
         if self.movie:
             argv.extend(["--write-movie", str(sandbox.evidence / "gameplay.avi"),
-                         "--fixed-fps", "60", "--max-fps", "60"])
+                         "--fixed-fps", "30", "--max-fps", "30"])
+            if "--" not in argv[3:]:
+                argv.append("--")
+            argv.append("--movie-fixed-timing")
         if self.live_telemetry:
             if "--" not in argv[3:]:
                 argv.append("--")

@@ -1,6 +1,7 @@
 """Blackwood House route-specific predicate and verifier regressions."""
 
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ from game.acceptance.errors import TransitionError
 from game.acceptance.focus import FocusGuard
 from game.acceptance.input import InputSession
 from game.acceptance.mansion_route import route, verify_mansion_report
-from game.acceptance.milestones import run_milestone
+from game.acceptance.milestones import Milestone, Step, run_milestone
 from game.acceptance.report import AttemptLog, EvidenceLog
 from game.acceptance.sandbox import create_run_sandbox
 from game.acceptance.telemetry import LiveTelemetry
@@ -198,6 +199,60 @@ class MansionRouteTests(unittest.TestCase):
                 self.assertTrue(milestone.live)
                 self.assertFalse(milestone.baseline)
                 self.assertFalse(milestone.flush)
+
+    def test_enemy_tracking_uses_physical_mouse_motion(self):
+        state = base_state(layout="mansion-v1", room="west_hall",
+                           position=[0.0, 0.0, 0.0], doors={"signal_gate": False})
+        state.update({"yaw": 0.0, "pitch": 0.0, "aim": 0.0,
+                      "camera_position": [100.0, 100.0, 100.0],
+                      "camera_base": [0.10, 1.74, 0.20],
+                      "enemy_position": [1.0, 0.0, -2.0]})
+        platform = FakePlatform()
+        attempts, evidence = AttemptLog(), EvidenceLog()
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        sandbox = create_run_sandbox(Path(directory.name), task_id="B-PROD-PHYSICAL-001")
+        live_dir = sandbox.save_root / "live-telemetry"
+        live_dir.mkdir()
+        live = LiveTelemetry(sandbox, live_dir, expected_layout="mansion-v1",
+                             rooms=frozenset({"west_hall"}), required_door="signal_gate")
+        generation = 0
+        moves = 0
+
+        def sample():
+            nonlocal generation
+            generation += 1
+            (live_dir / f"{generation:020d}-{'c' * 32}.json").write_text(
+                json.dumps(state), encoding="utf-8")
+
+        def mouse_effect(event):
+            nonlocal moves
+            if event[0] == "mouse_move":
+                _, dx, dy, _ = event
+                moves += 1
+                if moves == 20 or moves > 20:
+                    state["yaw"] -= dx * 0.0025
+                    state["pitch"] -= dy * 0.0025
+                sample()
+
+        platform.hook = mouse_effect
+        guard = FocusGuard(platform, platform.hwnd, {platform.root_pid})
+        inputs = InputSession(platform, guard, attempts)
+        sample()
+        milestone = Milestone("track", (Step("aim_enemy", None, "track steward"),),
+                              lambda before, after: abs(after["yaw"] - math.atan2(-0.9, 2.2)) < 0.04,
+                              "Physical mouse tracking aligns the offset camera with the steward",
+                              baseline=False, flush=False, live=True)
+        result = run_milestone(milestone, inputs, object(), live, attempts, evidence)
+        self.assertTrue(result["pass"])
+        self.assertTrue(any(a["kind"] == "mouse_move" for a in attempts.attempts))
+        reset = Milestone("reset", (Step("heading", (0.0, 0.0), "reset heading"),),
+                          lambda before, after: abs(after["yaw"]) < 0.035
+                          and abs(after["pitch"]) < 0.035,
+                          "Physical mouse restores the navigation heading",
+                          baseline=False, flush=False, live=True)
+        restored = run_milestone(reset, inputs, object(), live, attempts, evidence)
+        self.assertTrue(restored["pass"])
 
     def test_safe_completion_requires_a_new_checkpoint(self):
         before = {"room": "landing", "completed": False, "powered": True,
