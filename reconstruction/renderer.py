@@ -55,17 +55,19 @@ def _procedural_albedo(
         rgb[:, 2] = np.clip(rgb[:, 2] + 16.0 * np.cos(x * 0.8 - y * 1.2), 20.0, 245.0)
         rgb[grout] = np.array([62.0, 60.0, 58.0])
     elif material == "wood":
-        # Plank stripes + dark nosing on step edges.
+        # Plank stripes + dark nosing on step edges with crisp contrast.
         plank = (np.floor(x * 6.0).astype(int) & 1) == 0
-        grain = 12.0 * np.sin(y * 38.0 + x * 4.0)
-        base = np.where(plank[:, None], np.array([178.0, 128.0, 78.0]), np.array([158.0, 110.0, 64.0]))
+        plank_seam = np.abs(x * 6.0 - np.round(x * 6.0)) < 0.045
+        grain = 14.0 * np.sin(y * 38.0 + x * 4.0)
+        base = np.where(plank[:, None], np.array([192.0, 142.0, 88.0]), np.array([154.0, 108.0, 62.0]))
         rgb = np.clip(base + grain[:, None], 25.0, 240.0)
+        rgb[plank_seam] *= 0.72
         # Vertical riser face vs horizontal tread face contrast.
         vertical = np.abs(normals[:, 2]) < 0.5
-        rgb[vertical] *= 0.78
+        rgb[vertical] *= 0.80
         # Tread nosing marker strips near z multiples of 0.2.
         nosing = (np.abs(z - np.round(z / 0.2) * 0.2) < 0.035) & (z > 0.05)
-        rgb[nosing] = np.array([58.0, 44.0, 34.0])
+        rgb[nosing] = np.array([64.0, 48.0, 36.0])
     elif material == "partition":
         # Architectural partition with warm dado rail, trim, and high-contrast panel markers.
         rgb[:] = np.array([196.0, 188.0, 172.0])
@@ -179,10 +181,10 @@ def render_single_view(
     valid = np.isfinite(best_t)
     hit_pts = origin[None, :] + best_t[:, None] * dirs_world
 
-    # Two warm interior point lights for clear shading.
+    # Balanced soft interior lighting so projected albedo avoids harsh baked glare or dark corners.
     lights = [
-        (np.array([1.6, 2.5, 2.85]), np.array([1.0, 0.97, 0.92]), 1.0),
-        (np.array([4.6, 2.4, 2.85]), np.array([0.95, 0.98, 1.0]), 0.95),
+        (np.array([1.6, 2.5, 2.85]), np.array([1.0, 0.98, 0.94]), 0.36),
+        (np.array([4.6, 2.4, 2.85]), np.array([0.96, 0.98, 1.0]), 0.34),
     ]
 
     for idx, box in enumerate(scene.collision_boxes):
@@ -192,15 +194,15 @@ def render_single_view(
         pts_m = hit_pts[mask]
         nrm_m = best_norm[mask]
         albedo = _procedural_albedo(pts_m, nrm_m, box.material)
-        illum = np.full((pts_m.shape[0], 3), 0.32, dtype=np.float64)
+        illum = np.full((pts_m.shape[0], 3), 0.74, dtype=np.float64)
         for lpos, lcol, lpow in lights:
             lvec = lpos[None, :] - pts_m
             ldist2 = np.sum(lvec ** 2, axis=1, keepdims=True)
             ldir = lvec / np.sqrt(np.maximum(ldist2, 1e-6))
             ndotl = np.maximum(0.0, np.sum(nrm_m * ldir, axis=1, keepdims=True))
-            atten = lpow / (1.0 + 0.08 * ldist2)
+            atten = lpow / (1.0 + 0.04 * ldist2)
             illum += lcol[None, :] * ndotl * atten
-        rgb_flat[mask] = np.clip(albedo * np.minimum(illum, 1.25), 0.0, 255.0)
+        rgb_flat[mask] = np.clip(albedo * np.clip(illum, 0.72, 1.06), 0.0, 255.0)
 
     # Convert ray distance along unit ray to camera-Z depth.
     cos_ray = dirs_cam_unit[:, 2]

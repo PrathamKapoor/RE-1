@@ -239,26 +239,52 @@ def _complete_observed_planes(
             orth_ok = (gy[0, :, 0] >= float(all_bmin[1]) - 0.02) & (gy[0, :, 0] <= float(all_bmax[1]) + 0.02) if ax == 0 else (
                 (gx[:, 0, 0] >= float(all_bmin[0]) - 0.02) & (gx[:, 0, 0] <= float(all_bmax[0]) + 0.02)
             )
-            # Fill upper-wall perimeter along ceiling and unobserved interior-room wall corners.
+            # Fill outer perimeter walls full-height up to the completed ceiling for open interior columns.
             if ax == 0:
                 ix_adj = int(np.clip(np.searchsorted(x_coords, pos) + (0 if is_lo else -1), 0, x_coords.size - 1))
                 col_adj = col_ok[ix_adj, :] & orth_ok
-                # Only seal lower unobserved strips on min/max outer walls if adjacent interior column is open (not behind landing).
-                wall_z = wall_z_full if is_lo else wall_z_upper
-                solid_mask = perp_solid[:, None, None] & col_adj[None, :, None] & wall_z & (weight == 0)
-                free_mask = perp_free[:, None, None] & col_adj[None, :, None] & wall_z & (weight == 0)
+                solid_mask = perp_solid[:, None, None] & col_adj[None, :, None] & wall_z_full & (weight == 0)
+                free_mask = perp_free[:, None, None] & col_adj[None, :, None] & wall_z_full & (weight == 0)
                 tsdf[solid_mask] = np.clip(sgn * (pos - gx[solid_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
                 tsdf[free_mask] = np.clip(sgn * (pos - gx[free_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
                 weight[solid_mask | free_mask] = 0.5
             else:
                 iy_adj = int(np.clip(np.searchsorted(y_coords, pos) + (0 if is_lo else -1), 0, y_coords.size - 1))
                 col_adj = col_ok[:, iy_adj] & orth_ok
-                wall_z = wall_z_full if is_lo else wall_z_upper
-                solid_mask = orth_ok[:, None, None] & perp_solid[None, :, None] & wall_z & (weight == 0)
-                free_mask = orth_ok[:, None, None] & perp_free[None, :, None] & wall_z & (weight == 0)
+                solid_mask = orth_ok[:, None, None] & perp_solid[None, :, None] & wall_z_full & (weight == 0)
+                free_mask = orth_ok[:, None, None] & perp_free[None, :, None] & wall_z_full & (weight == 0)
                 tsdf[solid_mask] = np.clip(sgn * (pos - gy[solid_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
                 tsdf[free_mask] = np.clip(sgn * (pos - gy[free_mask]) / trunc_pos, -1.0, 1.0).astype(np.float32)
                 weight[solid_mask | free_mask] = 0.5
+
+
+def _fill_unseen_grounded_mesh_cores(
+    tsdf: np.ndarray,
+    weight: np.ndarray,
+    grid_min: np.ndarray,
+    voxel_size: float,
+) -> None:
+    """Seal unseen interior cores beneath floor-grounded solids (plinth, stairs, landing) without closing overhangs."""
+    nx, ny, nz = tsdf.shape
+    floor_iz = max(0, int(round((0.0 - grid_min[2]) / voxel_size)))
+    max_ground_iz = min(nz - 1, int(round((1.6 - grid_min[2]) / voxel_size)))
+    solid = (weight > 0.0) & (tsdf <= 0.0)
+    free = (weight > 0.0) & (tsdf > 0.0)
+
+    for ix in range(nx):
+        for iy in range(ny):
+            for iz in range(max_ground_iz, floor_iz, -1):
+                if not solid[ix, iy, iz]:
+                    continue
+                if np.any(free[ix, iy, floor_iz:iz]):
+                    break
+                fill_sl = weight[ix, iy, floor_iz:iz] == 0.0
+                if np.any(fill_sl):
+                    tsdf_sl = tsdf[ix, iy, floor_iz:iz]
+                    w_sl = weight[ix, iy, floor_iz:iz]
+                    tsdf_sl[fill_sl] = -0.35
+                    w_sl[fill_sl] = 0.5
+                break
 
 
 def _extract_connected_dual_quads(
@@ -505,6 +531,7 @@ def reconstruct_surface_from_depth(
     tsdf[solid_raw & (nbr_cnt == 0)] = 0.5
 
     _complete_observed_planes(tsdf, weight, gx, gy, gz, views, voxel_size, trunc_pos)
+    _fill_unseen_grounded_mesh_cores(tsdf, weight, bmin, voxel_size)
 
     # Seal tiny unseen (weight == 0) interior wall/lintel core voxels pinched between opposite solid voxels.
     for _ in range(2):

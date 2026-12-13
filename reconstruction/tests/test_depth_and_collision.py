@@ -22,8 +22,10 @@ def _ray_aabb_t(origin: np.ndarray, direction: np.ndarray, bmin: np.ndarray, bma
     t1 = (bmax - origin) * inv_d
     tmin = float(np.max(np.minimum(t0, t1)))
     tmax = float(np.min(np.maximum(t0, t1)))
-    if tmax >= max(tmin, 0.0) and tmax <= 1.0:
-        return tmin if tmin >= 0.0 else tmax
+    if tmax >= max(tmin, 0.0):
+        t_hit = tmin if tmin >= 0.0 else tmax
+        if t_hit <= 1.0:
+            return t_hit
     return None
 
 

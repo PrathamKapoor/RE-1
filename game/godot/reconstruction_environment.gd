@@ -73,6 +73,9 @@ func load_room(glb_path: String, collision_path: String) -> Error:
 				continue
 			var updated := material.duplicate() as BaseMaterial3D
 			updated.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+			if updated is StandardMaterial3D:
+				(updated as StandardMaterial3D).roughness = 0.90
+				(updated as StandardMaterial3D).metallic = 0.0
 			if repair_unseen_atlas and updated is StandardMaterial3D:
 				var std := updated as StandardMaterial3D
 				if std.albedo_texture != null:
@@ -89,10 +92,13 @@ func load_room(glb_path: String, collision_path: String) -> Error:
 	return OK
 
 static func add_indoor_lighting(parent: Node3D) -> void:
+	# Balanced multi-zone rig: two shadow-casting room keys plus fill for far-west fuse alcove and east landing.
 	var specs := [
-		[Vector3(1.6, 2.85, -2.5), Color("#fff5e6"), 6.8, 1.45],
-		[Vector3(4.6, 2.85, -2.4), Color("#eef5ff"), 6.8, 1.35],
-		[Vector3(2.2, 2.35, -1.4), Color("#e6eff8"), 5.5, 0.55],
+		[Vector3(1.55, 2.78, -2.25), Color("#fff3e2"), 6.2, 0.92, true],
+		[Vector3(0.95, 2.55, -4.10), Color("#dceaf8"), 5.0, 0.68, false],
+		[Vector3(1.15, 2.48, -1.05), Color("#e6f0fa"), 4.8, 0.54, false],
+		[Vector3(4.45, 2.82, -2.15), Color("#eef5ff"), 6.4, 0.95, true],
+		[Vector3(4.95, 2.65, -3.75), Color("#ffe8cc"), 5.2, 0.62, false],
 	]
 	for spec in specs:
 		var light := OmniLight3D.new()
@@ -100,7 +106,10 @@ static func add_indoor_lighting(parent: Node3D) -> void:
 		light.light_color = spec[1]
 		light.omni_range = spec[2]
 		light.light_energy = spec[3]
-		light.omni_attenuation = 0.85
+		light.omni_attenuation = 0.90
+		light.shadow_enabled = spec[4]
+		if spec[4]:
+			light.shadow_bias = 0.04
 		parent.add_child(light)
 
 static func repair_atlas_texture(texture: Texture2D) -> Texture2D:
@@ -196,32 +205,6 @@ static func repair_atlas_texture(texture: Texture2D) -> Texture2D:
 			data[no + 2] = b
 			queue[tail] = n
 			tail += 1
-	for _pass in 2:
-		for k in unseen_count:
-			var idx := unseen_indices[k]
-			var x := idx % width
-			var y := idx / width
-			var sr := 0
-			var sg := 0
-			var sb := 0
-			var cnt := 0
-			if x > 0:
-				var o := (idx - 1) * 3
-				sr += data[o]; sg += data[o + 1]; sb += data[o + 2]; cnt += 1
-			if x + 1 < width:
-				var o := (idx + 1) * 3
-				sr += data[o]; sg += data[o + 1]; sb += data[o + 2]; cnt += 1
-			if y > 0:
-				var o := (idx - width) * 3
-				sr += data[o]; sg += data[o + 1]; sb += data[o + 2]; cnt += 1
-			if y + 1 < height:
-				var o := (idx + width) * 3
-				sr += data[o]; sg += data[o + 1]; sb += data[o + 2]; cnt += 1
-			if cnt > 0:
-				var o := idx * 3
-				data[o] = sr / cnt
-				data[o + 1] = sg / cnt
-				data[o + 2] = sb / cnt
 	var repaired := Image.create_from_data(width, height, false, Image.FORMAT_RGB8, data)
 	return ImageTexture.create_from_image(repaired)
 
@@ -307,7 +290,7 @@ static func repair_mesh_pinholes_in_mesh(src_mesh: Mesh) -> ArrayMesh:
 				if not visited.has(nxt):
 					visited[nxt] = true
 					stack.append(nxt)
-		if comp.size() != 4:
+		if comp.size() < 3 or comp.size() > 32:
 			continue
 		var valid_deg := true
 		for cid in comp:
@@ -316,36 +299,64 @@ static func repair_mesh_pinholes_in_mesh(src_mesh: Mesh) -> ArrayMesh:
 				break
 		if not valid_deg:
 			continue
-		var c0 := comp[0]
-		var c1: int = adj[c0][0]
-		var nbrs1: Array = adj[c1]
-		var c2: int = nbrs1[1] if nbrs1[0] == c0 else nbrs1[0]
-		var nbrs2: Array = adj[c2]
-		var c3: int = nbrs2[1] if nbrs2[0] == c1 else nbrs2[0]
-		if c3 == c0 or not (c0 in adj[c3]):
+		var cycle: Array[int] = [comp[0]]
+		var prev_id := -1
+		var cur_id := comp[0]
+		var loop_ok := true
+		while cycle.size() < comp.size():
+			var nbrs: Array = adj[cur_id]
+			var nxt_id: int = nbrs[0] if nbrs[0] != prev_id else nbrs[1]
+			if nxt_id == comp[0] or nxt_id in cycle:
+				loop_ok = false
+				break
+			cycle.append(nxt_id)
+			prev_id = cur_id
+			cur_id = nxt_id
+		if not loop_ok or not (comp[0] in adj[cur_id]):
 			continue
 
-		var p0 := canon_pos[c0]
-		var p1 := canon_pos[c1]
-		var p2 := canon_pos[c2]
-		var p3 := canon_pos[c3]
-		if p0.distance_to(p1) > 0.35 or p1.distance_to(p2) > 0.35 or p2.distance_to(p3) > 0.35 or p3.distance_to(p0) > 0.35:
+		var loop_pts: Array[Vector3] = []
+		var centroid := Vector3.ZERO
+		var edge_ok := true
+		for k in cycle.size():
+			var pa := canon_pos[cycle[k]]
+			var pb := canon_pos[cycle[(k + 1) % cycle.size()]]
+			if pa.distance_to(pb) > 0.35:
+				edge_ok = false
+				break
+			loop_pts.append(pa)
+			centroid += pa
+		if not edge_ok:
+			continue
+		centroid /= float(loop_pts.size())
+		var max_span := 0.0
+		for p in loop_pts:
+			max_span = maxf(max_span, p.distance_to(centroid))
+		if max_span > 0.85:
 			continue
 
-		var n_a := (p1 - p0).cross(p2 - p0)
-		var n_b := (p2 - p0).cross(p3 - p0)
-		if n_a.length_squared() < 1e-8 or n_b.length_squared() < 1e-8 or n_a.dot(n_b) <= 0.0:
+		var poly_nrm := Vector3.ZERO
+		for k in loop_pts.size():
+			var pa := loop_pts[k] - centroid
+			var pb := loop_pts[(k + 1) % loop_pts.size()] - centroid
+			poly_nrm += pa.cross(pb)
+		if poly_nrm.length_squared() < 1e-8:
 			continue
-		var hole_nrm := n_a.normalized()
-		if absf((p3 - p0).dot(hole_nrm)) > 0.02:
+		var hole_nrm := poly_nrm.normalized()
+
+		var planar_ok := true
+		for p in loop_pts:
+			if absf((p - centroid).dot(hole_nrm)) > 0.03:
+				planar_ok = false
+				break
+		if not planar_ok:
 			continue
 
 		var avg_adj_nrm := Vector3.ZERO
 		var adj_tris: Array[int] = []
-		var cycle := [c0, c1, c2, c3]
-		for k in 4:
-			var ea := mini(cycle[k], cycle[(k + 1) % 4])
-			var eb := maxi(cycle[k], cycle[(k + 1) % 4])
+		for k in cycle.size():
+			var ea := mini(cycle[k], cycle[(k + 1) % cycle.size()])
+			var eb := maxi(cycle[k], cycle[(k + 1) % cycle.size()])
 			var t_idx: int = edge_tri.get(Vector2i(ea, eb), -1)
 			if t_idx >= 0:
 				adj_tris.append(t_idx)
@@ -357,6 +368,35 @@ static func repair_mesh_pinholes_in_mesh(src_mesh: Mesh) -> ArrayMesh:
 			continue
 		if hole_nrm.dot(avg_adj_nrm) < 0.0:
 			hole_nrm = -hole_nrm
+
+		var coplanar_count := 0
+		var adj_ok := true
+		for t_idx in adj_tris:
+			var ti0 := indices[t_idx * 3]
+			var ti1 := indices[t_idx * 3 + 1]
+			var ti2 := indices[t_idx * 3 + 2]
+			var tn := ((normals[ti0] + normals[ti1] + normals[ti2]) / 3.0).normalized()
+			var d := tn.dot(hole_nrm)
+			if d < -0.15:
+				adj_ok = false
+				break
+			if d >= 0.60:
+				coplanar_count += 1
+		if not adj_ok or coplanar_count * 2 < adj_tris.size():
+			continue
+
+		var sign_pos := 0
+		var sign_neg := 0
+		for k in loop_pts.size():
+			var pa := loop_pts[k] - centroid
+			var pb := loop_pts[(k + 1) % loop_pts.size()] - centroid
+			var d := pa.cross(pb).dot(hole_nrm)
+			if d > 1e-6:
+				sign_pos += 1
+			elif d < -1e-6:
+				sign_neg += 1
+		if (sign_pos > 0 and sign_neg > 0) or (sign_pos == 0 and sign_neg == 0):
+			continue
 
 		var best_dot := -2.0
 		var sample_uv := Vector2.ZERO
@@ -370,15 +410,25 @@ static func repair_mesh_pinholes_in_mesh(src_mesh: Mesh) -> ArrayMesh:
 				best_dot = d
 				sample_uv = (uvs[ti0] + uvs[ti1] + uvs[ti2]) / 3.0
 
-		var base := verts.size()
-		for p in [p0, p1, p2, p3]:
-			verts.append(p)
+		var center_idx := verts.size()
+		verts.append(centroid)
+		normals.append(hole_nrm)
+		uvs.append(sample_uv)
+		for k in loop_pts.size():
+			var pa := loop_pts[k]
+			var pb := loop_pts[(k + 1) % loop_pts.size()]
+			var base := verts.size()
+			verts.append(pa)
+			verts.append(pb)
+			normals.append(hole_nrm)
 			normals.append(hole_nrm)
 			uvs.append(sample_uv)
-		if n_a.dot(hole_nrm) * ref_sign >= 0.0:
-			indices.append_array([base, base + 1, base + 2, base, base + 2, base + 3])
-		else:
-			indices.append_array([base, base + 2, base + 1, base, base + 3, base + 2])
+			uvs.append(sample_uv)
+			var tri_n := (pa - centroid).cross(pb - centroid)
+			if tri_n.dot(hole_nrm) * ref_sign >= 0.0:
+				indices.append_array([center_idx, base, base + 1])
+			else:
+				indices.append_array([center_idx, base + 1, base])
 		added = true
 
 	if not added:

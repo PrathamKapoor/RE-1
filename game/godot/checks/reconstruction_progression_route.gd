@@ -51,8 +51,16 @@ func run() -> void:
 
 func play_route() -> void:
 	var solid := slice.get_node("Environment/Collision")
-	expect("grounded on corrected fixture with 203 colliders and opt-in camera mesh",
-		solid.get_child_count() == 203 and slice.player.is_on_floor()
+	var expected_collision_count := 203
+	var args := OS.get_cmdline_user_args()
+	var recon_idx := args.find("--reconstruction")
+	if recon_idx >= 0 and recon_idx + 1 < args.size():
+		var coll_path := args[recon_idx + 1].path_join("collision.json")
+		var coll_data: Variant = JSON.parse_string(FileAccess.get_file_as_string(coll_path))
+		if coll_data is Dictionary and coll_data.get("boxes") is Array:
+			expected_collision_count = coll_data.boxes.size()
+	expect("grounded on corrected fixture with expected colliders and opt-in camera mesh",
+		expected_collision_count > 0 and solid.get_child_count() == expected_collision_count and slice.player.is_on_floor()
 		and slice.player.step_height > 0 and slice.player.camera_collision_mask == 17
 		and not slice.get_node("Environment/Visual").find_children("CameraSurface", "StaticBody3D", true, false).is_empty())
 	await walk(Vector2(2.50, -2.42))

@@ -287,6 +287,11 @@ def build_synthetic_scene(width: int = 320, height: int = 240) -> SyntheticScene
         CameraSpec("cam_3_east_stairs", (3.4, 0.5, 1.65), (4.9, 2.6, 1.00), 86.0, width, height),
         CameraSpec("cam_4_east_diag", (3.5, 4.5, 1.85), (4.8, 1.8, 0.90), 86.0, width, height),
         CameraSpec("cam_5_door_lookback", (5.5, 0.7, 1.50), (2.7, 2.4, 1.35), 86.0, width, height),
+        # Complement the eye-level sweep with views of the landing, ceilings, and east clearance.
+        CameraSpec("cam_6_landing_reverse", (5.86, 4.61, 2.52), (4.33, 3.04, 1.12), 86.0, width, height),
+        CameraSpec("cam_7_east_ceiling", (3.60, 0.60, 1.45), (5.00, 2.65, 2.95), 86.0, width, height),
+        CameraSpec("cam_8_west_ceiling", (2.40, 4.55, 1.45), (0.65, 2.10, 2.85), 86.0, width, height),
+        CameraSpec("cam_9_landing_clearance", (5.91, 4.76, 1.85), (5.61, 2.85, 0.65), 86.0, width, height),
     ]
 
     return SyntheticScene(

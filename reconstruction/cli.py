@@ -122,7 +122,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     collision = generate_collision_from_tsdf(recon)
     collision_metrics = evaluate_collision_against_gt(collision, scene)
 
-    uvs, atlas_img, tex_metrics = project_textures_to_mesh(recon, views)
+    uvs, atlas_img, tex_metrics = project_textures_to_mesh(
+        recon,
+        views,
+        inner_res=args.inner_res,
+        authored_completion=args.authored_completion,
+    )
     atlas_path = out_dir / "projected_atlas.png"
     atlas_img.save(atlas_path)
 
@@ -192,6 +197,8 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--voxel-size", type=float, default=0.10)
     run_p.add_argument("--noise-std", type=float, default=0.0)
     run_p.add_argument("--seed", type=int, default=42)
+    run_p.add_argument("--inner-res", type=int, default=12, help="Texels per reconstructed quad side")
+    run_p.add_argument("--authored-completion", action="store_true", help="Fill unseen texels with recorded original authored completion")
     run_p.add_argument("--run-blender", action="store_true", help="Invoke headless Blender automation if available")
 
     val_p = sub.add_parser("validate", help="Parse and deeply validate an exported GLB artifact")
