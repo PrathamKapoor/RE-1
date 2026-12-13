@@ -134,6 +134,16 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(record["build_sha256"], "a" * 64)
             self.assertTrue(record["focus_verified"])
 
+    def test_capture_allows_the_game_to_redraw_before_reading_pixels(self):
+        with tempfile.TemporaryDirectory() as name:
+            platform, _, _, policy = self.make(name)
+            policy.settle_seconds = 0.12
+            sleeps = []
+            policy.sleeper = sleeps.append
+            policy.capture("item-inspection.png")
+            self.assertEqual(sleeps, [0.12])
+            self.assertEqual(platform.grabbed, [(platform.hwnd, platform.client_bounds)])
+
     def test_engine_capture_is_preferred_over_desktop_grab(self):
         import tempfile
         from pathlib import Path

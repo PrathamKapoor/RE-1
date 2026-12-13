@@ -160,7 +160,8 @@ class PhysicalAcceptanceRunner:
             inputs = InputSession(platform, guard, attempts, sleeper=self.sleeper)
             capture = CapturePolicy(platform, guard, window.hwnd, window.pid,
                                     sandbox.evidence, provenance.package_sha256,
-                                    evidence, engine_capture=self.engine_capture)
+                                    evidence, engine_capture=self.engine_capture,
+                                    settle_seconds=0.12, sleeper=self.sleeper)
             platform.show_window(window.hwnd)
             platform.bring_to_front(window.hwnd)
             if not platform.set_foreground(window.hwnd) and not guard.recover("initial foreground"):

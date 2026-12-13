@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -22,7 +23,8 @@ class CapturePolicy:
 
     def __init__(self, platform, guard, hwnd: int, owner_pid: int,
                  evidence_dir: Path, build_sha256: str, log: EvidenceLog, *,
-                 engine_capture: Optional[Callable[[str, tuple], bytes]] = None):
+                 engine_capture: Optional[Callable[[str, tuple], bytes]] = None,
+                 settle_seconds: float = 0.0, sleeper: Callable[[float], None] = time.sleep):
         self.platform = platform
         self.guard = guard
         self.hwnd = hwnd
@@ -31,6 +33,8 @@ class CapturePolicy:
         self.build_sha256 = build_sha256
         self.log = log
         self.engine_capture = engine_capture
+        self.settle_seconds = settle_seconds
+        self.sleeper = sleeper
         self.evidence_dir.mkdir(parents=True, exist_ok=True)
 
     def _bounds(self) -> tuple[int, int, int, int]:
@@ -42,6 +46,8 @@ class CapturePolicy:
     def capture(self, name: str, *, failure_reason: str | None = None) -> dict:
         if Path(name).name != name or Path(name).suffix.lower() != ".png":
             raise CaptureError(f"invalid screenshot filename: {name!r}")
+        if self.settle_seconds > 0.0:
+            self.sleeper(self.settle_seconds)
         self.guard.require(f"screenshot {name}")
         bounds = self._bounds()
         method = "game_window_client"
