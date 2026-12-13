@@ -76,8 +76,9 @@ def _follow_waypoints(step, inputs, telemetry, current, *, sleeper, timeout, fai
                 key, remaining = (W if forward > 0 else S), abs(forward)
             else:
                 key, remaining = (D if right > 0 else A), abs(right)
-            # Under-correct near the target to leave room for input timing jitter.
-            inputs.hold((key,), max(0.025, min(0.24, remaining / 4.0)), step.label)
+            # Under-correct near the target; use a larger pulse if a stair riser stalls it.
+            minimum = 0.08 if stalled and current.data["position"][1] > 0.1 else 0.025
+            inputs.hold((key,), max(minimum, min(0.24, remaining / 4.0)), step.label)
             pulses += 1
 
             # A revision published during the hold could still describe motion
@@ -111,7 +112,9 @@ def _track_enemy(step, inputs, telemetry, current, *, sleeper, timeout, fail):
         desired_pitch = math.atan2(enemy_y + 1.15 - camera_y, math.hypot(dx, dz))
         yaw_error = (desired_yaw - yaw + math.pi) % (2.0 * math.pi) - math.pi
         pitch_error = desired_pitch - pitch
-        if abs(yaw_error) < 0.035 and abs(pitch_error) < 0.035:
+        target_distance = math.sqrt(dx * dx + dz * dz + (enemy_y + 1.15 - camera_y) ** 2)
+        capsule_tolerance = math.atan2(0.26, max(target_distance, 0.35))
+        if abs(yaw_error) < max(0.035, capsule_tolerance) and abs(pitch_error) < max(0.035, capsule_tolerance):
             return
         if correction == 20:
             break

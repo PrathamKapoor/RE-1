@@ -185,7 +185,8 @@ def route() -> tuple[Milestone, ...]:
                   "Study emblem collected in the library",
                   baseline=False, flush=False, live=True),
         Milestone("inventory-full", (
-            move(D, "approach library charge", 1.4), tap(E, "attempt full-inventory pickup"),
+            Step("position", ((-5.40, -13.50),), "approach the library charge"),
+            tap(E, "attempt full-inventory pickup"),
             shot("08-inventory-full.png"),
         ), lambda before, after: "library_charge" not in after["acquired"]
                   and after["inventory"] == before["inventory"]
@@ -194,7 +195,8 @@ def route() -> tuple[Milestone, ...]:
                   "Limited inventory rejects an additional resource with a visible reason",
                   baseline=False, flush=False, live=True),
         Milestone("study-arch", (
-            move(D, "approach study arch", 1.1), tap(E, "open study arch"),
+            Step("position", ((-4.20, -13.50),), "approach the study arch"),
+            tap(E, "open study arch"),
             shot("08b-study-arch.png"),
         ), lambda before, after: after["doors"]["study_arch"],
                   "Study arch opened beside the library charge",
