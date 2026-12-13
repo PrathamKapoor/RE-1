@@ -45,6 +45,8 @@ func run() -> void:
 	await frames(2)
 	var inspect := find_button(mansion.ui.root, "Inspect")
 	expect(inspect != null, "inventory exposes item inspection buttons")
+	expect(mansion.ui.root.get_viewport().gui_get_focus_owner() == inspect,
+		"inventory focuses the first action for physical keyboard navigation")
 	inspect.grab_focus()
 	await press_key(KEY_TAB)
 	expect(mansion.ui.mode == "none" and not mansion.paused,

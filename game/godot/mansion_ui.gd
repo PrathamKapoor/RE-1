@@ -19,6 +19,7 @@ var inventory_return := "pause"
 var settings_return := "pause"
 var root: Control
 var feedback: Label
+var first_button: Button
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_TAB:
@@ -52,6 +53,7 @@ func _process(_delta: float) -> void:
 		show_death()
 
 func clear_screen() -> VBoxContainer:
+	first_button = null
 	for child in root.get_children():
 		root.remove_child(child)
 		child.queue_free()
@@ -88,6 +90,9 @@ func button(parent: Control, value: String, action: Callable, disabled: bool = f
 	control.disabled = disabled
 	control.pressed.connect(action)
 	parent.add_child(control)
+	if first_button == null and not disabled:
+		first_button = control
+		control.grab_focus()
 	return control
 
 func heading(body: VBoxContainer, title: String, subtitle: String) -> void:
