@@ -14,6 +14,10 @@ var previous_shots := 0
 var acceptance_telemetry_path := ""
 var acceptance_telemetry_clock := 0.0
 var acceptance_telemetry_generation := 0
+var acceptance_frame_times_usec: Array[int] = []
+var acceptance_last_frame_usec := 0
+var acceptance_started_usec := 0
+var acceptance_movie_mode := false
 
 @onready var steward := $TheSteward
 
@@ -43,6 +47,8 @@ func _ready() -> void:
 	var telemetry_index := args.find("--acceptance-telemetry")
 	if telemetry_index >= 0 and telemetry_index + 1 < args.size():
 		acceptance_telemetry_path = args[telemetry_index + 1]
+		acceptance_started_usec = Time.get_ticks_usec()
+		acceptance_movie_mode = OS.get_cmdline_args().has("--write-movie")
 
 func apply_state() -> void:
 	super.apply_state()
@@ -56,6 +62,51 @@ func apply_state() -> void:
 	previous_shots = 0
 	previous_health = player.health
 	steward.reset()
+
+func _process(_delta: float) -> void:
+	if acceptance_telemetry_path.is_empty():
+		return
+	var now := Time.get_ticks_usec()
+	var previous := acceptance_started_usec if acceptance_last_frame_usec == 0 else acceptance_last_frame_usec
+	acceptance_frame_times_usec.append(maxi(1, now - previous))
+	acceptance_last_frame_usec = now
+
+func write_acceptance_performance() -> void:
+	if acceptance_telemetry_path.is_empty() or acceptance_frame_times_usec.is_empty():
+		return
+	var sorted := acceptance_frame_times_usec.duplicate()
+	sorted.sort()
+	var total := 0
+	for frame_time in acceptance_frame_times_usec:
+		total += frame_time
+	var mean := float(total) / acceptance_frame_times_usec.size()
+	var report := {
+		"timing": "wall_clock_process_frames",
+		"movie_fixed_simulation": acceptance_movie_mode,
+		"sample_count": acceptance_frame_times_usec.size(),
+		"average_fps": 1000000.0 / mean,
+		"frame_time_mean_ms": mean / 1000.0,
+		"frame_time_p95_ms": acceptance_percentile(sorted, 0.95),
+		"frame_time_p99_ms": acceptance_percentile(sorted, 0.99),
+		"frame_time_max_ms": sorted[-1] / 1000.0,
+		"startup_to_first_frame_ms": acceptance_frame_times_usec[0] / 1000.0,
+		"memory_static_bytes": int(Performance.get_monitor(Performance.MEMORY_STATIC)),
+		"memory_static_peak_bytes": int(Performance.get_monitor(Performance.MEMORY_STATIC_MAX)),
+	}
+	var temporary := acceptance_telemetry_path.path_join("performance.json.tmp")
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify(report, "  "))
+	file.close()
+	DirAccess.rename_absolute(temporary, acceptance_telemetry_path.path_join("performance.json"))
+
+func acceptance_percentile(sorted: Array[int], fraction: float) -> float:
+	var index := clampi(int(ceil(sorted.size() * fraction)) - 1, 0, sorted.size() - 1)
+	return sorted[index] / 1000.0
+
+func _exit_tree() -> void:
+	write_acceptance_performance()
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)

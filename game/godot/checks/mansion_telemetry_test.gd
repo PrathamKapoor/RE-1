@@ -36,6 +36,15 @@ func run() -> void:
 	var paused: Dictionary = read_live(output)
 	expect(paused.get("paused") == true and paused.get("ui_mode") == "pause",
 		"telemetry observes pause and interface state")
+	mansion.write_acceptance_performance()
+	var performance_path := output.path_join("performance.json")
+	var performance: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(performance_path))
+	expect(performance.get("sample_count", 0) > 0
+		and performance.get("average_fps", 0.0) > 0.0
+		and performance.get("frame_time_p99_ms", 0.0) >= performance.get("frame_time_p95_ms", 0.0)
+		and performance.get("startup_to_first_frame_ms", 0.0) > 0.0
+		and performance.get("memory_static_peak_bytes", 0) > 0,
+		"telemetry writes wall-clock frame and memory measurements")
 	mansion.audio.shutdown()
 	OS.delay_msec(120)
 	mansion.queue_free()
