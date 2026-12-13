@@ -77,7 +77,7 @@ def _follow_waypoints(step, inputs, telemetry, current, *, sleeper, timeout, fai
             else:
                 key, remaining = (D if right > 0 else A), abs(right)
             # Under-correct near the target to leave room for input timing jitter.
-            inputs.hold((key,), max(0.06, min(0.24, remaining / 4.0)), step.label)
+            inputs.hold((key,), max(0.025, min(0.24, remaining / 4.0)), step.label)
             pulses += 1
 
             # A revision published during the hold could still describe motion
