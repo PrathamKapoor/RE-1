@@ -77,12 +77,12 @@ def route() -> tuple[Milestone, ...]:
                   baseline=False, flush=False, live=True),
         Milestone("walk-speed", (
             Step("mouse_move", None, "camera return", dx=-110, dy=8),
-            move(W, "walk forward", 2.12), shot("02b-walk-speed.png"),
+            move(W, "walk forward", 1.60), shot("02b-walk-speed.png"),
         ), lambda before, after: abs(after["yaw"]) < 0.02 and 0.40 < distance(before, after) < 2.50,
                   "Walking speed is measured after returning the camera",
                   baseline=False, flush=False, live=True),
         Milestone("sprint-speed", (
-            move(W, "sprint forward", 3.0, running=True), shot("02c-sprint-speed.png"),
+            move(W, "sprint forward", 2.5, running=True), shot("02c-sprint-speed.png"),
         ), lambda before, after: 1.50 < distance(before, after) < 3.40,
                   "Sprint covers more distance than the measured walk",
                   baseline=False, flush=False, live=True),

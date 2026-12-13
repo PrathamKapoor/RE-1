@@ -136,6 +136,8 @@ func check_camera_visibility() -> void:
 	await physics_frames(30)
 	expect(player.camera.global_position.distance_to(Vector3(0.65, 1.74, 3.20)) < 0.02,
 		"open space retains the right-shoulder composition")
+	expect(player.camera_base.distance_to(Vector3(0.65, 1.74, 0.0)) < 0.02,
+		"camera base resolves the shoulder anchor rather than the boom tip")
 
 	var corner := StaticBody3D.new()
 	add_box(corner, Vector3(0.65, 3.2, 0.30), Vector3(0.075, 1.6, 1.60))
