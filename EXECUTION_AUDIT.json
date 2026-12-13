@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T17:21:42.368Z",
+  "generated_at": "2026-12-13T17:21:29.968Z",
   "summary": {
-    "verified_external_invocations": 41,
-    "completed_external_invocations": 33,
-    "failed_external_invocations": 7,
+    "verified_external_invocations": 88,
+    "completed_external_invocations": 65,
+    "failed_external_invocations": 12,
     "orchestrator_internal_agents": 3,
-    "orchestrator_integration_commits": 21,
+    "orchestrator_integration_commits": 38,
     "planned_uninvoked_task_ids": [
       "FAILCLOSE-SMOKE"
     ],
@@ -2636,6 +2636,2584 @@
         "status": "unverified",
         "evidence": "Process completion is not task acceptance"
       }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "CHAR-001-2d78aafda32a",
+      "execution_kind": "external_process",
+      "task_id": "CHAR-001",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\character",
+      "started_at": "2026-12-09T18:01:38.293Z",
+      "ended_at": "2026-12-09T18:10:22.490Z",
+      "duration_seconds": 523.891,
+      "process_id": 1856,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25bf7-d834-7072-ba4e-8beed7e82995",
+      "token_usage": {
+        "input_tokens": 3124523,
+        "cached_input_tokens": 3030784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19048,
+        "reasoning_output_tokens": 4335
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "CHAR-001.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "c1af0dd5d3cadbb8d1191facee5d27d3493a073f9dd5aacccd131302e71c0fce"
+        },
+        {
+          "path": "game/godot/checks/character_controller.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "1657255ab3c55c34d6af5efabde9cf75c02d8490c74aff95c1acac53a95cfc21"
+        },
+        {
+          "path": "game/godot/player.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "7e2c65ef07a71014886b4ae9df35d337867b7e51e1b7ea1c9cf7dc878f18e65f"
+        },
+        {
+          "path": "game/godot/player_humanoid.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "1b6ad5fa71205dbdc650273364dbf0b661f34e1c4fa64774a03df87b55a0bb35"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "COMBAT-001-5bb5f68c696c",
+      "execution_kind": "external_process",
+      "task_id": "COMBAT-001",
+      "runtime": "flash",
+      "provider": "OpenCode Zen",
+      "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\gameplay-polish",
+      "started_at": "2026-12-09T18:01:38.270Z",
+      "ended_at": "2026-12-09T18:13:38.501Z",
+      "duration_seconds": 719.812,
+      "process_id": 6920,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_da4080ee8ffeWEOH0L1n3NI39V",
+      "token_usage": {
+        "input": 317439,
+        "output": 15522,
+        "reasoning": 35949,
+        "cache": {
+          "read": 5859840,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "COMBAT-001.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "b223cc3b1fc8aae7e69c2f6fb0593ea29430ea32b21e407513d870ad19b32b33"
+        },
+        {
+          "path": "game/godot/checks/combat_feedback_test.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "362188f797c16e0a8849e43d30c8cd91bb871d5dff70a1178edcebcbe7880111"
+        },
+        {
+          "path": "game/godot/checks/combat_telegraph_capture.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "568f66cd1ac5be7743017225c9b54efb04867c11ee083e1dbfb4ea1c71f75e7a"
+        },
+        {
+          "path": "game/godot/checks/headless.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "8f3bcde585c6727c9a9b41d1b46d6668d72717c43a8a1e14d5f9a5763ebde7cb"
+        },
+        {
+          "path": "game/godot/combat_feedback.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "031d9183420c5c670c6446c435883c4dd45ce07b0560687aac7010a038710af7"
+        },
+        {
+          "path": "game/godot/drone.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "6e8d3e9b5a7716d519d0e1fbd7dc0d922fc305408975dcf6efabbc29e4b83439"
+        },
+        {
+          "path": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\gameplay-polish\\build\\combat\\build_and_smoke.ps1",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "16231d9539046037cc68f70ae96083c240d22615ac0b25b2be4eb703e67f6d2e",
+          "outside_worktree": false
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\COMBAT-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\COMBAT-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "VIS-REVIEW-001-bd3c40b4a6e5",
+      "execution_kind": "external_process",
+      "task_id": "VIS-REVIEW-001",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\visual-review",
+      "started_at": "2026-12-09T18:11:56.983Z",
+      "ended_at": "2026-12-09T18:15:38.284Z",
+      "duration_seconds": 221.125,
+      "process_id": 22140,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_da3fea8fbffeGmVT27dmEMWPIm",
+      "token_usage": {
+        "input": 101011,
+        "output": 5263,
+        "reasoning": 7766,
+        "cache": {
+          "read": 385904,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "VIS-REVIEW-001.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "7d96277e206427fc3f790f5a72675a53de3763bac18ad0c5cb0373ab253fdc57"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\VIS-REVIEW-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\VIS-REVIEW-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ENV-VIS-001-26f589a6e2ff",
+      "execution_kind": "external_process",
+      "task_id": "ENV-VIS-001",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\visualenv",
+      "started_at": "2026-12-09T18:01:38.281Z",
+      "ended_at": "2026-12-09T18:21:38.900Z",
+      "duration_seconds": 1200.454,
+      "process_id": 15812,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "game/godot/checks/reconstruction_visual_test.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "52f4fd1b614c5918832916257424c1e8acf3b08746ee96f5b4ebc42105727e6b"
+        },
+        {
+          "path": "game/godot/reconstruction_environment.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "15af45f72db3672704807119ffdc92ebc4c668de9c576e35abfeea66c5a466c4"
+        },
+        {
+          "path": "game/godot/reconstruction_progression.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "b12bc103ce046d521a8e3f2b8ba30abd798d58097385c222f309a91082277730"
+        },
+        {
+          "path": "game/godot/reconstruction_progression.tscn",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "4da6722e83da6b0dbc8e76ac88d4809d5f30ed520255b73519cd16b3b7deb832"
+        },
+        {
+          "path": "game/godot/reconstruction_progression_world.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "9f92fa3ff8146f234173d04375121cb09054eef7d570a52f48062374efdc1974"
+        },
+        {
+          "path": "game/godot/reconstruction_room.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "79821bb43807392370ee89feea2de1fdafb52df3b60ac0a74949f08d7f7fc589"
+        },
+        {
+          "path": "game/godot/reconstruction_room.tscn",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "9e05b4d856101addc70103811148c99e4291b3ef0752974257a025353b21fcd8"
+        },
+        {
+          "path": "reconstruction/depth_recon.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "6b84039db00bf5ca513d15e864f82250488d5e4329f67c62f572005b643610e9"
+        },
+        {
+          "path": "reconstruction/tests/test_visual_env_regressions.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "db8d46de571f0311ef91fef6403e9556cee9933d04a1740e5543da860ec86932"
+        },
+        {
+          "path": "reconstruction/texture_proj.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "642ad67ba1da33cde70f89ef9fda655feda59d56928d433f96f1170fa2b3bf29"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ENV-VIS-001\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ENV-VIS-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "CHAR-REVIEW-baf808ab7c3d",
+      "execution_kind": "external_process",
+      "task_id": "CHAR-REVIEW",
+      "runtime": "flash",
+      "provider": "OpenCode Zen",
+      "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\character-review",
+      "started_at": "2026-12-09T19:56:17.999Z",
+      "ended_at": "2026-12-09T19:56:25.364Z",
+      "duration_seconds": 7.063,
+      "process_id": 20460,
+      "exit_code": 1,
+      "status": "failed",
+      "error": {
+        "type": "provider.quota",
+        "message": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go",
+        "status": 429,
+        "response": {
+          "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go\"}}"
+        }
+      },
+      "provider_request_id": "ses_da39f1ff9ffeQXg80qkrvJ4cPi",
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-REVIEW\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-REVIEW\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ENV-VIS-001-225cf54ec252",
+      "execution_kind": "external_process",
+      "task_id": "ENV-VIS-001",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\visualenv",
+      "started_at": "2026-12-09T19:48:08.132Z",
+      "ended_at": "2026-12-09T19:58:08.923Z",
+      "duration_seconds": 600.5,
+      "process_id": 9504,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "game/godot/checks/reconstruction_visual_test.gd",
+          "change": "modified",
+          "sha256_before": "52f4fd1b614c5918832916257424c1e8acf3b08746ee96f5b4ebc42105727e6b",
+          "sha256_after": "c2eba290340a463481563b76eb9526a8c1e341f6ea2153a3ebd542c17d8cb60e"
+        },
+        {
+          "path": "game/godot/reconstruction_environment.gd",
+          "change": "modified",
+          "sha256_before": "15af45f72db3672704807119ffdc92ebc4c668de9c576e35abfeea66c5a466c4",
+          "sha256_after": "13f3b40110560538ca40c0a11dc47ab9f2e782e0b0d9cd3903b75fc94d423c70"
+        },
+        {
+          "path": "reconstruction/depth_recon.py",
+          "change": "modified",
+          "sha256_before": "6b84039db00bf5ca513d15e864f82250488d5e4329f67c62f572005b643610e9",
+          "sha256_after": "45ef1f98bdf7ff3d7559e6ccd29bc3ee8956258acab8f3316a0bcd6d8bf5b924"
+        },
+        {
+          "path": "reconstruction/tests/test_visual_env_regressions.py",
+          "change": "modified",
+          "sha256_before": "db8d46de571f0311ef91fef6403e9556cee9933d04a1740e5543da860ec86932",
+          "sha256_after": "2f56ac2476870e641b137e55b48c88a306c2f0e93f7e3883d7448e0812914918"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ENV-VIS-001\\resume1\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ENV-VIS-001\\resume1\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "COMBAT-REVIEW-86349a58e7df",
+      "execution_kind": "external_process",
+      "task_id": "COMBAT-REVIEW",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\combat-review",
+      "started_at": "2026-12-09T19:56:17.997Z",
+      "ended_at": "2026-12-09T19:59:34.195Z",
+      "duration_seconds": 195.797,
+      "process_id": 29896,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25c60-d6ed-7560-b6f9-6fa7c5ca5ae3",
+      "token_usage": {
+        "input_tokens": 490322,
+        "cached_input_tokens": 426368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7506,
+        "reasoning_output_tokens": 959
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "COMBAT-REVIEW.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "db049b8cb573c976fd2398c7e26dda6792fa7d3f78aaf94482fa11197efb1692"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\COMBAT-REVIEW\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\COMBAT-REVIEW\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ENV-FIX-001-24a26dfdd26d",
+      "execution_kind": "external_process",
+      "task_id": "ENV-FIX-001",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\visualenv",
+      "started_at": "2026-12-09T21:09:52.761Z",
+      "ended_at": "2026-12-09T21:09:57.506Z",
+      "duration_seconds": 4.5,
+      "process_id": 31468,
+      "exit_code": 1,
+      "status": "failed",
+      "error": {
+        "type": "turn.failed",
+        "error": {
+          "message": "You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:26 AM."
+        }
+      },
+      "provider_request_id": "01a25ca4-2f4a-7a31-aa28-5be9ced5813f",
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ENV-FIX-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ENV-FIX-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "CHAR-REVIEW-2515af53c039",
+      "execution_kind": "external_process",
+      "task_id": "CHAR-REVIEW",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\character-review",
+      "started_at": "2026-12-09T21:14:12.409Z",
+      "ended_at": "2026-12-09T21:17:57.393Z",
+      "duration_seconds": 224.688,
+      "process_id": 24020,
+      "exit_code": 1,
+      "status": "failed",
+      "error": {
+        "type": "provider.rate-limit",
+        "message": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+        "status": 429,
+        "response": {
+          "body": "{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796860800000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3KhLB9cSFkERG68KbUzyISwREGx\"}"
+        }
+      },
+      "provider_request_id": "ses_da357cab5ffesE5Wj9x2rAiAMA",
+      "token_usage": {
+        "input": 82887,
+        "output": 1606,
+        "reasoning": 7154,
+        "cache": {
+          "read": 442272,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-REVIEW\\nemotron\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-REVIEW\\nemotron\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "CHAR-REVIEW-8fbc41f1dd4e",
+      "execution_kind": "external_process",
+      "task_id": "CHAR-REVIEW",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\character-review",
+      "started_at": "2026-12-09T23:11:42.740Z",
+      "ended_at": "2026-12-09T23:16:00.138Z",
+      "duration_seconds": 257.281,
+      "process_id": 22312,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "fe1a7d6c-9dd6-48ea-8e41-94f7c4707cd2",
+      "token_usage": {
+        "input_tokens": 127177,
+        "output_tokens": 33323,
+        "thinking_tokens": 21370,
+        "cache_read_tokens": 1540404,
+        "total_tokens": 160500
+      },
+      "token_usage_scope": "cli_reported_total",
+      "files": [
+        {
+          "path": "CHAR-REVIEW.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "dbfe6ae02a4163ed66879611935bc3793be4c03072609826835fbe6f98ee9055"
+        }
+      ],
+      "git": {
+        "head_before": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "head_after": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-REVIEW\\gemini\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-REVIEW\\gemini\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "CHAR-001-VISUAL-7b7975c92810",
+      "execution_kind": "external_process",
+      "task_id": "CHAR-001-VISUAL",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\nemotron",
+      "started_at": "2026-12-10T02:12:42.330Z",
+      "ended_at": "2026-12-10T02:14:00.654Z",
+      "duration_seconds": 78.125,
+      "process_id": 6940,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_da2468cdeffeipuG2vjPYGAKso",
+      "token_usage": {
+        "input": 130967,
+        "output": 1710,
+        "reasoning": 3322,
+        "cache": {
+          "read": 151760,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-001-VISUAL\\CHAR-001-VISUAL.json",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "c1546d92911748b6af45d893d37f5319c9601c57e516d4c539404ba3634afd06",
+          "outside_worktree": true
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-001-VISUAL\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\CHAR-001-VISUAL\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-ACCEPT-LATEST-a5a9770cc20e",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-ACCEPT-LATEST",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-10T03:02:36.342Z",
+      "ended_at": "2026-12-10T03:06:07.725Z",
+      "duration_seconds": 211.282,
+      "process_id": 35588,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25de7-26dd-7310-8122-5415f555fbf6",
+      "token_usage": {
+        "input_tokens": 935102,
+        "cached_input_tokens": 870144,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8159,
+        "reasoning_output_tokens": 1268
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-ACCEPT-LATEST.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "8deea4abc8dd76d832319a273c51a2010777fe87f4d735a0e4d9362679140cf2"
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-LATEST\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-LATEST\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FLASH-LATEST-16103c1b0225",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FLASH-LATEST",
+      "runtime": "flash",
+      "provider": "OpenCode Zen",
+      "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-10T03:13:14.666Z",
+      "ended_at": "2026-12-10T03:23:27.756Z",
+      "duration_seconds": 612.969,
+      "process_id": 9800,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_da20f22eaffeE6EMci1miwEM3Q",
+      "token_usage": {
+        "input": 187262,
+        "output": 11804,
+        "reasoning": 32495,
+        "cache": {
+          "read": 3769344,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "dispatcher.py",
+          "change": "modified",
+          "sha256_before": "532705c4b9cdd2a7bd5dbf60308998e2f44ebd20749dcbd506741924d46d15fb",
+          "sha256_after": "59d15aaef27fa551fc0dfadbe591d85a8aa127f77beecf1b1ee492d38408ef62"
+        },
+        {
+          "path": "latest.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "9a403292c2294e2db24b70c7a279d9f53f3f03a597c59c3aef119a2c3a536397"
+        },
+        {
+          "path": "queue_cli.py",
+          "change": "modified",
+          "sha256_before": "2b889f030b82fb00361075823ecb1a2640c51c9aa42f9c675bf2895e930b655b",
+          "sha256_after": "dbe6a1397336e8818648145211e8c800396343adefd39cdb90af54f2453ed19e"
+        },
+        {
+          "path": "tests/test_dispatcher.py",
+          "change": "modified",
+          "sha256_before": "eb24c6263ed61a8b375f0be015be7840e3e28bd88ddd4b2455dd4e4d39076bfb",
+          "sha256_after": "c90541800452f8fff4fecf21c7e2ea0c5f43f1f75c7635d4efebbe1665a00db5"
+        },
+        {
+          "path": "tests/test_queue.py",
+          "change": "modified",
+          "sha256_before": "927ec385aa1b772ce65b7ee5ce0c5ae859f00b4ef5ae1c985c92643e434e38ac",
+          "sha256_after": "e239985f53737f28f483874d98102908875313755c6b705b431429af90155835"
+        },
+        {
+          "path": "C:\\Users\\mlepn\\AppData\\Local\\Temp\\opencode\\debug_latest04.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "ebbc5352a2a924382988958ca036cde4e06b343292d6762da5077a68db78f407",
+          "outside_worktree": true
+        },
+        {
+          "path": "C:\\Users\\mlepn\\AppData\\Local\\Temp\\opencode\\debug_latest04b.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "bcb43f591f87e3988faf51324f6fe68cbd15b52494a9021bb051ad2e24b8db24",
+          "outside_worktree": true
+        },
+        {
+          "path": "C:\\Users\\mlepn\\AppData\\Local\\Temp\\opencode\\probe_contention.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "a824d8e5b0eb13d9da7604d83589d8f0f912de2fe7cb10c7640c6b725da8cedc",
+          "outside_worktree": true
+        },
+        {
+          "path": "C:\\Users\\mlepn\\AppData\\Local\\Temp\\opencode\\probe_contention2.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "1e641e12212786823babcc9d08619417d4bc637b6855a0e07735e2f72e732a2f",
+          "outside_worktree": true
+        },
+        {
+          "path": "C:\\Users\\mlepn\\AppData\\Local\\Temp\\opencode\\probe_busy.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": "7bdfaff04630b3caea9f5764455ba70a6c20c665abecbd12ee7d336dea14432b",
+          "outside_worktree": true
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FLASH-LATEST\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FLASH-LATEST\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-ACCEPT-VERIFY-0c713edbe9c8",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-ACCEPT-VERIFY",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-10T03:31:47.529Z",
+      "ended_at": "2026-12-10T03:35:13.098Z",
+      "duration_seconds": 205.469,
+      "process_id": 24804,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25e01-d486-7520-b619-0f1f43846e6a",
+      "token_usage": {
+        "input_tokens": 750331,
+        "cached_input_tokens": 689280,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8081,
+        "reasoning_output_tokens": 570
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-ACCEPT-VERIFY.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "f06eb314cb910fc5e3219c4e362250591fae003da199748fd0ed775ff1e33026"
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-VERIFY\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-VERIFY\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-FLASH-VERIFY-FIX-ede937a27af6",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-FLASH-VERIFY-FIX",
+      "runtime": "flash",
+      "provider": "OpenCode Zen",
+      "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-10T03:43:22.802Z",
+      "ended_at": "2026-12-10T03:56:01.670Z",
+      "duration_seconds": 758.75,
+      "process_id": 22712,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_da1f38cb3ffeN1TjPuHyExTsFF",
+      "token_usage": {
+        "input": 207192,
+        "output": 13452,
+        "reasoning": 37838,
+        "cache": {
+          "read": 4692480,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "dispatcher.py",
+          "change": "modified",
+          "sha256_before": "59d15aaef27fa551fc0dfadbe591d85a8aa127f77beecf1b1ee492d38408ef62",
+          "sha256_after": "126dd142ae2c1711106ffca3d463aae27e838c20139c7fa1d4f46f741858c123"
+        },
+        {
+          "path": "queue_cli.py",
+          "change": "modified",
+          "sha256_before": "dbe6a1397336e8818648145211e8c800396343adefd39cdb90af54f2453ed19e",
+          "sha256_after": "ec21f62e1806631c6dc7537164a13f7afa4241b4295e9637a669c83504b8fff2"
+        },
+        {
+          "path": "tests/test_dispatcher.py",
+          "change": "modified",
+          "sha256_before": "c90541800452f8fff4fecf21c7e2ea0c5f43f1f75c7635d4efebbe1665a00db5",
+          "sha256_after": "73079fc92825c90ee7acd2601f75e47e08176e13cbd165d7aee11dc331b48932"
+        },
+        {
+          "path": "verify.result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "2892ce6ba300d2ed18cc5728edafaf7a69452dcb89dd8e8bbf3131e84a86b748"
+        },
+        {
+          "path": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash\\probe_busy.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": null,
+          "outside_worktree": false
+        },
+        {
+          "path": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash\\probe_verify03.py",
+          "change": "created_or_modified",
+          "evidence": "provider_tool_event",
+          "sha256_after": null,
+          "outside_worktree": false
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FLASH-VERIFY-FIX\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-FLASH-VERIFY-FIX\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-ACCEPT-FINAL2-8334595195db",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-ACCEPT-FINAL2",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-10T04:01:30.162Z",
+      "ended_at": "2026-12-10T04:04:42.727Z",
+      "duration_seconds": 192.453,
+      "process_id": 32608,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25e1d-076e-7233-a2fe-57ec15c03b1d",
+      "token_usage": {
+        "input_tokens": 630017,
+        "cached_input_tokens": 581888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7354,
+        "reasoning_output_tokens": 489
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-ACCEPT-FINAL2.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "c7a79bd8ffd1fd8924bc424db3c6b82890c988d79a7dea882b130c91f074fd48"
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-FINAL2\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-FINAL2\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "ORCH-ACCEPT-TELEMETRY-72b6c7af7896",
+      "execution_kind": "external_process",
+      "task_id": "ORCH-ACCEPT-TELEMETRY",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\flash",
+      "started_at": "2026-12-10T04:34:11.105Z",
+      "ended_at": "2026-12-10T04:36:26.774Z",
+      "duration_seconds": 135.344,
+      "process_id": 13244,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a25e3a-f611-7000-8f55-c8e57df8649c",
+      "token_usage": {
+        "input_tokens": 384331,
+        "cached_input_tokens": 347136,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4678,
+        "reasoning_output_tokens": 55
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ORCH-ACCEPT-TELEMETRY.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "29e7c7fcb8927fa48d3ac103c32b9267d605091655b02865bc4a16d7ac18836d"
+        }
+      ],
+      "git": {
+        "head_before": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "head_after": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-TELEMETRY\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\ORCH-ACCEPT-TELEMETRY\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-REVIEW-001-85512ce5b080",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-REVIEW-001",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T10:59:51.005Z",
+      "ended_at": "2026-12-10T11:04:52.034Z",
+      "duration_seconds": 300.687,
+      "process_id": 37540,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": "ses_da063e8feffeNnlPezR54m1XtS",
+      "token_usage": {
+        "input": 209476,
+        "output": 4997,
+        "reasoning": 5941,
+        "cache": {
+          "read": 1261776,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-REVIEW-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-REVIEW-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-VISUAL-001-e4f197d08ef6",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-VISUAL-001",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T15:32:04.308Z",
+      "ended_at": "2026-12-10T15:36:05.285Z",
+      "duration_seconds": 240.641,
+      "process_id": 27232,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": "ses_d9f6aa5a7ffezctmEn1YM3sQR7",
+      "token_usage": {
+        "input": 150380,
+        "output": 2081,
+        "reasoning": 5154,
+        "cache": {
+          "read": 264496,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-VISUAL-001-07e2f5ac6b28",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-VISUAL-001",
+      "runtime": "nemotron_zen",
+      "provider": "OpenCode Zen",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T15:52:04.596Z",
+      "ended_at": "2026-12-10T15:53:48.971Z",
+      "duration_seconds": 104.0,
+      "process_id": 40172,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_d9f5861deffewzcWllZGIhY4NT",
+      "token_usage": {
+        "input": 131807,
+        "output": 2493,
+        "reasoning": 3363,
+        "cache": {
+          "read": 247152,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [
+        {
+          "path": "reports/B-CAMERA-VISUAL-001.md",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "73725c56ed6053c36df2818c0e5523ba18b00c5fb046f13480e74878e9141a22"
+        }
+      ],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-001\\zen\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-001\\zen\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-VISUAL-002-9799402d2ab3",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-VISUAL-002",
+      "runtime": "nemotron_zen",
+      "provider": "OpenCode Zen",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T16:23:05.090Z",
+      "ended_at": "2026-12-10T16:23:54.468Z",
+      "duration_seconds": 49.188,
+      "process_id": 38080,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_d9f5861deffewzcWllZGIhY4NT",
+      "token_usage": {
+        "input": 9789,
+        "output": 423,
+        "reasoning": 1103,
+        "cache": {
+          "read": 108400,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-002\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-VISUAL-002-b1d9f3186c5b",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-VISUAL-002",
+      "runtime": "nemotron_zen",
+      "provider": "OpenCode Zen",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T16:31:34.507Z",
+      "ended_at": "2026-12-10T16:31:46.849Z",
+      "duration_seconds": 12.016,
+      "process_id": 31324,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_d9f3430deffep9R3BPEGjcI61i",
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-002\\fresh\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-002\\fresh\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-VISUAL-003-0935d56d4f0a",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-VISUAL-003",
+      "runtime": "nemotron_zen",
+      "provider": "OpenCode Zen",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T16:42:09.473Z",
+      "ended_at": "2026-12-10T16:42:10.031Z",
+      "duration_seconds": 0.219,
+      "process_id": 40244,
+      "exit_code": 255,
+      "status": "failed",
+      "error": null,
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-003\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-003\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CAMERA-VISUAL-004-89c9ec33e41d",
+      "execution_kind": "external_process",
+      "task_id": "B-CAMERA-VISUAL-004",
+      "runtime": "nemotron_zen",
+      "provider": "OpenCode Zen",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-visual",
+      "started_at": "2026-12-10T17:02:58.062Z",
+      "ended_at": "2026-12-10T17:03:04.453Z",
+      "duration_seconds": 6.25,
+      "process_id": 37268,
+      "exit_code": 1,
+      "status": "failed",
+      "error": {
+        "type": "provider.quota",
+        "message": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go",
+        "status": 429,
+        "response": {
+          "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go\"}}"
+        }
+      },
+      "provider_request_id": "ses_d9f177f0effe2g8U0VdDinYs0x",
+      "token_usage": {
+        "input": 8731,
+        "output": 73,
+        "reasoning": 156,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-004\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CAMERA-VISUAL-004\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-CHAR-REVERIFY-001-55e3e2f417c0",
+      "execution_kind": "external_process",
+      "task_id": "B-CHAR-REVERIFY-001",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-char-verify",
+      "started_at": "2026-12-10T17:02:59.872Z",
+      "ended_at": "2026-12-10T17:06:35.655Z",
+      "duration_seconds": 214.0,
+      "process_id": 41580,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a260e8-85a6-7c80-b2b4-67a61491cc82",
+      "token_usage": {
+        "input_tokens": 765453,
+        "cached_input_tokens": 707712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6968,
+        "reasoning_output_tokens": 492
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [],
+      "git": {
+        "head_before": "3ea580d9100f3342905fbc5e174fb38b700bb508",
+        "head_after": "3ea580d9100f3342905fbc5e174fb38b700bb508",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CHAR-REVERIFY-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-CHAR-REVERIFY-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-COMBAT-001-5cb8f5b8126d",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-COMBAT-001",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-combat",
+      "started_at": "2026-12-10T18:11:32.830Z",
+      "ended_at": "2026-12-10T18:19:25.089Z",
+      "duration_seconds": 469.047,
+      "process_id": 36100,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26127-45cb-7851-aedb-af77c3a967da",
+      "token_usage": {
+        "input_tokens": 2356915,
+        "cached_input_tokens": 2271232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18304,
+        "reasoning_output_tokens": 3193
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "combat-result.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "880e4a8e0e6876b6157e87f83dd875af75ee3c6308f6b6bf329e84c7486cf229"
+        },
+        {
+          "path": "game/godot/checks/mansion_combat.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "5fef95df3b48a344293521c87886dc10f90b7f48573ff6b6bfa424c5d32c9121"
+        },
+        {
+          "path": "game/godot/checks/mansion_combat.gd.uid",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "ac3c1036cb136d28eeefbc9bc9095e16043d2b3ca7847290d7a30f34e965b4f5"
+        },
+        {
+          "path": "game/godot/mansion.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "12607e51cee60ab2a84343f1f7b1740b552cf8947e561655978d3cb5a637f194"
+        },
+        {
+          "path": "game/godot/mansion.tscn",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "9458040069e236aa601e93905d4e2b9651ad3e64f5889ebb3af175afeb6baba3"
+        },
+        {
+          "path": "game/godot/mansion_enemy.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "df9d12daae95962b93465f72234ac15c114af9beb36c72b176d2f5005409d3be"
+        },
+        {
+          "path": "game/godot/mansion_enemy.gd.uid",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "d1fea9fca59e97e77b34b38b664609a08e3b8ee8f84ba276404e806ed593ca3b"
+        }
+      ],
+      "git": {
+        "head_before": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "head_after": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-COMBAT-REVIEW-001-1261840b1fdb",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-COMBAT-REVIEW-001",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-combat",
+      "started_at": "2026-12-10T18:22:04.009Z",
+      "ended_at": "2026-12-10T18:26:32.035Z",
+      "duration_seconds": 267.907,
+      "process_id": 41412,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "659442d7-2296-454a-8115-b50899659edc",
+      "token_usage": {
+        "input_tokens": 139199,
+        "output_tokens": 42659,
+        "thinking_tokens": 27585,
+        "cache_read_tokens": 1620753,
+        "total_tokens": 181858
+      },
+      "token_usage_scope": "cli_reported_total",
+      "files": [
+        {
+          "path": "combat-review.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "c8bdee02630c12ee6172c219cd9a23e5d5d10be74fac82843f46c46511f584c0"
+        }
+      ],
+      "git": {
+        "head_before": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "head_after": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-REVIEW-001\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-REVIEW-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-COMBAT-002-068723154349",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-COMBAT-002",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-combat",
+      "started_at": "2026-12-10T18:35:59.891Z",
+      "ended_at": "2026-12-10T18:42:43.354Z",
+      "duration_seconds": 403.235,
+      "process_id": 42028,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a2613d-aa57-78c3-95f7-73a8a6af5b17",
+      "token_usage": {
+        "input_tokens": 2322677,
+        "cached_input_tokens": 2240768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15158,
+        "reasoning_output_tokens": 4494
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "combat-result.json",
+          "change": "modified",
+          "sha256_before": "880e4a8e0e6876b6157e87f83dd875af75ee3c6308f6b6bf329e84c7486cf229",
+          "sha256_after": "9ab7fad013af21deddeb630abac88ac948f8f9205616dafc5286693265c518f9"
+        },
+        {
+          "path": "game/godot/checks/mansion_combat.gd",
+          "change": "modified",
+          "sha256_before": "5fef95df3b48a344293521c87886dc10f90b7f48573ff6b6bfa424c5d32c9121",
+          "sha256_after": "cb601605b57c7c1c5b4c9cf00a8f7e66e2e774e94528513a65a431510c96cbfb"
+        },
+        {
+          "path": "game/godot/mansion.gd",
+          "change": "modified",
+          "sha256_before": "12607e51cee60ab2a84343f1f7b1740b552cf8947e561655978d3cb5a637f194",
+          "sha256_after": "5a310f1243b1ea742b571bd4da68f391296d61ec0d0f8be7324b22d8c9eab56c"
+        },
+        {
+          "path": "game/godot/mansion.tscn",
+          "change": "modified",
+          "sha256_before": "9458040069e236aa601e93905d4e2b9651ad3e64f5889ebb3af175afeb6baba3",
+          "sha256_after": "a4f174e82ffecff6d77ee1b9b4c83d0a02340e3b580ea9ddb8d1a06d898b5042"
+        },
+        {
+          "path": "game/godot/mansion_enemy.gd",
+          "change": "modified",
+          "sha256_before": "df9d12daae95962b93465f72234ac15c114af9beb36c72b176d2f5005409d3be",
+          "sha256_after": "1a61511317d39b56cf76c320a6f082d3b3b579789f5215ddab7114f37ced00f6"
+        },
+        {
+          "path": "game/godot/player.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "edbf9168a4126f8c91014b6f00159b4c15d803a3b9ff61a60b4d0f23ce033169"
+        }
+      ],
+      "git": {
+        "head_before": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "head_after": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-002\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-COMBAT-REVIEW-002-39ea43b59884",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-COMBAT-REVIEW-002",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-combat",
+      "started_at": "2026-12-10T18:52:57.179Z",
+      "ended_at": "2026-12-10T18:55:45.249Z",
+      "duration_seconds": 167.828,
+      "process_id": 44064,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "37d0cf97-0192-4b3b-acc7-d4f10af4c0d1",
+      "token_usage": {
+        "input_tokens": 93431,
+        "output_tokens": 19120,
+        "thinking_tokens": 11252,
+        "cache_read_tokens": 801583,
+        "total_tokens": 112551
+      },
+      "token_usage_scope": "cli_reported_total",
+      "files": [
+        {
+          "path": "combat-reverify.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "2af4eb091b657cd45daf0cbadaf18f5a001f4c4de531fdffb4f1de3ff688862c"
+        }
+      ],
+      "git": {
+        "head_before": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "head_after": "39caba9f7b04b4f567de3a3699e7e3381a844f58",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-REVIEW-002\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-COMBAT-REVIEW-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-UI-REVIEW-001-24a3adacff1e",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-UI-REVIEW-001",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-10T20:56:16.596Z",
+      "ended_at": "2026-12-10T21:02:23.060Z",
+      "duration_seconds": 366.344,
+      "process_id": 14612,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [],
+      "git": {
+        "head_before": "f0620473bafdd40a88326bc0de3d85b477198cd0",
+        "head_after": "f0620473bafdd40a88326bc0de3d85b477198cd0",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-UI-REVIEW-001\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-UI-REVIEW-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-UI-REVIEW-002-7247670081fc",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-UI-REVIEW-002",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-10T21:07:32.000Z",
+      "ended_at": "2026-12-10T21:09:56.789Z",
+      "duration_seconds": 144.657,
+      "process_id": 3872,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a261c8-6457-7031-90eb-4e6dceecf577",
+      "token_usage": {
+        "input_tokens": 349023,
+        "cached_input_tokens": 314240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5722,
+        "reasoning_output_tokens": 997
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "game/godot/package.ps1",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "dfeaebdc9d5614ad596ef82d148e04a8f1354093a13f883404bd72d1a6c1a2a5"
+        },
+        {
+          "path": "ui-review-codex.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "ba898c8473a8f12b71bf4e35d73e38214296c103ad0c6d0318fe1427ea1c89af"
+        }
+      ],
+      "git": {
+        "head_before": "f0620473bafdd40a88326bc0de3d85b477198cd0",
+        "head_after": "f0620473bafdd40a88326bc0de3d85b477198cd0",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-UI-REVIEW-002\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-UI-REVIEW-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-UI-REVIEW-003-1b34b2d01b8b",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-UI-REVIEW-003",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-10T21:27:21.513Z",
+      "ended_at": "2026-12-10T21:28:55.155Z",
+      "duration_seconds": 93.5,
+      "process_id": 25784,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a261da-8a58-7601-a595-e783d70fa943",
+      "token_usage": {
+        "input_tokens": 204634,
+        "cached_input_tokens": 179200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3455,
+        "reasoning_output_tokens": 69
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "ui-reverify-codex.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "bcfc8415567a7ed23d5a4466d4f7bb46b6ec4d5ca1e1abbe695027e254943107"
+        }
+      ],
+      "git": {
+        "head_before": "f0620473bafdd40a88326bc0de3d85b477198cd0",
+        "head_after": "f0620473bafdd40a88326bc0de3d85b477198cd0",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-UI-REVIEW-003\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-UI-REVIEW-003\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-ENV-002-369159a9e6ac",
+      "execution_kind": "external_process",
+      "task_id": "B-ENV-002",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-env",
+      "started_at": "2026-12-10T23:28:49.205Z",
+      "ended_at": "2026-12-10T23:35:50.000Z",
+      "duration_seconds": 420.515,
+      "process_id": 25956,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-002\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-ENV-002-6d2e40ef4c0f",
+      "execution_kind": "external_process",
+      "task_id": "B-ENV-002",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-env",
+      "started_at": "2026-12-11T00:00:52.632Z",
+      "ended_at": "2026-12-11T00:07:53.707Z",
+      "duration_seconds": 420.75,
+      "process_id": 12716,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": "01a26267-20a5-77b3-a10a-680bc41f80bb",
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "reconstruction/scene.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "fa1fde2038f5cdf7ab95e5e88858335f31490f49bd7de0e2acf8ab06e95a1738"
+        },
+        {
+          "path": "reconstruction/tests/test_visual_env_regressions.py",
+          "change": "modified",
+          "sha256_before": "7765c0aeb01137d653aa123fe708fd1659130e538927c75ab24ccbf4c1856798",
+          "sha256_after": "036335762167d862579d2e7f874a3bb35224487e6b8b8a3cd923b31538ffca75"
+        },
+        {
+          "path": "reconstruction/texture_proj.py",
+          "change": "modified",
+          "sha256_before": "278953c8ee13d1473cfa705ed05934e973fb39e32081849189ca1404d0bb92cc",
+          "sha256_after": "899e2defcf326ac5eb5a564e94f674b3e26d55764267658c84ffdaf16e0f85fe"
+        }
+      ],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-002\\codex\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-002\\codex\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-PHYSICAL-REVIEW-001-d10080b8714c",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-PHYSICAL-REVIEW-001",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-accept",
+      "started_at": "2026-12-11T01:26:06.621Z",
+      "ended_at": "2026-12-11T01:30:11.914Z",
+      "duration_seconds": 244.875,
+      "process_id": 22172,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a262b5-2246-7d01-a1f6-af3d62433d34",
+      "token_usage": {
+        "input_tokens": 891676,
+        "cached_input_tokens": 806272,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7844,
+        "reasoning_output_tokens": 476
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "physical-review.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "6a58026cc4d381a3bc8f2c8662b08904cbf26cd8caabcdd2670b36af7091e18f"
+        }
+      ],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-PHYSICAL-REVIEW-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-PHYSICAL-REVIEW-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-PORTAL-REVIEW-001-44b62c7624a6",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-PORTAL-REVIEW-001",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-11T03:23:23.889Z",
+      "ended_at": "2026-12-11T03:27:25.051Z",
+      "duration_seconds": 240.704,
+      "process_id": 11528,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26320-8858-7391-b57a-1070531a7a2c",
+      "token_usage": {
+        "input_tokens": 576617,
+        "cached_input_tokens": 528768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6693,
+        "reasoning_output_tokens": 1276
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "portal-review.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "3bbf609a0ef962c61c0d19ffd6a1a83fe4e58bc78575ea0e36d1812dfdf49685"
+        }
+      ],
+      "git": {
+        "head_before": "130e55da67c52e26e48bc2f8a8a427d5a33265ff",
+        "head_after": "130e55da67c52e26e48bc2f8a8a427d5a33265ff",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-PORTAL-REVIEW-001\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-PORTAL-REVIEW-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-PROD-PORTAL-REVIEW-002-45f4ce69c56f",
+      "execution_kind": "external_process",
+      "task_id": "B-PROD-PORTAL-REVIEW-002",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-11T03:43:58.581Z",
+      "ended_at": "2026-12-11T03:46:15.773Z",
+      "duration_seconds": 136.859,
+      "process_id": 21536,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26333-5a1b-7e22-b9fa-babdde976cbe",
+      "token_usage": {
+        "input_tokens": 474302,
+        "cached_input_tokens": 414208,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3021,
+        "reasoning_output_tokens": 109
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "portal-reverify.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "92fa839871fb12897741df0950ad82c8001f377be223e4846a4024faaa6303cd"
+        }
+      ],
+      "git": {
+        "head_before": "fa49bacd24e36b7ec35f188b9349ccc8379c2b3c",
+        "head_after": "fa49bacd24e36b7ec35f188b9349ccc8379c2b3c",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-PORTAL-REVIEW-002\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-PROD-PORTAL-REVIEW-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-RESUME-ROUTE-98ef4bcd3c9a",
+      "execution_kind": "external_process",
+      "task_id": "B-RESUME-ROUTE",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-accept",
+      "started_at": "2026-12-11T17:47:01.998Z",
+      "ended_at": "2026-12-11T17:51:02.684Z",
+      "duration_seconds": 240.437,
+      "process_id": 38448,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26637-3723-7d03-96e6-1ee3b68ac923",
+      "token_usage": {
+        "input_tokens": 856063,
+        "cached_input_tokens": 799872,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8499,
+        "reasoning_output_tokens": 3007
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "game/acceptance/mansion_route.py",
+          "change": "modified",
+          "sha256_before": "5b7e7ac759497c845c302d00450516c4ceba6f53d6cc3216da46564094fd21d8",
+          "sha256_after": "1065af7b0f9752d5b983b88c0d7b0718aa73fbf332970742a90e082fc7901d91"
+        },
+        {
+          "path": "game/acceptance/milestones.py",
+          "change": "modified",
+          "sha256_before": "5d1e90826b0824e21f25547faaa2888fca10262cc224d8534ac0d606f7153951",
+          "sha256_after": "bbbd6781d02b10ca30ad39bea07915468e669422a44630630866bcf850f453ca"
+        },
+        {
+          "path": "game/acceptance/tests/test_mansion_route.py",
+          "change": "modified",
+          "sha256_before": "032d20036dd2d4d2dff9c27058c6979a1bd2a787d24670ca1288dd288c9f4b80",
+          "sha256_after": "5ec9a05100330aba3ba6d74954d7b37bb4d2fe0ca4e303c596f701ef9f873057"
+        }
+      ],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RESUME-ROUTE\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RESUME-ROUTE\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-RESUME-CAMERA-cbb6ed64ed86",
+      "execution_kind": "external_process",
+      "task_id": "B-RESUME-CAMERA",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-11T17:47:01.990Z",
+      "ended_at": "2026-12-11T17:55:03.209Z",
+      "duration_seconds": 480.797,
+      "process_id": 39256,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "game/godot/player.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "0eb6cb43cc1fd4eee9d38c304c9d029bc8e5a1f32a608ebc8b70a828f4988d7d"
+        },
+        {
+          "path": "game/godot/progression.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "9b7362ace0fab58709c6a344556e148060167687db74fbaa3f093f965a051527"
+        }
+      ],
+      "git": {
+        "head_before": "7f1dc8753756807f4040184648834955d846b0d4",
+        "head_after": "7f1dc8753756807f4040184648834955d846b0d4",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RESUME-CAMERA\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RESUME-CAMERA\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-RESUME-CAMERA-REVIEW-514040a8f01f",
+      "execution_kind": "external_process",
+      "task_id": "B-RESUME-CAMERA-REVIEW",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-11T17:59:37.332Z",
+      "ended_at": "2026-12-11T18:02:54.198Z",
+      "duration_seconds": 196.39,
+      "process_id": 19036,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26642-b6a5-7783-ae9c-31616c8d45f4",
+      "token_usage": {
+        "input_tokens": 624964,
+        "cached_input_tokens": 552448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6564,
+        "reasoning_output_tokens": 1259
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [],
+      "git": {
+        "head_before": "7f1dc8753756807f4040184648834955d846b0d4",
+        "head_after": "7f1dc8753756807f4040184648834955d846b0d4",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RESUME-CAMERA-REVIEW\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RESUME-CAMERA-REVIEW\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-FIX-CAMERA-002-6d43ae365f5c",
+      "execution_kind": "external_process",
+      "task_id": "B-FIX-CAMERA-002",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-12T22:41:13.481Z",
+      "ended_at": "2026-12-12T22:49:23.356Z",
+      "duration_seconds": 489.734,
+      "process_id": 31796,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26c6a-fa6b-7961-a5b2-4ebbf46f1b01",
+      "token_usage": {
+        "input_tokens": 3977029,
+        "cached_input_tokens": 3909504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16719,
+        "reasoning_output_tokens": 5370
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "game/godot/checks/character_controller.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "5c2dd7d90ef7e18ddb0b59b633ee035dd2291adffb5c10b6c911b34aef700af5"
+        },
+        {
+          "path": "game/godot/player.gd",
+          "change": "modified",
+          "sha256_before": "107c2195cd78d71bde79bf51a8934c13d0661a421226c68addc2e581772578ad",
+          "sha256_after": "21f3e7cb5c63b0ff5e2af6fe26d52b01b147aa5c404f62bcd2335f51c5b429fe"
+        },
+        {
+          "path": "game/godot/progression.gd",
+          "change": "modified",
+          "sha256_before": "9b7362ace0fab58709c6a344556e148060167687db74fbaa3f093f965a051527",
+          "sha256_after": "496318bde934e1c285968563405670e51e54ad0a19f4c878ed15027cecc5430c"
+        }
+      ],
+      "git": {
+        "head_before": "7f1dc8753756807f4040184648834955d846b0d4",
+        "head_after": "7f1dc8753756807f4040184648834955d846b0d4",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-FIX-CAMERA-002\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-FIX-CAMERA-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-FIX-STORAGE-001-48072f506894",
+      "execution_kind": "external_process",
+      "task_id": "B-FIX-STORAGE-001",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-storage",
+      "started_at": "2026-12-12T22:41:16.476Z",
+      "ended_at": "2026-12-12T22:50:55.865Z",
+      "duration_seconds": 578.109,
+      "process_id": 27172,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "3aab44fd-17c9-412b-b725-3a405e4bec4c",
+      "token_usage": {
+        "input_tokens": 260784,
+        "output_tokens": 73720,
+        "thinking_tokens": 61712,
+        "cache_read_tokens": 5915350,
+        "total_tokens": 334504
+      },
+      "token_usage_scope": "cli_reported_total",
+      "files": [
+        {
+          "path": "game/godot/checks/mansion_storage_door_test.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "549448f8108e2ea7f9291f2ca1781ba7c009693f576f11637428941f8e136220"
+        },
+        {
+          "path": "game/godot/mansion.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "3343ccb6a63cb7d628c1eac555a4a2522781fb9c44fa15c05081ea5b68eb2ba5"
+        },
+        {
+          "path": "game/godot/mansion_layout.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "d91cb6f434397213cdbb4ca0b25912cfd514ce4cc3bfe09666c72421179f27f9"
+        },
+        {
+          "path": "game/godot/progression_world.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "673ac0da277a442282e9e0f4b16bdb0893fb4efed973788a0670ef1df205a633"
+        }
+      ],
+      "git": {
+        "head_before": "7f1dc8753756807f4040184648834955d846b0d4",
+        "head_after": "7f1dc8753756807f4040184648834955d846b0d4",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-FIX-STORAGE-001\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-FIX-STORAGE-001\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-VISUAL-REVIEW-003-d021e6049aa8",
+      "execution_kind": "external_process",
+      "task_id": "B-VISUAL-REVIEW-003",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-accept",
+      "started_at": "2026-12-13T00:51:19.959Z",
+      "ended_at": "2026-12-13T00:53:20.413Z",
+      "duration_seconds": 120.297,
+      "process_id": 41540,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_d931df4d4ffeAo5CLT5rL7R4BB",
+      "token_usage": {
+        "input": 191211,
+        "output": 1796,
+        "reasoning": 3482,
+        "cache": {
+          "read": 186448,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-VISUAL-REVIEW-003\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-VISUAL-REVIEW-003\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-RECON-DEPTH-002-4957a12f39c0",
+      "execution_kind": "external_process",
+      "task_id": "B-RECON-DEPTH-002",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-research",
+      "started_at": "2026-12-13T02:45:38.523Z",
+      "ended_at": "2026-12-13T02:55:18.367Z",
+      "duration_seconds": 578.063,
+      "process_id": 19724,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "01a26d4a-aaf2-7790-9adc-5846d58cecc3",
+      "token_usage": {
+        "input_tokens": 2641796,
+        "cached_input_tokens": 2561664,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 21225,
+        "reasoning_output_tokens": 3826
+      },
+      "token_usage_scope": "final_turn_completed",
+      "files": [
+        {
+          "path": "RESEARCH.md",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "c2209e096a0e3d8066f2cdfbfd7a92301b997398a96c1ffae6451e0790dbff8a"
+        },
+        {
+          "path": "SOURCE_INVENTORY.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "3089ad32f01779963935589a4c70aa01a9b3748bc9e229baf79b591b1a1ca81d"
+        },
+        {
+          "path": "STATUS.md",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "0986c751d2406dd913f973577ef1e563c82fed5ff8abdb4ec991de2d340102eb"
+        },
+        {
+          "path": "reconstruction/planar_baseline.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "362515f4591273981584ab8ed1ec0ce897bd6a31828121a83e7f47f90daffac3"
+        },
+        {
+          "path": "reconstruction/planar_evaluation.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "8b212004073e20bec0505be307c767e20ab7c89aa211faa72402181a0ac5644f"
+        },
+        {
+          "path": "reconstruction/planar_experiment.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "42f9884f5531de8ecec800839686c8f842b455958c20c156c732f769d9d02a21"
+        },
+        {
+          "path": "reconstruction/planar_fixture.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "ee8490b830059a37a39a41aa30d2706b7bf15343223b65bba2bf25f259cba6a4"
+        },
+        {
+          "path": "reconstruction/planar_godot/check.gd",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "59d6c169dc6977a94804f4f6de96f3379db7e691523164be89931c5e190c1602"
+        },
+        {
+          "path": "reconstruction/planar_godot/project.godot",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "678c8b95adec9dc02f5b4577ebba7b183d5358e91101f0b4141b67399f4f4563"
+        },
+        {
+          "path": "reconstruction/planar_observations.json",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "19b4a38981a5c6b477d016f2f5b595b5d957d852bc45e9c3e7fc2075a7831e40"
+        },
+        {
+          "path": "reconstruction/tests/test_planar_experiment.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "c8436bfee94c85795ac3fb3e24f60a2b24581b8d8563eb21b3253842ac091bd1"
+        }
+      ],
+      "git": {
+        "head_before": "43d1ed158e4e59c5ec09e06839095e8bd83c499f",
+        "head_after": "43d1ed158e4e59c5ec09e06839095e8bd83c499f",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RECON-DEPTH-002\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-RECON-DEPTH-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-ENV-RESUME-002-a66c72465b49",
+      "execution_kind": "external_process",
+      "task_id": "B-ENV-RESUME-002",
+      "runtime": "gemini",
+      "provider": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-env",
+      "started_at": "2026-12-13T02:45:36.705Z",
+      "ended_at": "2026-12-13T02:55:40.175Z",
+      "duration_seconds": 603.328,
+      "process_id": 41248,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": null,
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "reconstruction/tests/test_depth_and_collision.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "4aa8fee38eb9a90ee39921bed3df9bbb6cc75dfae0d9c933cc42a0094eac6fd6"
+        }
+      ],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-RESUME-002\\stdout.json",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-RESUME-002\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-VISUAL-REVIEW-004-8be17116f837",
+      "execution_kind": "external_process",
+      "task_id": "B-VISUAL-REVIEW-004",
+      "runtime": "nemotron",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-production",
+      "started_at": "2026-12-13T13:55:32.141Z",
+      "ended_at": "2026-12-13T13:56:56.437Z",
+      "duration_seconds": 83.875,
+      "process_id": 39140,
+      "exit_code": 0,
+      "status": "completed",
+      "error": null,
+      "provider_request_id": "ses_d904ff2beffet1kV5wntvVSpAK",
+      "token_usage": {
+        "input": 11174,
+        "output": 1520,
+        "reasoning": 339,
+        "cache": {
+          "read": 8672,
+          "write": 0
+        }
+      },
+      "token_usage_scope": "sum_step_finish_tokens",
+      "files": [],
+      "git": {
+        "head_before": "c5cb9cfe205256e63443cae2350c84f138a90ae8",
+        "head_after": "c5cb9cfe205256e63443cae2350c84f138a90ae8",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-VISUAL-REVIEW-004\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-VISUAL-REVIEW-004\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
+    },
+    {
+      "event": "execution_finished",
+      "invocation_id": "B-ENV-TEXTURE-003-82e087448193",
+      "execution_kind": "external_process",
+      "task_id": "B-ENV-TEXTURE-003",
+      "runtime": "codex",
+      "provider": "ChatGPT/Codex",
+      "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\b-env",
+      "started_at": "2026-12-13T13:49:16.435Z",
+      "ended_at": "2026-12-13T13:59:17.472Z",
+      "duration_seconds": 600.672,
+      "process_id": 36500,
+      "exit_code": 1,
+      "status": "timed_out",
+      "error": {
+        "class": "timeout",
+        "cleanup_confirmation": "root_exit_only"
+      },
+      "provider_request_id": "01a26faa-3e51-7e42-be67-e3bc99fc92fd",
+      "token_usage": null,
+      "token_usage_scope": null,
+      "files": [
+        {
+          "path": "reconstruction/tests/test_texture_and_gltf.py",
+          "change": "created",
+          "sha256_before": null,
+          "sha256_after": "16153338a8533e41b285f78a72d88f58c4f72d92dc717e5850387bf5fc646513"
+        },
+        {
+          "path": "reconstruction/texture_proj.py",
+          "change": "modified",
+          "sha256_before": "899e2defcf326ac5eb5a564e94f674b3e26d55764267658c84ffdaf16e0f85fe",
+          "sha256_after": "49a197083efb0ea85621dbd1fb6314c1070a320326ace5dff0040e589b8707e4"
+        }
+      ],
+      "git": {
+        "head_before": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "head_after": "dec874060e4f591f18a01bd346c4a439f5707336",
+        "worker_commits": []
+      },
+      "evidence": {
+        "stdout": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-TEXTURE-003\\stdout.jsonl",
+        "stderr": "C:\\Pratham\\RE-1\\agent-bootstrap\\runs\\B-ENV-TEXTURE-003\\stderr.log"
+      },
+      "schema_version": 1,
+      "verification": {
+        "status": "unverified",
+        "evidence": "Process completion is not task acceptance"
+      }
     }
   ],
   "orchestrator_internal_agents": [
@@ -2677,7 +5255,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "dbdeaf4d3fb57aed4b07c77b02f8fcc28dae52e5",
+      "commit": "c3c3a0b57181cdff70291196c87bba00701cb33b",
       "timestamp": "2026-12-09T01:11:19+05:30",
       "subject": "Checkpoint local agent workflow bootstrap",
       "source_tasks": [],
@@ -2686,31 +5264,25 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "d24539415e9a5e1fa2703c1ef7136101c5752298",
+      "commit": "6bd233183f6f66ee60f25ef52a6c68b340dc4589",
       "timestamp": "2026-12-09T04:36:53+05:30",
       "subject": "feat: add validated native gameplay foundation",
-      "source_tasks": [
-        "ENGINE-CTRL",
-        "CTRL-NATIVE",
-        "CTRL-REFINE-1"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "47e537a44a4d238f432dae7af2ea81af8a0f091c",
+      "commit": "c8cad9bbc51aba1936de9390bce4e61cb387f927",
       "timestamp": "2026-12-09T04:41:33+05:30",
       "subject": "feat: add synthetic environment reconstruction pipeline",
-      "source_tasks": [
-        "RECON-001"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "2bca6451659ac62a62c4cdcaa062e2970ce8959a",
+      "commit": "e48765b084cc932792000e578b0eb21bf46d172d",
       "timestamp": "2026-12-09T04:57:17+05:30",
       "subject": "docs: record verified interoperability and project status",
       "source_tasks": [],
@@ -2719,31 +5291,25 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "1fa23e6f3cdf35fd8b3f69740eac9bc96b139506",
+      "commit": "7b3348500cb19ec7f94eb719d1dd058202b38ff1",
       "timestamp": "2026-12-09T05:13:28+05:30",
       "subject": "feat: add independently reviewed visual QA analyzer",
-      "source_tasks": [
-        "VISQA-001",
-        "VISQA-REFINE-1",
-        "VISQA-REFINE-2"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "46b5107b46245e6681ab26d30c2495038c585217",
+      "commit": "c24e0f1119a4a82ad30bf9db1664302025a108eb",
       "timestamp": "2026-12-09T05:30:55+05:30",
       "subject": "feat: integrate authorised reconstruction with Godot",
-      "source_tasks": [
-        "ENV-001"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "4f7d05a3bc4b47ab6ea177942515c95b03e2ee07",
+      "commit": "880e257be27af3b8d5beb2f08fd8868ef36cd275",
       "timestamp": "2026-12-09T05:41:06+05:30",
       "subject": "docs: update verified review and provider status",
       "source_tasks": [],
@@ -2752,29 +5318,25 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "afedd23bf64ae8fed33eb618d758650471b80066",
+      "commit": "403e7717ea9f66419c7458033490a79bf8f5672f",
       "timestamp": "2026-12-09T06:35:43+05:30",
       "subject": "fix: close reconstruction topology and support gaps",
-      "source_tasks": [
-        "RECON-VISUAL-001"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "d13d1ee143fb487de3503618f49c6c551c79e773",
+      "commit": "21e46e84fce815270eb31648c89d19d773ec6ee8",
       "timestamp": "2026-12-09T06:58:23+05:30",
       "subject": "feat: add room progression inventory and saving",
-      "source_tasks": [
-        "PROG-001"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "037de4b4151fea265c1909d686e2f9748182c979",
+      "commit": "c569c69cf7014d62a723a990b97741b16a3ad751",
       "timestamp": "2026-12-09T07:17:25+05:30",
       "subject": "docs: record corrected reconstruction and progression",
       "source_tasks": [],
@@ -2783,18 +5345,16 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "29f1aa1863ca49db72de1eb8376f9dbda78e5cc8",
+      "commit": "07571b0884f7e141c2be366ba80f5dcf64bebdc8",
       "timestamp": "2026-12-09T07:52:36+05:30",
       "subject": "feat: persist progression across reconstructed rooms",
-      "source_tasks": [
-        "UNIFY-001"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "aa34f067c282c55eecbf0c805c026f940df6fdbb",
+      "commit": "63a039a4a8062a55ff523828964c6f7ea8fa15c3",
       "timestamp": "2026-12-09T08:27:55+05:30",
       "subject": "fix: support explicit scene loading in portable builds",
       "source_tasks": [],
@@ -2803,7 +5363,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "1169d33a079b68dcb03a4fc98ead212ee638fac4",
+      "commit": "50781bf5a91391c1cf50e07601884995aefa9aa9",
       "timestamp": "2026-12-09T08:37:21+05:30",
       "subject": "chore: exclude Godot editor caches",
       "source_tasks": [],
@@ -2812,7 +5372,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "acf11d8a15b57b398cb36a8b1c64d736ab25d409",
+      "commit": "101fcf50c14ad91fc646eefc44ce68350ae48884",
       "timestamp": "2026-12-09T08:42:16+05:30",
       "subject": "chore: preserve Godot resource identifiers",
       "source_tasks": [],
@@ -2821,7 +5381,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "06e5f682eda93b1caa5387896643c929a8451bd0",
+      "commit": "a4fbb900f3c3bc8cf2d81628152eea50ee94c1b0",
       "timestamp": "2026-12-09T09:47:54+05:30",
       "subject": "docs: mark packed interactive acceptance as blocked",
       "source_tasks": [],
@@ -2830,7 +5390,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "92a7e25ff26b46bd8779cfa2d7a544c01f5b447d",
+      "commit": "9b1f75eef0bfaaa836a7db3b6d45e55697e3e298",
       "timestamp": "2026-12-09T11:44:17+05:30",
       "subject": "feat: add execution ledger and resource-aware scheduling",
       "source_tasks": [],
@@ -2839,7 +5399,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "ae36d94bac77ad8e0084e32ce184e09542dcde40",
+      "commit": "3e1ce5cb1e1727e8782218c8ea37ed0985f2052f",
       "timestamp": "2026-12-09T11:47:54+05:30",
       "subject": "docs: snapshot verified execution and resource ledger",
       "source_tasks": [],
@@ -2848,7 +5408,7 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "b099f264d9aba70276c17075603721d5bfdbc836",
+      "commit": "230c18b9a56bf73b3098dc544be26e141e580eb9",
       "timestamp": "2026-12-09T11:52:42+05:30",
       "subject": "docs: require ledgered resource-aware delegation",
       "source_tasks": [],
@@ -2857,20 +5417,16 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "ae6e7cbc43034869f987c5481596142ebc9ec356",
+      "commit": "24df59743a795348f1c303e7c69394087ed94fe1",
       "timestamp": "2026-12-09T14:19:31+05:30",
       "subject": "fix: verify packed gameplay with physical input",
-      "source_tasks": [
-        "PACKFIX-001",
-        "PACKFIX-VERIFY",
-        "INPUT-PAUSE-001"
-      ],
+      "source_tasks": [],
       "actor": "Kimi integration authority"
     },
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "8e992910c7585ed8c623e88f7117aff0f6dace50",
+      "commit": "432fd22c2133b72f86eacfe5bea273b6477d8951",
       "timestamp": "2026-12-09T14:31:37+05:30",
       "subject": "docs: checkpoint verified execution and playable acceptance",
       "source_tasks": [],
@@ -2879,9 +5435,162 @@
     {
       "event": "orchestrator_action",
       "kind": "integration_commit",
-      "commit": "1bad33c897dd6e7841d480ee37752062e4d16af5",
+      "commit": "f4159bd2ce0b93cb242a2ded3b513700d3bb00fa",
       "timestamp": "2026-12-09T16:11:35+05:30",
       "subject": "chore: record multi-agent acceptance and review boundaries",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "b761a9bcb9ace15911164566638f00aa0ab011d0",
+      "timestamp": "2026-12-10T12:19:14+05:30",
+      "subject": "feat: add licensed skeletal character asset",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "501ffec55971b0226208af44eebb378b7cff630a",
+      "timestamp": "2026-12-10T12:22:01+05:30",
+      "subject": "feat: animate and align third-person character",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "c87d95969270d4ca757123ba99c556a285b5481f",
+      "timestamp": "2026-12-10T12:22:13+05:30",
+      "subject": "feat: add combat feedback and enemy behavior",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "08f72fb931ebcc17b2db8d07abb0403230a1f42b",
+      "timestamp": "2026-12-10T12:22:24+05:30",
+      "subject": "fix: harden depth and texture reconstruction",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "e171e86bd771626702649a602fe087feebe90e40",
+      "timestamp": "2026-12-10T12:22:35+05:30",
+      "subject": "feat: integrate corrected Godot reconstruction",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "519547265247271908c704cd8b1a3f479e764037",
+      "timestamp": "2026-12-10T12:23:53+05:30",
+      "subject": "fix: verify portable Godot build pipeline",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "0b49643218de37eb54da2fb6000a75eb0c68e94a",
+      "timestamp": "2026-12-10T12:24:04+05:30",
+      "subject": "docs: record playable character milestone",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "87ba89caca4bdf330fcc8fb0a2bca4d8c15fd770",
+      "timestamp": "2026-12-10T12:24:16+05:30",
+      "subject": "feat: add persistent recoverable task queue",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "17a9fdf03ada3e4e9474efa997dba10fd0530196",
+      "timestamp": "2026-12-10T12:24:27+05:30",
+      "subject": "feat: add bounded external provider dispatcher",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "d66da0c92c8e616a881f817d5e2cbceeaf8098bd",
+      "timestamp": "2026-12-10T12:25:35+05:30",
+      "subject": "test: cover dispatcher lifecycle and recovery",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "8baa17679a4ac8208ff257c25ad6d42796aa2b0e",
+      "timestamp": "2026-12-10T12:25:46+05:30",
+      "subject": "docs: document automatic dispatch acceptance",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "fc6e354a8858654174c40c8d943110227a20c7d5",
+      "timestamp": "2026-12-10T12:25:57+05:30",
+      "subject": "chore: preserve multi-agent execution audit",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "4d18ab8f8307f85555f45b0ad5de490c2156cb46",
+      "timestamp": "2026-12-10T12:26:08+05:30",
+      "subject": "chore: record task resource metadata",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "13f22d884ab28c44ef19a8728791caaa7e059bc9",
+      "timestamp": "2026-12-10T12:27:47+05:30",
+      "subject": "test: preserve live gameplay demonstration logs",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "8b72f53dec4807d9c052928922780f52cabbefff",
+      "timestamp": "2026-12-10T12:28:00+05:30",
+      "subject": "docs: add actual gameplay milestone screenshots",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "0f77a82cc4d081b11085f38ba04045cd0cd5679b",
+      "timestamp": "2026-12-10T12:28:12+05:30",
+      "subject": "docs: preserve gameplay recordings with Git LFS",
+      "source_tasks": [],
+      "actor": "Kimi integration authority"
+    },
+    {
+      "event": "orchestrator_action",
+      "kind": "integration_commit",
+      "commit": "dec874060e4f591f18a01bd346c4a439f5707336",
+      "timestamp": "2026-12-10T12:39:18+05:30",
+      "subject": "test: preserve native shader-cache evidence",
       "source_tasks": [],
       "actor": "Kimi integration authority"
     }
@@ -14108,6 +16817,2025 @@
       "reason": "manual_escalation_resolution: same Codex reviewer must verify FINAL-01 through FINAL-05 before real provider dispatch; no paid fallback",
       "route_id": "A1",
       "parent_decision": "80c2110b88d434223ae43e4078abbf961a10210ffd5834d425f477d576b1e226",
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T17:58:57.563533Z",
+      "task_id": "CHAR-001",
+      "queue_agent": "codex",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "urgent_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T17:58:57.563533Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "engineering",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "urgent",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T17:58:57.563533Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 67,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-13T15:13:34Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 100,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-09T22:31:56Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T17:58:56.804710Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "008ef0dca38ede4007691d7620c8ae3ed9ae20ec65c33589b2a68363fb91887f"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T17:58:58.168Z",
+      "task_id": "CHAR-001",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: direct gameplay implementation; A1 assigned by demonstrated role; independent verification required; no paid fallback",
+      "route_id": "A1",
+      "parent_decision": "008ef0dca38ede4007691d7620c8ae3ed9ae20ec65c33589b2a68363fb91887f",
+      "cost": "unavailable",
+      "purchase_authorized": false
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T17:58:57.563533Z",
+      "task_id": "ENV-VIS-001",
+      "queue_agent": "gemini",
+      "advisory": true,
+      "decision": "escalate",
+      "reason": "urgent_task_needs_manual_allocation",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T17:58:57.563533Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "engineering",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "advanced",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "urgent",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 8000,
+            "high": 64000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T17:58:57.563533Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 67,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-13T15:13:34Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 100,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-09T22:31:56Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T17:58:56.804710Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "competence_mismatch",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "eed1ad2e2f9a09ef3c5b25ad17f9dd178626e76ab7d616e076e82f6ab41eb0d9"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T17:58:58.179Z",
+      "task_id": "ENV-VIS-001",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: direct gameplay implementation; A2 assigned by demonstrated role; independent verification required; no paid fallback",
+      "route_id": "A2",
+      "parent_decision": "eed1ad2e2f9a09ef3c5b25ad17f9dd178626e76ab7d616e076e82f6ab41eb0d9",
+      "cost": "unavailable",
+      "purchase_authorized": false
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T17:58:57.563533Z",
+      "task_id": "COMBAT-001",
+      "queue_agent": "flash",
+      "advisory": true,
+      "decision": "review",
+      "reason": "no_qualified_route_with_verified_telemetry_and_bounded_cost",
+      "route_id": null,
+      "recheck_at": {
+        "status": "unavailable",
+        "value": null,
+        "source": null,
+        "observed_at": null,
+        "reason": "no_scheduled_recheck"
+      },
+      "blocked_by": {
+        "status": "verified",
+        "value": [],
+        "source": "state\\tasks.db",
+        "observed_at": "2026-12-09T17:58:57.563533Z"
+      },
+      "requirements": {
+        "competence": {
+          "status": "verified",
+          "value": "engineering",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "complexity": {
+          "status": "verified",
+          "value": "routine",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "urgency": {
+          "status": "verified",
+          "value": "normal",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "policy": {
+          "status": "verified",
+          "value": "allowed",
+          "source": "TASK_RESOURCE_METADATA.json",
+          "observed_at": "2026-12-09T17:58:57.563533Z"
+        },
+        "tokens": {
+          "status": "estimate",
+          "value": {
+            "low": 1000,
+            "high": 8000
+          },
+          "source": "task complexity",
+          "observed_at": "2026-12-09T17:58:57.563533Z",
+          "heuristic": "complexity-band-v1",
+          "confidence": "low",
+          "unit": "total_tokens"
+        },
+        "provider_quota_percent": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_verified_token_to_allowance_mapping"
+        },
+        "expected_cost_usd": {
+          "status": "unavailable",
+          "value": null,
+          "source": null,
+          "observed_at": null,
+          "reason": "no_task_usage_price_mapping"
+        }
+      },
+      "candidates": {
+        "A0": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\omp-usage.json",
+                  "observed_at": "2026-12-09T04:30:20.941092Z",
+                  "reason": "no NVIDIA allowance or reset reported"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\omp-kimi-models.json",
+              "observed_at": "2026-12-09T04:29:18.273314Z",
+              "reason": "verified_price_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            },
+            "catalog": {
+              "context_tokens": {
+                "status": "verified",
+                "value": 1048576,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "max_output_tokens": {
+                "status": "verified",
+                "value": 65536,
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              },
+              "pricing_status": {
+                "status": "verified",
+                "value": "unknown",
+                "source": "state\\resources\\omp-kimi-models.json",
+                "observed_at": "2026-12-09T04:29:18.273314Z"
+              }
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A1": {
+          "premium_role": true,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\codex-usage.json",
+                  "observed_at": null,
+                  "reason": "capture_missing"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\codex-usage.json",
+              "observed_at": null,
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 22,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A2": {
+          "premium_role": true,
+          "reasons": [
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "week": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 67,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-13T15:13:34Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                }
+              },
+              "five_hour": {
+                "remaining_percent": {
+                  "status": "verified",
+                  "value": 100,
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                },
+                "reset_at": {
+                  "status": "verified",
+                  "value": "2026-12-09T22:31:56Z",
+                  "source": "state\\resources\\agy-usage.txt",
+                  "observed_at": "2026-12-09T17:58:56.804710Z"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\agy-usage.txt",
+              "observed_at": "2026-12-09T17:58:56.804710Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 10,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 3147344,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A3": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 5,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 971038,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 1,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        },
+        "A4": {
+          "premium_role": false,
+          "reasons": [
+            "allowance_unavailable",
+            "cost_unavailable"
+          ],
+          "telemetry": {
+            "windows": {
+              "unknown": {
+                "remaining_percent": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                },
+                "reset_at": {
+                  "status": "unavailable",
+                  "value": null,
+                  "source": "state\\resources\\opencode-stats.txt",
+                  "observed_at": "2026-12-09T04:30:30.029946Z",
+                  "reason": "aggregate activity has no account allowance or reset"
+                }
+              }
+            },
+            "max_cost_usd": {
+              "status": "unavailable",
+              "value": null,
+              "source": "state\\resources\\opencode-stats.txt",
+              "observed_at": "2026-12-09T04:30:30.029946Z",
+              "reason": "verified_per_task_cost_bound_missing"
+            },
+            "restriction": {
+              "status": "unavailable",
+              "value": null,
+              "source": null,
+              "observed_at": null,
+              "reason": "account_restriction_status_not_supplied"
+            }
+          },
+          "local_usage": {
+            "hour": {
+              "executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "day": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            },
+            "week": {
+              "executions": {
+                "status": "verified",
+                "value": 4,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "recorded_tokens": {
+                "status": "verified",
+                "value": 943738,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              },
+              "unmetered_executions": {
+                "status": "verified",
+                "value": 0,
+                "source": "state\\execution-ledger.jsonl",
+                "observed_at": "2026-12-09T17:58:57.563533Z"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "reserve_percent": 30,
+        "floor_percent": 10,
+        "max_cost_usd": 0,
+        "fresh_minutes": 120,
+        "route_roles_version": 1
+      },
+      "event_id": "f4dd63cfe18277cc22b93118b4df956817617e6b89f068f8520a71658e01b83a"
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T17:58:58.187Z",
+      "task_id": "COMBAT-001",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: direct gameplay implementation; A4 assigned by demonstrated role; independent verification required; no paid fallback",
+      "route_id": "A4",
+      "parent_decision": "f4dd63cfe18277cc22b93118b4df956817617e6b89f068f8520a71658e01b83a",
+      "cost": "unavailable",
+      "purchase_authorized": false
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T19:48:07.507Z",
+      "task_id": "ENV-VIS-001",
+      "decision": "delegate",
+      "reason": "interrupted_session_recovery: preserve relay improvement and fix two identified visual defects with mesh-level evidence; one bounded Gemini retry; no alternate provider or paid fallback",
+      "route_id": "A2",
+      "parent_execution": "ENV-VIS-001-26f589a6e2ff",
+      "quota": {
+        "weekly_remaining_percent": 67,
+        "five_hour_remaining_percent": 100,
+        "source": "state/resources/agy-usage.txt"
+      },
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T19:55:24.835Z",
+      "task_id": "COMBAT-REVIEW",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: independent cross-model code review required before integration; A1 assigned; no paid fallback",
+      "route_id": "A1",
+      "cost": "unavailable",
+      "purchase_authorized": false
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T19:55:24.854Z",
+      "task_id": "CHAR-REVIEW",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: independent cross-model code review required before integration; A4 assigned; no paid fallback",
+      "route_id": "A4",
+      "cost": "unavailable",
+      "purchase_authorized": false
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T21:09:51.904Z",
+      "task_id": "ENV-FIX-001",
+      "decision": "delegate",
+      "reason": "manual_escalation_resolution: Gemini timed out twice; reassign concrete environment defects to senior Codex engineering under failure-recovery rule; preserve useful changes; no paid fallback",
+      "route_id": "A1",
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T21:14:11.528Z",
+      "task_id": "CHAR-REVIEW",
+      "decision": "delegate",
+      "reason": "quota_recovery: Flash returned 429 before review; reassign independent character review to Nemotron multimodal route; no purchase or scope bypass",
+      "route_id": "A3",
+      "parent_execution": "CHAR-REVIEW-baf808ab7c3d",
+      "cost": "unavailable",
+      "purchase_authorized": false,
+      "retry_budget": 1
+    },
+    {
+      "event": "resource_allocation",
+      "schema_version": 1,
+      "occurred_at": "2026-12-09T23:11:42.338Z",
+      "task_id": "CHAR-REVIEW",
+      "decision": "delegate",
+      "reason": "quota_recovery: Flash and OpenRouter returned 429; Gemini has 67% weekly and 100% five-hour remaining; independent character review only; no paid fallback",
+      "route_id": "A2",
+      "parent_execution": "CHAR-REVIEW-2515af53c039",
+      "quota": {
+        "weekly_remaining_percent": 67,
+        "five_hour_remaining_percent": 100,
+        "source": "state/resources/agy-usage.txt"
+      },
       "cost": "unavailable",
       "purchase_authorized": false,
       "retry_budget": 1
