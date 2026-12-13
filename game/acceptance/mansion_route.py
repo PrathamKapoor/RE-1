@@ -34,6 +34,18 @@ def shot(name):
     return Step("capture", name, "game-only " + name)
 
 
+def survey(name, label, filename):
+    return Milestone(name, (
+        Step("survey", None, label),
+        Step("heading", (0.0, 0.0), "restore heading after " + label),
+        shot(filename),
+    ), lambda before, after: after["room"] == before["room"]
+                  and after["position"] == before["position"]
+                  and abs(after["yaw"]) < 0.035 and not after["paused"],
+                  "Full physical camera survey preserves room and position: " + label,
+                  baseline=False, flush=False, live=True)
+
+
 def near(data, target, tolerance=0.78):
     return math.dist(data["position"], target) <= tolerance
 
@@ -69,6 +81,7 @@ def route() -> tuple[Milestone, ...]:
                   lambda before, after: after["room"] == "entrance" and after["health"] == 100
                   and after["ammo"] == 8 and not after["acquired"],
                   "Fresh entrance launch with health, ammunition, and empty inventory"),
+        survey("entrance-survey", "survey entrance hall", "01b-entrance-survey.png"),
         Milestone("changed-heading-movement", (
             Step("mouse_move", None, "camera right", dx=110, dy=-8),
             move(W, "move at changed heading", 0.5), shot("02-changed-heading.png"),
@@ -129,6 +142,7 @@ def route() -> tuple[Milestone, ...]:
                   and after["inventory"].get("fuse") == 1,
                   "Ceramic fuse acquired through physical movement and E",
                   baseline=False, flush=False, live=True),
+        survey("dining-survey", "survey dining room", "05c-dining-survey.png"),
         Milestone("service-open", (
             Step("position", ((-4.60, 2.00), (-4.60, -2.00), (-7.00, -2.00), (-7.00, -2.90)),
                  "skirt the dining table and center the service door"),
@@ -147,6 +161,7 @@ def route() -> tuple[Milestone, ...]:
                   and after["inventory"].get("iron_key") == 1,
                   "Storage door opened and iron key collected",
                   baseline=False, flush=False, live=True),
+        survey("storage-survey", "survey storage", "06d-storage-survey.png"),
         Milestone("steward-combat", (
             Step("position", ((-11.20, -7.00), (-9.85, -7.00), (-7.00, -7.00)),
                  "return to the west-corridor encounter"),
@@ -169,6 +184,7 @@ def route() -> tuple[Milestone, ...]:
                   and after["ammo"] == before["ammo"] - 3,
                   "Physical aim and three shots disable the steward while the player survives",
                   baseline=False, flush=False, live=True),
+        survey("west-hall-survey", "survey west corridor", "06e-west-hall-survey.png"),
         Milestone("library-unlock", (
             Step("position", ((-7.00, -9.00),), "approach the library after combat"),
             tap(E, "unlock library"), shot("06b-library-unlock.png"),
@@ -184,6 +200,7 @@ def route() -> tuple[Milestone, ...]:
                   and after["inventory"].get("study_emblem") == 1,
                   "Study emblem collected in the library",
                   baseline=False, flush=False, live=True),
+        survey("library-survey", "survey library", "07b-library-survey.png"),
         Milestone("inventory-full", (
             Step("position", ((-5.40, -13.50),), "approach the library charge"),
             tap(E, "attempt full-inventory pickup"),
@@ -234,6 +251,7 @@ def route() -> tuple[Milestone, ...]:
                   and after["doors"]["landing_stairs"],
                   "Main staircase is physically traversable after unlocking",
                   baseline=False, flush=False, live=True),
+        survey("landing-survey", "survey upper landing", "10d-landing-survey.png"),
         Milestone("safe-door", (
             Step("position", ((0.10, -12.00), (2.60, -12.00), (2.60, -13.50)),
                  "cross the landing and center the safe-room door"),
@@ -252,6 +270,7 @@ def route() -> tuple[Milestone, ...]:
                   and after.get("checkpoint_sha256") != before.get("checkpoint_sha256"),
                   "Safe-room exploration objective completes and writes a new checkpoint",
                   baseline=False, flush=False, live=True),
+        survey("safe-survey", "survey safe room", "11c-safe-survey.png"),
         Milestone("move-away", (
             move(A, "move away from checkpoint", 1.8), move(S, "leave beacon", 2.8),
             shot("11b-moved-away.png"),

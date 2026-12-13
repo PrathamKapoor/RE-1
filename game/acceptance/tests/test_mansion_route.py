@@ -231,7 +231,7 @@ class MansionRouteTests(unittest.TestCase):
                 _, dx, dy, _ = event
                 moves += 1
                 if moves == 20 or moves > 20:
-                    state["yaw"] -= dx * 0.0025
+                    state["yaw"] = (state["yaw"] - dx * 0.0025 + math.pi) % (2.0 * math.pi) - math.pi
                     state["pitch"] -= dy * 0.0025
                 sample()
 
@@ -253,6 +253,19 @@ class MansionRouteTests(unittest.TestCase):
                           baseline=False, flush=False, live=True)
         restored = run_milestone(reset, inputs, object(), live, attempts, evidence)
         self.assertTrue(restored["pass"])
+        survey = Milestone("survey", (
+            Step("survey", None, "survey west corridor"),
+            Step("heading", (0.0, 0.0), "restore heading after survey"),
+        ), lambda before, after: after["room"] == before["room"]
+                          and after["position"] == before["position"]
+                          and abs(after["yaw"]) < 0.035,
+                          "A full physical camera survey preserves room and position",
+                          baseline=False, flush=False, live=True)
+        surveyed = run_milestone(survey, inputs, object(), live, attempts, evidence,
+                                 sleeper=lambda _: sample())
+        self.assertTrue(surveyed["pass"])
+        self.assertEqual(len([a for a in attempts.attempts if a["kind"] == "mouse_move"
+                              and a["label"] == "survey west corridor"]), 24)
 
     def test_safe_completion_requires_a_new_checkpoint(self):
         before = {"room": "landing", "completed": False, "powered": True,

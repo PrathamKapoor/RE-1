@@ -122,6 +122,7 @@ def _track_enemy(step, inputs, telemetry, current, *, sleeper, timeout, fail):
         mouse_x = max(-180, min(180, round(-yaw_error / sensitivity)))
         mouse_y = max(-180, min(180, round(-pitch_error / sensitivity)))
         inputs.mouse_move(mouse_x, mouse_y, step.label)
+        sleeper(0.12)
         current = _wait_for_checkpoint(telemetry, current, timeout=timeout, sleeper=sleeper)
         if current is None:
             fail(current, f"{step.label}: no fresh live telemetry after aiming")
@@ -142,10 +143,20 @@ def _align_heading(step, inputs, telemetry, current, *, sleeper, timeout, fail):
         mouse_x = max(-180, min(180, round(-yaw_error / sensitivity)))
         mouse_y = max(-180, min(180, round(-pitch_error / sensitivity)))
         inputs.mouse_move(mouse_x, mouse_y, step.label)
+        sleeper(0.12)
         current = _wait_for_checkpoint(telemetry, current, timeout=timeout, sleeper=sleeper)
         if current is None:
             fail(current, f"{step.label}: no fresh live telemetry while restoring heading")
     fail(current, f"{step.label}: heading restoration did not converge")
+
+
+def _survey_room(step, inputs, telemetry, current, *, sleeper, timeout, fail):
+    for _ in range(24):
+        inputs.mouse_move(104, 0, step.label)
+        sleeper(0.5)
+        current = _wait_for_checkpoint(telemetry, current, timeout=timeout, sleeper=sleeper)
+        if current is None:
+            fail(current, f"{step.label}: no fresh live telemetry during camera survey")
 
 
 def run_milestone(milestone: Milestone, inputs, capture, telemetry,
@@ -217,6 +228,9 @@ def _measure_milestone(milestone, inputs, capture, telemetry, attempts, evidence
         elif step.kind == "heading":
             _align_heading(step, inputs, telemetry, telemetry.read_latest() or before,
                            sleeper=sleeper, timeout=checkpoint_timeout, fail=fail)
+        elif step.kind == "survey":
+            _survey_room(step, inputs, telemetry, telemetry.read_latest() or before,
+                         sleeper=sleeper, timeout=checkpoint_timeout, fail=fail)
         elif step.kind == "mouse_button":
             inputs.mouse_button(step.value, bool(step.dx), step.label)
         elif step.kind == "mouse_move":
