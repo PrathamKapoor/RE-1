@@ -48,7 +48,7 @@ func _ready() -> void:
 	if telemetry_index >= 0 and telemetry_index + 1 < args.size():
 		acceptance_telemetry_path = args[telemetry_index + 1]
 		acceptance_started_usec = Time.get_ticks_usec()
-		acceptance_movie_mode = OS.get_cmdline_args().has("--write-movie")
+		acceptance_movie_mode = args.has("--movie-fixed-timing")
 
 func apply_state() -> void:
 	super.apply_state()
