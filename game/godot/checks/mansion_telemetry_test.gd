@@ -23,6 +23,8 @@ func run() -> void:
 	var first: Dictionary = read_live(output)
 	expect(first.get("room") == "entrance" and first.get("paused") == false
 		and first.get("ui_mode") == "none", "telemetry reads live entrance state")
+	expect(first.get("enemy_position", []).size() == 3,
+		"telemetry exposes the steward position without changing it")
 	var before: Vector3 = mansion.player.position
 	Input.action_press("forward")
 	await frames(20)
