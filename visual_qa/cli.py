@@ -15,7 +15,8 @@ import argparse
 import json
 import os
 import sys
-from typing import Dict, List
+from pathlib import Path
+from typing import Dict, List, Optional, Union
 
 from .detectors import (ALL_CATEGORIES, DETECTOR_ORDER, detect_animation_consistency,
                         detect_camera_obstruction, detect_geometry_clipping,
@@ -64,17 +65,81 @@ def build_report(frames: List[Frame], thresholds: Dict[str, dict]) -> Report:
     return report
 
 
+def failed_findings(report: Union[Report, dict]) -> Optional[List[dict]]:
+    """Return failed findings, or None when the report itself is untrustworthy.
+
+    The self-reported ``summary`` is never used to accept a report: a forged
+    ``summary.pass`` with failing findings still yields a failure. A summary
+    that claims failures while no findings are present fails closed too.
+    """
+    data = report.to_dict() if isinstance(report, Report) else report
+    if not isinstance(data, dict):
+        return None
+    findings = data.get("findings")
+    if not isinstance(findings, list) or not findings:
+        return None
+    failed: List[dict] = []
+    for finding in findings:
+        if not isinstance(finding, dict) or type(finding.get("pass")) is not bool:
+            return None
+        if finding["pass"] is False:
+            failed.append(finding)
+    summary = data.get("summary", {})
+    if not isinstance(summary, dict):
+        return None
+    if not failed:
+        verdict = summary.get("pass", True)
+        claimed = summary.get("failed_findings", 0)
+        total = summary.get("total_findings", len(findings))
+        if (verdict is not True or type(claimed) is not int or claimed != 0
+                or type(total) is not int or total != len(findings)):
+            return None
+    return failed
+
+
+def strict_exit_code(report: Union[Report, dict]) -> int:
+    """0 = accept, 1 = failed findings, 2 = malformed/unreadable report."""
+    failed = failed_findings(report)
+    if failed is None:
+        return 2
+    if failed:
+        print(f"strict acceptance failed: {len(failed)} failed finding(s)", file=sys.stderr)
+        for finding in failed:
+            print(f"  {finding.get('category', '?')}/{finding.get('check', '?')} "
+                  f"[{finding.get('severity', '?')}]", file=sys.stderr)
+        return 1
+    return 0
+
+
+def check_report(path: str) -> int:
+    """Strict wrapper for an already-generated report; never edits the report."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot read report {path}: {exc}", file=sys.stderr)
+        return 2
+    return strict_exit_code(data)
+
+
 def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="VISQA measurable screenshot-based visual QA analyzer")
-    parser.add_argument("--input", action="append", required=True,
+    parser.add_argument("--input", action="append", default=[],
                         help="screenshot/color image (repeatable)")
     parser.add_argument("--meta", action="append", default=[],
                         help="sidecar metadata JSON for the preceding --input (repeatable)")
     parser.add_argument("--out", default=None, help="write JSON report to this path")
     parser.add_argument("--thresholds", default=None,
                         help="JSON thresholds object or path to a thresholds JSON file")
+    parser.add_argument("--strict", action="store_true",
+                        help="exit nonzero when any finding fails; report generation is unchanged")
+    parser.add_argument("--check-report", default=None, metavar="PATH",
+                        help="strict wrapper: check an existing JSON report without analysis")
     args = parser.parse_args(argv)
+    if args.check_report:
+        return check_report(args.check_report)
+    if not args.input:
+        parser.error("--input is required unless --check-report is given")
 
     if len(args.meta) not in (0, len(args.input)):
         parser.error("--meta count must be 0 or match --input count")
@@ -107,6 +172,8 @@ def main(argv: List[str] | None = None) -> int:
             fh.write("\n")
     else:
         print(output)
+    if args.strict:
+        return strict_exit_code(report)
     return 0
 
 
