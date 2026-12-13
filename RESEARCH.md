@@ -28,6 +28,53 @@
 - REA successfully inventoried the original JavaScript fixture and statically analysed the original 3,584-byte managed fixture through OMP MCP without executing it. The managed result recovered both `ChargeCounter` methods and two call edges with complete selected-type coverage. Evidence is in `state/rea/sample-js-inventory.json` and `state/rea/sample-managed-analysis.json`; source and authorisation records are under `samples/`.
 - Deeper JavaScript analysis is blocked because Windows Application Control refuses REA's package-matched native worker control. The official x64 Node 24.23.0 runtime was also tested under emulation; doctor identified the same policy block. Ghidra 12.2 was not installed: REA documents its Windows boundary as experimental x64 and the required native controls are unavailable on this host. This is an infrastructure limitation, not evidence about any target binary. No proprietary target was analysed.
 
+## RECON-RGB — partition from calibrated imagery
+
+The experiment reuses `synthetic_indoor_stair_door_v1` and evaluates only its three-box partition. The capture command writes two 640×480 RGB images and two calibration exposures. At each stationary camera, an independent surveyed target supplies eight known noncoplanar marker positions in a metric Z-up frame. The synthetic capture rasterises flat coloured disks so their centroids can be observed. The treatment assumes a pinhole lens without distortion and identical camera settings between the calibration and room exposures.
+
+- **Observed.** The calibration marker centroids are measured in the calibration PNGs. Six corresponding corners were clicked from each room image in order of low/high world-Y wall top, low/high jamb top, and low/high jamb foot. The left RGB supplies the west-face texture. The right RGB is the source for the recorded clicks. The method reads those clicks instead of opening the right PNG again.
+- **Estimated.** The existing DLT/RQ/LM routine recovers each camera, and the existing stereo DLT triangulates the six matched corners with positive depth, at least 5° of parallax and at most 2 px of reprojection error. The fit constrains the west face to constant X, uses the two upper wall corners for lateral extent and top, and averages corresponding jamb coordinates. The six points have a 31 mm RMS spread about the fitted plane. Camera fit residuals were 0.061 and 0.064 px, with camera-center errors of 2.8 and 2.2 mm measured afterward.
+- **Authored.** The survey frame is Z-up with a known alignment to the wall axes. The topology is two wall panels and a lintel, with square jambs, a shared floor datum per model, a uniform 0.18 m extrusion into +X and flat hidden-face colours. The visible colour is sampled from one view and retains baked illumination. The direct model uses the same export and collider layout with flat colours. Its nominal takeoff uses the left framing, roughly 2.5 m of assumed stand-off and a nominal 220 px focal length. The visible wall spans about 413 px and the door about 83×174 px. A front-on approximation and manual rounding gave a 4.70×3.05 m wall, a 0.94×1.98 m opening and a west face at X=2.80 m. The author had seen the fixture source, so this is a sighted quick blockout with nominal dimensions. It represents one level of direct modelling effort.
+
+The reconstruction entry point accepts only the observation bundle. The capture stage uses renderer internals to synthesise RGB and writes no scene geometry, depth or camera matrices to that bundle. The reconstruction tests run in a temporary bundle, audit observation file opens with poison sidecars present, compare byte-identical outputs, and reject extra oracle fields. `planar_evaluation.py` uses the fixture geometry and true camera parameters after both models have been exported and timed. The held-out camera has a different position, orientation and focal length from both training views.
+
+| Metric | RGB stereo | Direct blockout |
+|---|---:|---:|
+| Opening width error | 5.3 mm | 60.0 mm |
+| Opening height error | 11.9 mm | 120.0 mm |
+| West-face X error | 0.7 mm | 100.0 mm |
+| Solid collision volume intersection over union | 0.881 | 0.242 |
+| Held-out silhouette intersection over union | 0.964 | 0.911 |
+| Held-out depth RMSE on common hit pixels | 1.0 mm | 99.3 mm |
+| Held-out reference pixels hit | 99.24% | 94.01% |
+| Held-out RGB MAE on common hit pixels (8-bit scale) | 3.55 | 50.73 |
+| Build, export and validate, median of seven warm trials | 167.1 ms | 7.2 ms |
+| Godot load, instantiate and attach colliders, one headless sample | 3.755 ms | 1.869 ms |
+| GLB bytes | 22,400 | 5,500 |
+
+Solid IoU is the intersection over union of the disjoint box volumes in world coordinates. It is sensitive to normal-direction offsets in a thin wall. The RGB result measures the projected atlas against the flat-colour blockout and includes differences in the material treatment. The build timing excludes image capture, human work, process startup, evaluation and Godot. Implementation cost was 66 nonblank source lines excluding comments for the four stereo-specific functions versus 7 for the direct builder, plus 41 shared lines for meshing, atlas production and export wiring. This counts added function body and declaration lines, excludes the reused pipeline, harness and fixtures, and does not estimate staff time. Stereo required 12 manual 2D picks and the reusable calibration target. The direct model required seven manually placed geometry coordinates and a wall thickness. Each result has 36 triangles, three static box colliders and a 576×288 embedded atlas. Godot 4.6.3 loaded the materials and passed all four ray checks for both models. Its log also reports a Windows root-certificate-store read error during startup.
+
+Run from the `b-research` root in PowerShell. Use a fresh output directory for independent runs, or reuse the path below to refresh the experiment artifacts.
+
+```powershell
+python -B -m reconstruction.planar_fixture runs/RECON-RGB/observations
+python -B -m reconstruction.planar_experiment runs/RECON-RGB/observations runs/RECON-RGB/stereo
+python -B -m reconstruction.planar_baseline runs/RECON-RGB/direct
+python -B -m reconstruction.planar_evaluation runs/RECON-RGB --repeats 7
+python -B -m unittest discover -s reconstruction/tests -v
+python -B -m unittest discover -s tests -v
+
+$env:APPDATA = Join-Path $PWD '.runtime/planar'
+$env:LOCALAPPDATA = $env:APPDATA
+New-Item -ItemType Directory -Force $env:APPDATA | Out-Null
+$editor = 'C:/Pratham/RE-1/agent-bootstrap/state/engines/godot-4.6.3/editor/Godot_v4.6.3-stable_windows_arm64_console.exe'
+& $editor --headless --path reconstruction/planar_godot --log-file (Join-Path $PWD 'runs/RECON-RGB/godot.log') --script res://check.gd -- (Join-Path $PWD 'runs/RECON-RGB')
+```
+
+`runs/RECON-RGB/metrics.json` records raw timings, errors, asset sizes and hashes. `stereo/estimate.json` records the camera estimates and triangulated landmarks. Each model directory contains `partition.glb`, `collision.json` and `atlas.png`. `reconstruction/planar_godot/check.gd` demonstrates GLB loading and converts the supplied Godot-axis bounds into static box colliders. `godot_headless.json` records the physics and asset checks. `renders/held_out_comparison.png` and `held_out_{oracle,stereo,direct}.png` are CPU raycasts of the isolated partition and exported atlas. `renders/held_out_context.png` shows the fixture from the same camera. The comparison shows some texture stretching at the trim and solid-colour jambs.
+
+The demonstrated scope is one aligned synthetic partition with strong overlap, manual correspondences, accessible calibration targets and known scale. The held-out test samples one west-side camera. The experiment does not establish automatic matching, monocular depth, unknown-camera calibration from the room images alone, recovery of hidden geometry, stairs or whole-room reconstruction. Headless timings measure setup only. Interactive frame time and player-scale traversal were not measured.
+
 ## Local observations
 
 - D is the Windows System Reserved volume. All work remains under C:. The sibling installation folder was inventoried by extension and file length only: 4,641 files totalling 24,353,799,427 bytes. Executable provenance and installation authorisation are still unverified; those files were neither executed nor extracted.

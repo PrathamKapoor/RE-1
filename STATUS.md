@@ -38,6 +38,10 @@ Progression checkpoint: `d13d1ee143fb487de3503618f49c6c551c79e773`.
 Execution/resource governance checkpoint: `92a7e25ff26b46bd8779cfa2d7a544c01f5b447d`.
 Current acceptance/audit code checkpoint: `ae6e7cbc43034869f987c5481596142ebc9ec356`.
 
+## Local RECON-RGB checkpoint
+
+Local `b-research` evidence for RECON-RGB is available in `runs/RECON-RGB/` and documented in `RESEARCH.md`. The stereo partition used RGB observations and surveyed target coordinates, with fixture geometry and camera truth reserved for evaluation. Both model exports passed the isolated Godot material and physics checks. Reconstruction and repository suites passed 21 and 207 tests respectively. This checkpoint is local and awaiting integration review.
+
 ## Open gates
 
 | Gate | Current state | Required next evidence |

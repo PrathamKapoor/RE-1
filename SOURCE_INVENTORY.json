@@ -70,6 +70,25 @@
                            "bytes":  93182
                        }
                    ],
+    "recon_rgb_experiment": {
+        "source": "Repository-authored reconstruction/scene.py and reconstruction/renderer.py at 43d1ed158e4e59c5ec09e06839095e8bd83c499f, plus the local planar_fixture.py and planar_observations.json",
+        "version": "synthetic_indoor_stair_door_v1 / RECON-RGB partition experiment 1",
+        "asset_permission": "Authorised local use of the original procedural fixture and generated synthetic RGB, calibration and evaluation imagery for this experiment",
+        "software_license": "Existing repository source for local experiment use; no separate public licence asserted. Python PSF-2.0, NumPy and SciPy BSD-3-Clause, Pillow HPND/MIT-CMU, Godot MIT with bundled third-party notices.",
+        "runtime_versions": "Python 3.12.10; NumPy 2.5.4; SciPy 1.18.1; Pillow 12.3.0; Godot 4.6.3 stable ARM64",
+        "sha256": {
+            "reconstruction/scene.py": "4dba54ebadcc2b15c234bd06b733119220ca664d2c6a19b995f3d4432411592b",
+            "reconstruction/renderer.py": "1db116688aa296c023d16ff67f9d4ddacf7f8eb5ec931e1c1dbdba697ab2f440",
+            "observations.json": "19b4a38981a5c6b477d016f2f5b595b5d957d852bc45e9c3e7fc2075a7831e40",
+            "left.png": "24fe9cc5a9c8a3dc686ce852d35477dc38a6101196f617f32bfd9595a67fbdca",
+            "right.png": "b270d71238e381e63cbe4af21a88d6cb4a6c18ee5e4aeafd69d2acc778136f4b",
+            "left_calibration.png": "a7b282dc730cd32948e3012bd440286b7298ee1426dcd17b7ff29cba9fbb18d7",
+            "right_calibration.png": "5ea140053e9fdf7eef2d6d14e318376470a69b1be37e556a5453a4d02c58ef3a",
+            "Godot_v4.6.3-stable_windows_arm64_console.exe": "317064d1c29c1c01a61eef60d671ee32537c695ecac42d8e72336b6f1088bc46"
+        },
+        "integration": "Local worktree experiment. Godot headless loaded both GLBs and materials, built three static colliders per asset and passed all eight physics rays. Export hashes and metrics are in runs/RECON-RGB/metrics.json.",
+        "limitations": "Single aligned partition and held-out view. Camera estimated from a surveyed synthetic target; corners manually annotated. Thickness and hidden-face colours authored. CPU renders and headless Godot setup only."
+    },
     "reused_dependencies":  [
         {
             "name": "Reverse Engineer Anything",
