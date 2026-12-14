@@ -57,8 +57,12 @@ def main():
     parser.add_argument("--launcher", required=True, type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--title", default="Blackwood House")
+    parser.add_argument("--video", action="store_true", help="Record the process-owned game window to gameplay.mp4")
+    parser.add_argument("--video-fps", type=int, default=8)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
+    if args.video_fps <= 0:
+        parser.error("--video-fps must be positive")
     if args.self_test:
         return self_test()
     launcher = args.launcher.resolve()
@@ -119,6 +123,12 @@ def main():
     sample_thread = None
     stop_sampling = threading.Event()
     frame_times = []
+    video_thread = None
+    stop_video = threading.Event()
+    video_errors = []
+    video_started = 0.0
+    video_finished = 0.0
+    video_frame_count = 0
 
     def find_window():
         found = []
@@ -155,7 +165,7 @@ def main():
         if user32.GetForegroundWindow() != hwnd:
             raise RuntimeError(f"Game window lost foreground focus: foreground={user32.GetForegroundWindow()} expected={hwnd}")
 
-    def capture(name):
+    def capture_client(path):
         focus()
         rect = wintypes.RECT()
         if not user32.GetClientRect(hwnd, ctypes.byref(rect)):
@@ -163,10 +173,39 @@ def main():
         top_left = wintypes.POINT(0, 0)
         if not user32.ClientToScreen(hwnd, ctypes.byref(top_left)):
             raise ctypes.WinError(ctypes.get_last_error())
-        path = evidence / name
         bounds = (top_left.x, top_left.y, top_left.x + rect.right, top_left.y + rect.bottom)
         ImageGrab.grab(bbox=bounds, all_screens=True).save(path)
+        return bounds
+
+    def capture(name):
+        path = evidence / name
+        bounds = capture_client(path)
         report["screenshots"].append({"file": name, "bounds": bounds, "sha256": sha256(path)})
+
+    def record_video():
+        nonlocal video_started, video_finished, video_frame_count
+        frames = evidence / "video-frames"
+        interval = 1.0 / args.video_fps
+        next_frame = video_started = time.monotonic()
+        try:
+            while not stop_video.is_set():
+                next_frame += interval
+                capture_client(frames / f"{video_frame_count:06d}.jpg")
+                video_frame_count += 1
+                stop_video.wait(max(0.0, next_frame - time.monotonic()))
+        except Exception as error:
+            video_errors.append(f"{type(error).__name__}: {error}")
+        finally:
+            video_finished = time.monotonic()
+
+    def start_video():
+        nonlocal video_thread
+        if not args.video:
+            return
+        (evidence / "video-frames").mkdir(parents=True, exist_ok=True)
+        (evidence / "gameplay.mp4").unlink(missing_ok=True)
+        video_thread = threading.Thread(target=record_video, daemon=True)
+        video_thread.start()
 
     def snapshot():
         for _ in range(150):
@@ -198,6 +237,26 @@ def main():
             key(0xA0, False)
         time.sleep(0.28)
 
+    def hold_until(code, predicate, shift=False, timeout=8.0):
+        focus()
+        if shift:
+            key(0xA0, True)
+        key(code, True)
+        result = snapshot()
+        started = time.monotonic()
+        try:
+            while time.monotonic() - started < timeout:
+                result = snapshot()
+                if predicate(result):
+                    break
+                time.sleep(0.1)
+        finally:
+            key(code, False)
+            if shift:
+                key(0xA0, False)
+        time.sleep(0.28)
+        return result
+
     def tap(code):
         focus()
         key(code, True)
@@ -209,6 +268,58 @@ def main():
         focus()
         user32.mouse_event(0x0001, dx, dy, 0, 0)
         time.sleep(0.35)
+
+    def right_down():
+        focus()
+        user32.mouse_event(0x0008, 0, 0, 0, 0)
+        time.sleep(0.35)
+
+    def right_up():
+        focus()
+        user32.mouse_event(0x0010, 0, 0, 0, 0)
+        time.sleep(0.2)
+
+    def left_click():
+        focus()
+        user32.mouse_event(0x0002, 0, 0, 0, 0)
+        time.sleep(0.12)
+        user32.mouse_event(0x0004, 0, 0, 0, 0)
+        time.sleep(0.28)
+
+    def aim_at_enemy():
+        for _ in range(10):
+            current = snapshot()
+            enemy_position = current["enemyPosition"]
+            camera_position = current["cameraPosition"]
+            dx = enemy_position["x"] - camera_position["x"]
+            dz = enemy_position["z"] - camera_position["z"]
+            horizontal = math.sqrt(dx * dx + dz * dz)
+            if horizontal < 0.05:
+                return
+            desired_yaw = math.degrees(math.atan2(dx, dz)) % 360.0
+            target_height = enemy_position["y"] + 1.3
+            pivot_height = camera_position["y"]
+            desired_pitch = math.degrees(math.atan2(pivot_height - target_height, horizontal))
+            yaw_delta = angle_delta(current["cameraYaw"], desired_yaw)
+            pitch_delta = desired_pitch - current["cameraPitch"]
+            sensitivity = 0.11 * 0.65
+            move_x = max(-60, min(60, round(yaw_delta / sensitivity)))
+            move_y = max(-60, min(60, round(pitch_delta / sensitivity)))
+            if move_x == 0 and move_y == 0:
+                return
+            mouse(move_x, move_y)
+
+    def restore_forward_camera():
+        for _ in range(12):
+            current = snapshot()
+            yaw_delta = angle_delta(current["cameraYaw"], 0.0)
+            pitch_delta = 12.0 - current["cameraPitch"]
+            if abs(yaw_delta) < 0.2 and abs(pitch_delta) < 0.2:
+                return
+            sensitivity = 0.11
+            move_x = max(-60, min(60, round(yaw_delta / sensitivity)))
+            move_y = max(-60, min(60, round(pitch_delta / sensitivity)))
+            mouse(move_x, move_y)
 
     def sample_frames():
         while not stop_sampling.wait(0.2):
@@ -249,18 +360,17 @@ def main():
         deadline = time.monotonic() + 10
         while snapshot()["frame"] <= first["frame"] and time.monotonic() < deadline:
             time.sleep(0.1)
+        start_video()
         capture("01-fresh-launch.png")
         initial = snapshot()
         report["actions"].append("fresh launch")
 
-        hold(0x57, 1.0)
-        moved = snapshot()
+        moved = hold_until(0x57, lambda current: position(current)["z"] - position(initial)["z"] > 1.4)
         check(report, "walk forward", position(initial), position(moved), position(moved)["z"] - position(initial)["z"] > 1.4, "W moves player forward")
         capture("02-walk.png")
-        report["actions"].append("W 1.0s")
+        report["actions"].append("W until walk threshold; Shift+W until run threshold")
 
-        hold(0x57, 1.1, shift=True)
-        running = snapshot()
+        running = hold_until(0x57, lambda current: position(current)["z"] - position(moved)["z"] > 3.4, shift=True)
         check(report, "run forward", position(moved), position(running), position(running)["z"] - position(moved)["z"] > 3.4, "Shift+W covers running distance")
         capture("03-run.png")
         report["actions"].append("Shift+W 1.1s")
@@ -281,30 +391,53 @@ def main():
         capture("05-mouse-camera.png")
         mouse(-120, 0)
 
-        hold(0x53, 1.1)
-        aligned = snapshot()
-        hold(0x44, 2.2)
-        dining = snapshot()
+        aligned = hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
+        dining = hold_until(0x44, lambda current: current["room"] == "dining" and position(current)["x"] > 6.05, timeout=10.0)
         check(report, "enter dining room", {"position": position(aligned), "room": aligned["room"]}, {"position": position(dining), "room": dining["room"]}, dining["room"] == "dining" and position(dining)["x"] > 6.05, "physical doorway traversal into dining")
         capture("06-dining-transition.png")
         report["actions"].append("S alignment then D through east doorway")
 
-        hold(0x41, 2.2)
-        hall = snapshot()
+        right_down()
+        aiming = snapshot()
+        check(report, "shoulder aiming", {"aiming": aiming["aiming"], "fov": aiming["cameraFov"]}, {"aiming": aiming["aiming"], "fov": aiming["cameraFov"]}, aiming["aiming"] and aiming["cameraFov"] < 55.0, "RMB enters reduced-FOV shoulder aim")
+        combat_start = snapshot()
+        aim_at_enemy()
+        capture("06-enemy-encounter.png")
+        after_shots = combat_start
+        for _ in range(6):
+            aim_at_enemy()
+            left_click()
+            after_shots = snapshot()
+            if after_shots["enemyHealth"] == 0:
+                break
+        shots_delta = after_shots["shots"] - combat_start["shots"]
+        check(report, "weapon fire consumes ammunition", {"ammo": combat_start["ammo"], "shots": combat_start["shots"]}, {"ammo": after_shots["ammo"], "shots": after_shots["shots"]}, shots_delta >= 3 and after_shots["ammo"] == combat_start["ammo"] - shots_delta, "physical shots decrement ammunition consistently")
+        check(report, "enemy defeated by hitscan fire", {"health": combat_start["enemyHealth"]}, {"health": after_shots["enemyHealth"], "state": after_shots["enemyState"]}, after_shots["enemyHealth"] == 0, "aimed physical shots defeat the dining enemy")
+        capture("07-combat.png")
+        right_up()
+        tap(0x52)
+        time.sleep(1.3)
+        reloaded = snapshot()
+        check(report, "reload restores ammunition", {"ammo": after_shots["ammo"], "reloading": after_shots["reloading"]}, {"ammo": reloaded["ammo"], "reloading": reloaded["reloading"]}, reloaded["ammo"] == 8 and not reloaded["reloading"], "R completes timed reload")
+        capture("08-reload.png")
+        report["actions"].append("RMB aim, physical LMB fire, enemy defeat and R reload")
+        restore_forward_camera()
+
+        hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
         check(report, "return to hall", position(dining), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "return through the same doorway")
-        hold(0x53, 2.0)
-        hold(0x41, 3.0)
+        hold_until(0x53, lambda current: position(current)["z"] < -4.2, timeout=8.0)
+        hold_until(0x41, lambda current: position(current)["x"] < -4.3, timeout=10.0)
         stair_start = snapshot()
-        hold(0x57, 2.2)
-        stair_top = snapshot()
+        check(report, "stair approach", position(hall), position(stair_start), position(stair_start)["x"] < -4.3 and position(stair_start)["z"] < -4.2, "physical approach reaches the staircase bottom")
+        stair_top = hold_until(0x57, lambda current: position(current)["y"] - position(stair_start)["y"] > 1.0 and position(current)["z"] > position(stair_start)["z"], timeout=12.0)
         check(report, "traverse stairs", position(stair_start), position(stair_top), position(stair_top)["y"] - position(stair_start)["y"] > 1.0 and position(stair_top)["z"] > position(stair_start)["z"], "physical stair ascent changes height")
-        capture("07-stair-traversal.png")
+        capture("09-stair-traversal.png")
         report["actions"].append("approach staircase and W ascent")
 
         tap(0x1B)
         released = snapshot()
         check(report, "release cursor", {"cursorLocked": stair_top["cursorLocked"]}, {"cursorLocked": released["cursorLocked"]}, not released["cursorLocked"], "Escape releases mouse capture")
-        capture("08-cursor-released.png")
+        capture("10-cursor-released.png")
         report["process_running_after_input"] = process.poll() is None
         if not report["process_running_after_input"]:
             raise RuntimeError("Player exited before acceptance completed")
@@ -318,6 +451,41 @@ def main():
             except Exception as capture_error:
                 report["errors"].append(f"failure screenshot: {capture_error}")
     finally:
+        stop_video.set()
+        if video_thread is not None:
+            video_thread.join(timeout=15)
+            if video_thread.is_alive():
+                video_errors.append("Sequential video capture did not stop within 15 seconds")
+        if args.video:
+            try:
+                if video_errors:
+                    raise RuntimeError("; ".join(video_errors))
+                frames = sorted((evidence / "video-frames").glob("*.jpg"))
+                if len(frames) < 2:
+                    raise RuntimeError("Sequential capture produced fewer than two frames")
+                from imageio_ffmpeg import get_ffmpeg_exe
+                duration = max(0.001, video_finished - video_started)
+                capture_fps = len(frames) / duration
+                video_path = evidence / "gameplay.mp4"
+                with (evidence / "video-ffmpeg.log").open("w", encoding="utf-8") as log:
+                    subprocess.run([
+                        get_ffmpeg_exe(), "-y", "-framerate", f"{capture_fps:.6f}",
+                        "-i", str(evidence / "video-frames" / "%06d.jpg"),
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+                        "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", str(video_path),
+                    ], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=log,
+                        check=True, timeout=120)
+                if not video_path.is_file() or video_path.stat().st_size == 0:
+                    raise RuntimeError("FFmpeg did not produce gameplay.mp4")
+                report["video"] = {
+                    "file": video_path.name, "requested_capture_fps": args.video_fps,
+                    "average_capture_fps": round(capture_fps, 3), "output_fps": 30,
+                    "frame_count": len(frames), "duration_seconds": round(duration, 3),
+                    "capture": "sequential focus-verified game-client frames",
+                    "sha256": sha256(video_path), "bytes": video_path.stat().st_size,
+                }
+            except Exception as video_error:
+                report["errors"].append(f"video recording: {video_error}")
         stop_sampling.set()
         if sample_thread is not None:
             sample_thread.join(timeout=2)
@@ -330,6 +498,7 @@ def main():
                 "p99_frame_time_ms": round(percentile(frame_times, 0.99), 3),
                 "worst_frame_time_ms": round(max(frame_times), 3),
                 "measurement_scope": "0.2-second read-only telemetry samples during the physical route after initial scene stabilization; not a complete per-frame capture",
+                "recording_active": bool(args.video),
             })
         if process is not None and process.poll() is None and "performance" in report:
             try:
