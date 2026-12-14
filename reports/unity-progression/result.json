@@ -1,42 +1,66 @@
 {
   "task_id": "UNITY-PROGRESSION-001",
-  "classification": "partially_verified",
-  "integrated_commit": "ba1f511cf5aaffa1f16b59ae5e622b315a2474df",
+  "classification": "independently_verified",
+  "integrated_commit": "e2038dbc6edf7d88c3d0a4355c0ba5d131648c38",
+  "acceptance_commit": "a63b15cf83c0aaec83058f22ffb9205a7924830e",
   "build": {
     "result": "Succeeded",
     "path": "build/Unity-WindowsARM64/BlackwoodHouse.exe",
-    "bytes": 709444535,
-    "package_tree_sha256": "dc3c24c8ee43b08c111b54176f5c1d883abd8e642a8d03395ea785317303063d",
-    "game_assembly_sha256": "f5bc8ee76b25ae2a640ddcc2c49eb572ed80fef9b551d08aab0ddf79dc99f18b"
+    "bytes": 709445559,
+    "package_tree_sha256": "403410abd4d146a31e14677bdc439cbdc08cf6e771cd722869be3caeb655f669",
+    "game_assembly_sha256": "5db70dbc82f46161989b46f4626ad8c53e9870debedcf349c3f137e01d5de111"
   },
   "editmode": {
     "result": "Passed",
-    "total": 27,
-    "passed": 27,
+    "total": 32,
+    "passed": 32,
     "failed": 0,
-    "evidence": "editmode-results.xml"
+    "evidence": "editmode-results.xml",
+    "new_reserve_coverage": [
+      "DefaultReserveEventuallyRejectsAnotherReload",
+      "ReloadTransfersOnlyTheRemainingReserve",
+      "AmmunitionBoxesAddReserveWithoutChangingTheMagazine",
+      "ReserveIsCappedAtTheSerializableMaximum",
+      "LegacyV1SaveLoadsWithUsableReserve"
+    ]
   },
   "physical_acceptance": {
     "expected_assertions": 24,
-    "passed_assertions": 19,
-    "complete": false,
-    "passed_evidence": "physical-001/report.json",
-    "focus_failure_evidence": "physical-003/report.json",
+    "passed_assertions": 24,
+    "complete": true,
+    "evidence": "physical-005/report.json",
+    "ordinary_performance_evidence": "performance-002/report.json",
     "verified": [
-      "fuse collection",
-      "six-slot inventory and input blocking",
+      "fuse collection and six-slot inventory input blocking",
       "relay installation and dining unlock",
-      "dining entry",
-      "aiming, combat and reload",
-      "dining checkpoint save",
-      "movement away from checkpoint",
-      "checkpoint restoration",
-      "post-load movement"
-    ],
-    "unverified_in_current_build": [
-      "complete stair approach/ascent in the uninterrupted route",
-      "physical pause, frozen movement and resume"
+      "dining entry and shoulder aiming",
+      "enemy defeat and finite-reserve reload",
+      "dining checkpoint save and movement away",
+      "checkpoint restoration including exact reserve ammunition",
+      "post-load movement and stair ascent",
+      "pause, frozen movement and resume",
+      "clean process exit"
     ]
+  },
+  "gameplay_video": {
+    "evidence": "physical-005/gameplay.mp4",
+    "duration_seconds": 45.344,
+    "width": 1280,
+    "height": 720,
+    "average_capture_fps": 8.005,
+    "frame_count": 363,
+    "sha256": "2cb8989677c0668aa67fd71c38ec21319bceba0206142b1d95e84d6402399c31",
+    "decode_evidence": "physical-005/video-decode.log"
+  },
+  "ordinary_performance": {
+    "startup_seconds": 2.812,
+    "average_fps": 40.615,
+    "p95_frame_time_ms": 33.061,
+    "p99_frame_time_ms": 34.312,
+    "worst_frame_time_ms": 34.715,
+    "peak_working_set_bytes": 1323122688,
+    "recording_active": false,
+    "scope": "0.2-second read-only telemetry samples during the physical route after scene stabilization; not a complete per-frame capture"
   },
   "external_execution": {
     "implementation": {
@@ -49,23 +73,42 @@
       "commit_blocker": "linked-worktree index.lock and approval-request failure",
       "evidence": "codex-stdout.jsonl"
     },
-    "independent_review": {
+    "independent_progression_review": {
       "runtime": "Google Antigravity",
       "model": "gemini-4-hydrogen-high",
       "provider_request_id": "e2adc549-4fc5-4c0c-903e-dcec634f9310",
       "duration_seconds": 200.297,
       "verdict": "pass",
-      "findings": [],
       "evidence": "gemini-review.json"
+    },
+    "ammunition_review": {
+      "initial": {
+        "runtime": "OpenCode",
+        "provider": "OpenCode Zen",
+        "model": "opencode/hy4-flash-free",
+        "invocation_id": "UNITY-AMMO-REVIEW-001-32a92f538a49",
+        "duration_seconds": 137.968,
+        "verdict": "not_approved_as_is",
+        "findings_resolved": ["reloadable v1 migration", "ammo-box reserve banking", "computed physical transfer", "explicit reserve HUD"],
+        "evidence": "flash-review.jsonl"
+      },
+      "refinement": {
+        "runtime": "OpenCode",
+        "provider": "OpenCode Zen",
+        "model": "opencode/hy4-flash-free",
+        "invocation_id": "UNITY-AMMO-REVIEW-002-f6ceca951eda",
+        "duration_seconds": 105.844,
+        "source_verdict": "all four prior findings resolved",
+        "artifact_verdict": "resolved by fresh 32-test and two 24-assertion runs",
+        "evidence": "flash-rereview.jsonl"
+      }
     }
   },
-  "blocker": {
+  "previous_blocker": {
     "type": "foreground_system_dialog",
     "title": "Your battery is running low.",
     "process": "PickerHost.exe",
-    "process_id_observed": 44236,
-    "window_handle_observed": 34212094,
-    "effect": "Repeatedly prevented game focus; first run stopped after 19 passing outcomes and later attempts before assertions.",
-    "policy": "The unrelated system process was not killed or manipulated."
+    "status": "resolved",
+    "resolution": "The system dialog cleared; explicit foreground recovery remained in the harness and both final routes completed without focus errors."
   }
 }

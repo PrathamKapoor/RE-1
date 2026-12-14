@@ -1,0 +1,50 @@
+ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (Rev3, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from 'C:\Pratham\RE-1\agent-bootstrap\.runtime\unity\progression-physical-005\video-frames\%06d.jpg':
+  Duration: 00:00:45.34, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 8.01 fps, 8.01 tbr, 8.01 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (mjpeg (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[swscaler @ 0000021761674fc0] deprecated pixel format used, make sure you did set range correctly
+[libx264 @ 0000021757125440] using SAR=1/1
+[libx264 @ 0000021757125440] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0000021757125440] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0000021757125440] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=30 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'C:\Pratham\RE-1\agent-bootstrap\.runtime\unity\progression-physical-005\gameplay.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(pc, bt470bg/unknown/unknown, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 30 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=   45 fps=0.0 q=29.0 size=     256KiB time=00:00:01.43 bitrate=1463.4kbits/s dup=71 drop=0 speed=2.78x elapsed=0:00:00.51    frame=  124 fps=119 q=29.0 size=     512KiB time=00:00:04.06 bitrate=1031.5kbits/s dup=129 drop=0 speed=3.91x elapsed=0:00:01.03    frame=  212 fps=136 q=29.0 size=    1024KiB time=00:00:07.00 bitrate=1198.4kbits/s dup=192 drop=0 speed=4.51x elapsed=0:00:01.55    frame=  279 fps=135 q=29.0 size=    1536KiB time=00:00:09.23 bitrate=1362.8kbits/s dup=242 drop=0 speed=4.47x elapsed=0:00:02.06    frame=  399 fps=155 q=29.0 size=    1792KiB time=00:00:13.23 bitrate=1109.4kbits/s dup=330 drop=0 speed=5.14x elapsed=0:00:02.57    frame=  463 fps=150 q=29.0 size=    2304KiB time=00:00:15.36 bitrate=1228.3kbits/s dup=376 drop=0 speed=4.97x elapsed=0:00:03.09    frame=  548 fps=151 q=29.0 size=    2816KiB time=00:00:18.20 bitrate=1267.5kbits/s dup=440 drop=0 speed=5.03x elapsed=0:00:03.61    frame=  621 fps=150 q=29.0 size=    3328KiB time=00:00:20.63 bitrate=1321.3kbits/s dup=492 drop=0 speed=   5x elapsed=0:00:04.12    frame=  686 fps=148 q=29.0 size=    3584KiB time=00:00:22.80 bitrate=1287.7kbits/s dup=541 drop=0 speed=4.91x elapsed=0:00:04.64    frame=  776 fps=151 q=29.0 size=    3840KiB time=00:00:25.80 bitrate=1219.3kbits/s dup=607 drop=0 speed=   5x elapsed=0:00:05.15    frame=  872 fps=154 q=29.0 size=    4352KiB time=00:00:29.00 bitrate=1229.4kbits/s dup=676 drop=0 speed=5.11x elapsed=0:00:05.67    frame=  962 fps=156 q=29.0 size=    4608KiB time=00:00:32.00 bitrate=1179.7kbits/s dup=742 drop=0 speed=5.18x elapsed=0:00:06.18    frame= 1029 fps=153 q=29.0 size=    5120KiB time=00:00:34.23 bitrate=1225.2kbits/s dup=791 drop=0 speed= 5.1x elapsed=0:00:06.71    frame= 1093 fps=151 q=29.0 size=    5632KiB time=00:00:36.36 bitrate=1268.7kbits/s dup=838 drop=0 speed=5.03x elapsed=0:00:07.22    frame= 1149 fps=148 q=29.0 size=    6144KiB time=00:00:38.23 bitrate=1316.4kbits/s dup=879 drop=0 speed=4.94x elapsed=0:00:07.73    frame= 1213 fps=147 q=29.0 size=    6656KiB time=00:00:40.36 bitrate=1350.8kbits/s dup=926 drop=0 speed=4.89x elapsed=0:00:08.24    frame= 1285 fps=146 q=29.0 size=    7168KiB time=00:00:42.76 bitrate=1373.0kbits/s dup=981 drop=0 speed=4.87x elapsed=0:00:08.77    [mp4 @ 000002175718e940] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000217570ca280] video:7310KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.230879%
+frame= 1360 fps=152 q=-1.0 Lsize=    7327KiB time=00:00:45.26 bitrate=1325.9kbits/s dup=997 drop=0 speed=5.06x elapsed=0:00:08.93    
+[libx264 @ 0000021757125440] frame I:6     Avg QP:16.49  size: 63084
+[libx264 @ 0000021757125440] frame P:342   Avg QP:20.24  size: 17383
+[libx264 @ 0000021757125440] frame B:1012  Avg QP:21.01  size:  1147
+[libx264 @ 0000021757125440] consecutive B-frames:  0.7%  0.1%  0.7% 98.5%
+[libx264 @ 0000021757125440] mb I  I16..4:  8.8% 88.2%  2.9%
+[libx264 @ 0000021757125440] mb P  I16..4:  2.5% 28.7%  0.3%  P16..4: 13.6%  5.2%  3.1%  0.0%  0.0%    skip:46.6%
+[libx264 @ 0000021757125440] mb B  I16..4:  0.4%  2.9%  0.0%  B16..8:  3.1%  0.5%  0.0%  direct: 1.6%  skip:91.5%  L0:47.9% L1:49.1% BI: 3.0%
+[libx264 @ 0000021757125440] 8x8 transform intra:89.9% inter:88.2%
+[libx264 @ 0000021757125440] coded y,uvDC,uvAC intra: 57.4% 37.6% 7.9% inter: 3.2% 3.7% 0.5%
+[libx264 @ 0000021757125440] i16 v,h,dc,p: 33% 51% 12%  3%
+[libx264 @ 0000021757125440] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 30% 26% 36%  1%  1%  1%  2%  1%  2%
+[libx264 @ 0000021757125440] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 32% 36% 12%  2%  3%  3%  4%  3%  3%
+[libx264 @ 0000021757125440] i8c dc,h,v,p: 51% 26% 21%  2%
+[libx264 @ 0000021757125440] Weighted P-Frames: Y:3.5% UV:2.9%
+[libx264 @ 0000021757125440] ref P L0: 69.7% 30.3%
+[libx264 @ 0000021757125440] ref B L0: 82.6% 17.4%
+[libx264 @ 0000021757125440] ref B L1: 90.0% 10.0%
+[libx264 @ 0000021757125440] kb/s:1320.81

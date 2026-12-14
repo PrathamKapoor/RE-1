@@ -12,7 +12,7 @@ From `agent-bootstrap` after building:
 & "build\Unity-WindowsARM64\BlackwoodHouse.exe"
 ```
 
-Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **RMB** shoulder aim, **LMB** fire, **R** reload, **E** interact/use, **Tab/I** inventory, **F5** save, **F9** load, **Esc** pause/resume. One dining-room enemy, hitscan combat, timed reloads, a six-slot inventory, a hall-fuse/relay/dining-door progression gate and isolated save/load are implemented. Additional puzzles, the main menu and the broader campaign remain incomplete.
+Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **RMB** shoulder aim, **LMB** fire, **R** reload, **E** interact/use, **Tab/I** inventory, **F5** save, **F9** load, **Esc** pause/resume. One dining-room enemy, hitscan combat, timed reloads, a six-slot inventory, a hall-fuse/relay/dining-door progression gate and isolated save/load are implemented. Ammo boxes bank up to 255 reserve rounds; standard reload transfers available reserve into the magazine. Save schema v2 persists reserve ammunition, and valid v1 saves migrate with the standard 16-round reserve. Additional puzzles, the main menu and the broader campaign remain incomplete.
 
 ## Restore local asset payloads
 
