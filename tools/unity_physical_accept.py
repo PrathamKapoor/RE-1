@@ -4,9 +4,11 @@ import ctypes
 from ctypes import wintypes
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
+import threading
 import time
 
 from PIL import ImageGrab
@@ -21,6 +23,11 @@ def position(snapshot):
 
 def angle_delta(before, after):
     return (after - before + 180.0) % 360.0 - 180.0
+
+
+def percentile(values, quantile):
+    ordered = sorted(values)
+    return ordered[max(0, math.ceil(len(ordered) * quantile) - 1)]
 
 
 def check(report, name, before, after, predicate, details):
@@ -108,6 +115,10 @@ def main():
     process = None
     hwnd = None
     held = set()
+    process_started = None
+    sample_thread = None
+    stop_sampling = threading.Event()
+    frame_times = []
 
     def find_window():
         found = []
@@ -158,7 +169,7 @@ def main():
         report["screenshots"].append({"file": name, "bounds": bounds, "sha256": sha256(path)})
 
     def snapshot():
-        for _ in range(12):
+        for _ in range(150):
             try:
                 value = json.loads(telemetry.read_text(encoding="utf-8"))
                 if "playerPosition" in value and "cameraYaw" in value and "frame" in value:
@@ -199,7 +210,18 @@ def main():
         user32.mouse_event(0x0001, dx, dy, 0, 0)
         time.sleep(0.35)
 
+    def sample_frames():
+        while not stop_sampling.wait(0.2):
+            try:
+                current = snapshot()
+                fps = float(current["fps"])
+                if fps > 0:
+                    frame_times.append(1000.0 / fps)
+            except (RuntimeError, KeyError, TypeError, ValueError):
+                pass
+
     try:
+        process_started = time.monotonic()
         process = subprocess.Popen([
             str(launcher), "-blackwood-telemetry", str(telemetry),
             "-screen-width", "1280", "-screen-height", "720", "-screen-fullscreen", "0",
@@ -216,10 +238,13 @@ def main():
         report["window"] = int(hwnd)
         user32.ShowWindow(hwnd, 9)
         user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 3)
+        first = snapshot()
+        report["performance"] = {"startup_seconds": round(time.monotonic() - process_started, 3)}
         time.sleep(5)
+        sample_thread = threading.Thread(target=sample_frames, daemon=True)
+        sample_thread.start()
         hwnd = find_window() or hwnd
         report["window"] = int(hwnd)
-        first = snapshot()
         focus()
         deadline = time.monotonic() + 10
         while snapshot()["frame"] <= first["frame"] and time.monotonic() < deadline:
@@ -293,6 +318,28 @@ def main():
             except Exception as capture_error:
                 report["errors"].append(f"failure screenshot: {capture_error}")
     finally:
+        stop_sampling.set()
+        if sample_thread is not None:
+            sample_thread.join(timeout=2)
+        if frame_times:
+            mean_frame_time = sum(frame_times) / len(frame_times)
+            report["performance"].update({
+                "sample_count": len(frame_times),
+                "average_fps": round(1000.0 / mean_frame_time, 3),
+                "p95_frame_time_ms": round(percentile(frame_times, 0.95), 3),
+                "p99_frame_time_ms": round(percentile(frame_times, 0.99), 3),
+                "worst_frame_time_ms": round(max(frame_times), 3),
+                "measurement_scope": "0.2-second read-only telemetry samples during the physical route after initial scene stabilization; not a complete per-frame capture",
+            })
+        if process is not None and process.poll() is None and "performance" in report:
+            try:
+                peak = subprocess.check_output([
+                    "powershell.exe", "-NoProfile", "-Command",
+                    f"(Get-Process -Id {process.pid}).PeakWorkingSet64",
+                ], text=True, timeout=5)
+                report["performance"]["peak_working_set_bytes"] = int(peak.strip())
+            except (subprocess.SubprocessError, ValueError) as memory_error:
+                report["performance"]["memory_error"] = str(memory_error)
         for code in list(held):
             try:
                 key(code, False)

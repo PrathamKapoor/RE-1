@@ -47,7 +47,7 @@ python tools\unity_physical_accept.py --self-test --launcher build\Unity-Windows
 python tools\unity_physical_accept.py --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-001
 ```
 
-Physical acceptance hashes the exact executable, launches a fresh process, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for movement, running, camera rotation, room traversal, stair ascent and cursor release. It captures only the game client and fails on any unmet assertion.
+Physical acceptance hashes the exact executable, launches a fresh process, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for movement, running, camera rotation, room traversal, stair ascent and cursor release. It captures only the game client and fails on any unmet assertion. The report also records startup time, steady-state frame-time percentiles and peak working-set memory.
 
 ## Asset restrictions
 
