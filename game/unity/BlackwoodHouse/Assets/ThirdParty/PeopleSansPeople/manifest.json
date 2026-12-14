@@ -1,0 +1,397 @@
+{
+  "source": "https://github.com/Unity-Technologies/PeopleSansPeople",
+  "revision": "0026dedf5fe7364db4f60a5c22a91d90e1c7b2f5",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "Animations_all/Jump--InAir.anim.fbx",
+      "git_sha1": "55a2ed250d54a11f7625f2a865cfecd864e3c10e",
+      "sha256": "99806ec74b51f36a591dabbfea7d2cc10b1d9a233c3bc2088b0764f96cbc5ade",
+      "bytes": 920880
+    },
+    {
+      "path": "Animations_all/Jump--InAir.anim.fbx.meta",
+      "git_sha1": "096013c5c64c991551a62c844faa9afe698182d0",
+      "sha256": "7bceadbff6a39ec1cafc140e0b975f13748e494f4d7bc731e9b495f3d81c769f",
+      "bytes": 32230
+    },
+    {
+      "path": "Animations_all/Jump--Jump.anim.fbx",
+      "git_sha1": "73d426daa96bab50e5218606276e96b119bdaec0",
+      "sha256": "6907d099a09da582f444314a84f833059215ca68b70f3350a8c3022c82219170",
+      "bytes": 784128
+    },
+    {
+      "path": "Animations_all/Jump--Jump.anim.fbx.meta",
+      "git_sha1": "c1b5a173c0a040ee300ace2ece8c86d2a68a33ac",
+      "sha256": "62551cbb3b4f9bb052ff6afa316f0e1942e133cdb945c621c9ac2ce1b9607bdd",
+      "bytes": 32039
+    },
+    {
+      "path": "Animations_all/KeypointAnimationController.controller",
+      "git_sha1": "cca5edb33f2f975f89ff1bbe7951c4795ebd5d8e",
+      "sha256": "7eb6a1c8f0e6e6137fbfcf54e5f444705531b507ef0dea58b091ab852bfdfab6",
+      "bytes": 2048
+    },
+    {
+      "path": "Animations_all/KeypointAnimationController.controller.meta",
+      "git_sha1": "628983261de5dc3eca4f080eb60fe4aea08a6884",
+      "sha256": "2e6820c7f69284de722d77e0ca91360549dc5fa3fb2999c870dac3c2ee229757",
+      "bytes": 182
+    },
+    {
+      "path": "Animations_all/Locomotion--Run_N.anim.fbx",
+      "git_sha1": "e13c6b317d2b86b1fecb3ee230d923e6126a7ec4",
+      "sha256": "ab015b180e89496180a3e81a75160c9fe2b27095e6590d1f0125fcfa85bd787c",
+      "bytes": 605520
+    },
+    {
+      "path": "Animations_all/Locomotion--Run_N.anim.fbx.meta",
+      "git_sha1": "fd5a752d451ab1b73a51ffac6db6b8c01473c4cd",
+      "sha256": "dc46fef372986e60aac96396b65a42af8109638be7238f3033e1e02718612c62",
+      "bytes": 31639
+    },
+    {
+      "path": "Animations_all/Locomotion--Run_N_Land.anim.fbx",
+      "git_sha1": "b92e2826a85f697d7648e143192bdf8830d0cec8",
+      "sha256": "c6eb01346c8898a0256cfc27df52bba82c3b49703d19b23c2859e3e2285dcd60",
+      "bytes": 605552
+    },
+    {
+      "path": "Animations_all/Locomotion--Run_N_Land.anim.fbx.meta",
+      "git_sha1": "72aa1a60fc3876ea1bf489c3a97db5745ec31bc6",
+      "sha256": "6192f4c22d7f1839f64b7f79d63858ce2bffc4dcf661fd5177e7358e8aa199e8",
+      "bytes": 32104
+    },
+    {
+      "path": "Animations_all/Locomotion--Run_S.anim.fbx",
+      "git_sha1": "2285b8cd282e255eaedfc90e89be8cd7ccd07933",
+      "sha256": "36bf882d36113820169653cfe90835664afdf3b6c5829226f9a46c3137dc85bf",
+      "bytes": 600032
+    },
+    {
+      "path": "Animations_all/Locomotion--Run_S.anim.fbx.meta",
+      "git_sha1": "49fb0f0989bf2815b418d480855316a8762763f7",
+      "sha256": "6d514c946ddaee38d8ca3479effde18acfcf7308ebfbda2f25e56b6eb082db53",
+      "bytes": 31625
+    },
+    {
+      "path": "Animations_all/Locomotion--Walk_N.anim.fbx",
+      "git_sha1": "b85d4c1080d8ccd30db3d69ccf1f9b7ef20441d3",
+      "sha256": "d5d9574fb98cc9d44e654d47ea6af766c3955e4c477d289644f25dbfb52cda92",
+      "bytes": 652672
+    },
+    {
+      "path": "Animations_all/Locomotion--Walk_N.anim.fbx.meta",
+      "git_sha1": "29f0b95c42277dddbbae29c9d5d98e4eba1ec992",
+      "sha256": "2e0bc2397eb0fb200b6780d7108f6bd1674314e157c1bad8983fb8b129adad1c",
+      "bytes": 32150
+    },
+    {
+      "path": "Animations_all/Locomotion--Walk_N_Land.anim.fbx",
+      "git_sha1": "8a9bc157dafd50f12f9f5c68e354cf1bc22d4187",
+      "sha256": "5bf601e30e89e7601e1735a3c2ca165f370d90457e3b22ebfa366dc84ecffda5",
+      "bytes": 652800
+    },
+    {
+      "path": "Animations_all/Locomotion--Walk_N_Land.anim.fbx.meta",
+      "git_sha1": "e4617b95e63f9ba5f6ae1c068b2565b898384d85",
+      "sha256": "bda3a73e4acdc2fc177f6b024496534eeb707c8711d723b3683e1183c0ce787e",
+      "bytes": 32045
+    },
+    {
+      "path": "Animations_all/Stand--Idle.anim.fbx",
+      "git_sha1": "3008e63adb2ac452ebf33dd7980c16caa5a7e737",
+      "sha256": "22338f453bfd818ee35b6b4cf463c16f2257a7b61d4911ef9fffdbe342e36c6d",
+      "bytes": 1123312
+    },
+    {
+      "path": "Animations_all/Stand--Idle.anim.fbx.meta",
+      "git_sha1": "7bba956b47185a7a62af408dbfaab12f02ebbd8a",
+      "sha256": "ac7f5977dfd3aa2e18f60e2bac765256eef75fd7413ee151889f6f0408b82f4a",
+      "bytes": 31671
+    },
+    {
+      "path": "People/Controllers.meta",
+      "git_sha1": "3cec20f1ef51e5321ee69b90e7913cfd7ed0e976",
+      "sha256": "ba44fd53ea59edf219cec79ac2088259665ef09f1f5808f2046e7a806c0fa39d",
+      "bytes": 172
+    },
+    {
+      "path": "People/Controllers/renderpeople_master_01.controller",
+      "git_sha1": "f7c638fe68c32b7a0f19c756000da6b4b16ce4b0",
+      "sha256": "c344ea7306365bf310974c88a860401f172a540dbed113fdf9da7c52a0151ca9",
+      "bytes": 23239
+    },
+    {
+      "path": "People/Controllers/renderpeople_master_01.controller.meta",
+      "git_sha1": "dcc21defc8dcd7d607540a403b66d2f2f2f586d5",
+      "sha256": "8821470217eaaeeb85ad649d07cb2c327984affaf5c68064b06c38865569ea38",
+      "bytes": 188
+    },
+    {
+      "path": "People/Materials.meta",
+      "git_sha1": "f65509e011864783614598f0883c872c98271a3b",
+      "sha256": "3cd08eca0fb6ea6f365714672e9904d6bd40950d61bd935592af281423be6902",
+      "bytes": 172
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes1.mat",
+      "git_sha1": "6de3ad14738b4d7caebf9b756767d037c0a6a2e5",
+      "sha256": "abea93419c175471a5097993254dbf6a7d46000dea1df69a684ad5e1257c6814",
+      "bytes": 9532
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes1.mat.meta",
+      "git_sha1": "7cdee0430ed011ebd2c637777c13e21eca864086",
+      "sha256": "e6491d2d75123fdcb13b78b47db699b71ba625a4ab9c9e64cc78b5df07c2a8f7",
+      "bytes": 188
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes2.mat",
+      "git_sha1": "e34e34a253a703226dd09a6fe166cecc8f74f05c",
+      "sha256": "a3f633190fbda6d0f5f5069c4d58a2b8fa8470c2d2a72748b0ed86e307d598c7",
+      "bytes": 9531
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes2.mat.meta",
+      "git_sha1": "9279769495499763d220ec51a25ba7de4081f6a7",
+      "sha256": "b8472c758cf834e459630fa7a0eb155300a2aa76f5ae8b3aef2e0e7c6671ee6c",
+      "bytes": 188
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes3.mat",
+      "git_sha1": "82cf622f540d088229e738fde53cc4bbf1238af2",
+      "sha256": "a018e02813f91c043039ea4ee5be3862ce893af5594db325ee0e203720b56f4e",
+      "bytes": 9531
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes3.mat.meta",
+      "git_sha1": "51b14505999f8a930a77370b5354bbc04746d322",
+      "sha256": "69ad5a5b1b75f49102eda9a71c5f705ed49489fbb95598bad80838f8c5a76028",
+      "bytes": 188
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes4.mat",
+      "git_sha1": "38cfbec9035eaa93d04d9f23fba0ba014cf56ca4",
+      "sha256": "e236b2322c460aafcc7811f34fc40b1ef6aca13c4b6fb35a25c5156d0bba8d06",
+      "bytes": 9533
+    },
+    {
+      "path": "People/Materials/Unity_Character_clothes4.mat.meta",
+      "git_sha1": "c691d201e8502a2b25661bd3e1d1a5f289ab67b1",
+      "sha256": "c91e4130dfb3d5f56a9ffa97027996004d1583670a174c6b91b66dd582c80673",
+      "bytes": 188
+    },
+    {
+      "path": "People/Meshes.meta",
+      "git_sha1": "76bbdc0dd9fdfb4544d77db7bc36a46a13803ee5",
+      "sha256": "96e12a96c0e953e11a7a58e65b8c984a0e584f0b104b385afcc56b194277dec8",
+      "bytes": 172
+    },
+    {
+      "path": "People/Meshes/PSP_Person.fbx",
+      "git_sha1": "abda6dfa7beb254163ce2339a902458b995743cb",
+      "sha256": "6c0bb8965203fce7be9b0dffbd4c3532122ffc5acc206ad77da406be0226bfe8",
+      "bytes": 1268208
+    },
+    {
+      "path": "People/Meshes/PSP_Person.fbx.meta",
+      "git_sha1": "7cb07e390a8a650148b10385a67d3d2182e2f7c6",
+      "sha256": "7a879b7f9b63adc6cb4a1cc1355b63830614bd25f8d30c9fc0b1f8f46c3a84a7",
+      "bytes": 29959
+    },
+    {
+      "path": "People/Prefabs.meta",
+      "git_sha1": "56cfb36ade89889451ccff19dbb814a022717e3b",
+      "sha256": "36db678c397e790ec6c1f8f4d8b735b63f5fb7a8bf07c2bf72b1b47054bd7ba3",
+      "bytes": 172
+    },
+    {
+      "path": "People/Prefabs/PSP_Person1.prefab",
+      "git_sha1": "eba77125056b32b349c51858b23b3c4f07396444",
+      "sha256": "e670d5bd6134d77157911fc6ecfe12033439351532130d6b1f7c8c8e3dd3d7dc",
+      "bytes": 84030
+    },
+    {
+      "path": "People/Prefabs/PSP_Person1.prefab.meta",
+      "git_sha1": "ac6e70e62423ba9ed00869e99cf94f5a154a94fb",
+      "sha256": "25064d6affb61b49e3a1d14b6482f9f77017d062510c955a3f667d9a2dfbf273",
+      "bytes": 154
+    },
+    {
+      "path": "People/Prefabs/PSP_Person2.prefab",
+      "git_sha1": "519220f00d50f8823310ed81f525a57afae09c29",
+      "sha256": "ad92b89fe94c3cf4987a870b99d2a8e64f3b8ed110b533fdae34224f500013ea",
+      "bytes": 84033
+    },
+    {
+      "path": "People/Prefabs/PSP_Person2.prefab.meta",
+      "git_sha1": "582fd35de99f264c9485088b55617ff7be08a89a",
+      "sha256": "48ee2e2eef1c5129361f66cd56bbb157ac7b45e107f1950e91fc298819809c42",
+      "bytes": 154
+    },
+    {
+      "path": "People/Prefabs/PSP_Person3.prefab",
+      "git_sha1": "206bdc05daa205976eee42c00e8e3cf02b4d5006",
+      "sha256": "c4e0cccdab44f1cc18c454ec3ef56a959ecb8dcfd066cabb07897bd2eba691f0",
+      "bytes": 84024
+    },
+    {
+      "path": "People/Prefabs/PSP_Person3.prefab.meta",
+      "git_sha1": "99364cd8314155f8d213b428a8e12109d9e6d1a0",
+      "sha256": "faa050554ec7fe07caebd5efe8eeaebcae6f8be82d76f62efd66940e9fe19a8c",
+      "bytes": 154
+    },
+    {
+      "path": "People/Prefabs/PSP_Person4.prefab",
+      "git_sha1": "0a0af743c4228f8e453b1c41341c347f979ef678",
+      "sha256": "0e6e630bc1756a004cf8c37259b734bcbfb7fa8b43fdda7739abeb1e7af27e3d",
+      "bytes": 84028
+    },
+    {
+      "path": "People/Prefabs/PSP_Person4.prefab.meta",
+      "git_sha1": "cfd4d610254feb104590fd99eb79fa87847b97f2",
+      "sha256": "a424a2a0d2da164806c765952bc142f73fbd0fd7da9046f8fb99195f0011528c",
+      "bytes": 154
+    },
+    {
+      "path": "People/texture_albedos.meta",
+      "git_sha1": "c83f52804b1bdd0c67d6d7c1c6677dcb2965a3f4",
+      "sha256": "b48e257b8f9c4e80b5f8165461f6b77f972f7abe82d9141d180f2d4703299f99",
+      "bytes": 172
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color1.png",
+      "git_sha1": "a82d90cbca8edbd7881c0faf711f2486fd9057a8",
+      "sha256": "fc129afd6756c01386629565e7a3df4b5cb99fe17d1eb3fb43a9c557485fb8aa",
+      "bytes": 4943504
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color1.png.meta",
+      "git_sha1": "001c62283fc25d68c3c51722835e35cd4237f502",
+      "sha256": "def580136f03a8e05a9ad1186cc8148a706a848a8219d9ce969a4c9db04290f7",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color2.png",
+      "git_sha1": "2c19fa393d299b4206a95928437411b0124dab50",
+      "sha256": "ebedfc5cd158357810e7116594dbada66269008ade249840089a1ff291322ab3",
+      "bytes": 4440454
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color2.png.meta",
+      "git_sha1": "e35b34ecbd336f75d6d45b1e43edef40ecfc0dd9",
+      "sha256": "9974c702896ae13c9900a9b3be89fd22ccffc09315a8d7b39ae8a03aa9b5e1b8",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color3.png",
+      "git_sha1": "2299336043c81082ce5af6dea097dee015efa0da",
+      "sha256": "247cc19ec70ce745c5c502e7b37e940fc99b9881916ee3d44b91dba58b1fa1d0",
+      "bytes": 4878543
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color3.png.meta",
+      "git_sha1": "a21e8ad372cbc9fcf96e056106f65ea3c9fbb79c",
+      "sha256": "48b723d15f03e7beaa093509c582bbed847a6aff4b0dcae920c8d0d7bfa6edce",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color4.png",
+      "git_sha1": "d4e8f38567a74c9c68723be19e2314124b5e2db1",
+      "sha256": "42a90e03dab20011b638df8fb9fe94f3cef218446063b83d6ccc49b48db4bc1c",
+      "bytes": 3468436
+    },
+    {
+      "path": "People/texture_albedos/PSPManV2_Color4.png.meta",
+      "git_sha1": "4c76796ffc6ce0a27c24c731f38926373dc866be",
+      "sha256": "1597a4ffc2884fb7120a9e06fb25cb3b7a07606ef72e043da3316f859875fc99",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_masks.meta",
+      "git_sha1": "ea270a2a8bb31d03e67c148d0b7c50d49a2694a9",
+      "sha256": "333a7a935ed8eae5ac3aed7595431bb77338139d4f67c1fcfc26523e909ad85f",
+      "bytes": 172
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask1.tga",
+      "git_sha1": "f03689f35fc535009fc09d3960849db16c2c9b1f",
+      "sha256": "9e30305eaaaaf04b9d2770a63c58d88b52edf464e2b8bb9debbbc682ae2b4498",
+      "bytes": 16777260
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask1.tga.meta",
+      "git_sha1": "8b2740b800ae45b9daaeb85a32a2fc099e0af620",
+      "sha256": "45f21f611483f27f0a319aa99dd41f9249db7542d2d3b84b8e773c5f05f0d25e",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask2.tga",
+      "git_sha1": "8554785f1ff1135cf6e858ad810236bd0d40ae06",
+      "sha256": "f5ed2a2787ffcea516c86233596cce79978429199469db68e52330b8492fe4e5",
+      "bytes": 16777260
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask2.tga.meta",
+      "git_sha1": "1e3f9091408b47608d33d0e37ea5b1c8d69cd262",
+      "sha256": "259f31a80df72d467817ea55f4bffde78962237c59c1b595d35f8dbc24d778d9",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask3.tga",
+      "git_sha1": "cf94672d632f478ca62c3c36ac982f8cf3ea70f8",
+      "sha256": "b3374960e3e21b73af542b4af652eda42f6dadac59cad79c68d8a5c852a51b1c",
+      "bytes": 16777260
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask3.tga.meta",
+      "git_sha1": "de168085bd421f8ba528b17b9be5ffbc92a15e4b",
+      "sha256": "1628a3bc78278bf57b9e5038b70e34f90dc2d974a51611c688588d5ac7603106",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask4.tga",
+      "git_sha1": "5c9b41051a0beceb7e16dab0b9d752d2c25eb0a6",
+      "sha256": "b9336bca12b7e742188677576fac00a257a3babd63cc9b13b553937e30025b5c",
+      "bytes": 16777260
+    },
+    {
+      "path": "People/texture_masks/PSPManV2_PSPMask4.tga.meta",
+      "git_sha1": "e28097336972da02838a07e637c6d6530854ca2d",
+      "sha256": "4568a234d4ac452b08639417f530f66625f428635a63fba3803a6db5ff78422f",
+      "bytes": 2116
+    },
+    {
+      "path": "People/texture_normals.meta",
+      "git_sha1": "faded47417c230ac5a3260781316b8c033fdd11f",
+      "sha256": "d31d622472d233e8936ce7e79b4143d1d6eaaf08da83f9e12a8915c03d10c3f7",
+      "bytes": 172
+    },
+    {
+      "path": "People/texture_normals/PSPManV2_normal 1.png",
+      "git_sha1": "fa36915c959314473859444279149ad0959b2665",
+      "sha256": "8735b5f8aa97439051bdb901984b19d17fd2c66d587d02caae2d11360a488509",
+      "bytes": 2814677
+    },
+    {
+      "path": "People/texture_normals/PSPManV2_normal 1.png.meta",
+      "git_sha1": "3abf347a21dad12cd374dc8889814b7a02d70f79",
+      "sha256": "c33465fafb7e3e582e6cc6d0bc460eb69533ebc02f8aa11b8c69f317b9113ca3",
+      "bytes": 2447
+    },
+    {
+      "path": "People/texture_normals/PSPManV2_normal 2.png",
+      "git_sha1": "7139ccbac449d9a57ff726677cb00f411f7cee3b",
+      "sha256": "feaf8ee3a1427278f1af67e144d35cf94f7942bcf3ebf90173b1d36f58b90d94",
+      "bytes": 3344750
+    },
+    {
+      "path": "People/texture_normals/PSPManV2_normal 2.png.meta",
+      "git_sha1": "d0305f0095bb073c84bca9873a45e01f4a541a34",
+      "sha256": "13cd037a6db01cbf1c4f9ea187ceb3fd8f9bcb7258184fe5d686a16b9f9c933a",
+      "bytes": 2447
+    }
+  ]
+}
