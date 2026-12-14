@@ -21,11 +21,24 @@ namespace BlackwoodHouse
             public bool grounded;
             public bool cursorLocked;
             public string room;
+            public bool aiming;
+            public float aimWeight;
+            public float cameraFov;
+            public int ammo;
+            public int shots;
+            public bool reloading;
+            public int health;
+            public bool playerDead;
+            public int enemyHealth;
+            public string enemyState;
+            public Vector3 enemyPosition;
         }
 
         private CharacterController controller;
         private Animator animator;
         private ThirdPersonCameraRig cameraRig;
+        private PlayerCombat combat;
+        private EnemyController enemy;
         private string path;
         private float nextWrite;
 
@@ -33,6 +46,7 @@ namespace BlackwoodHouse
         {
             controller = GetComponent<CharacterController>();
             animator = GetComponentInChildren<Animator>();
+            combat = GetComponent<PlayerCombat>();
             string[] args = Environment.GetCommandLineArgs();
             for (int i = 0; i < args.Length - 1; i++)
             {
@@ -54,6 +68,8 @@ namespace BlackwoodHouse
             nextWrite = Time.unscaledTime + 0.2f;
             if (cameraRig == null)
                 cameraRig = FindAnyObjectByType<ThirdPersonCameraRig>();
+            if (enemy == null)
+                enemy = FindAnyObjectByType<EnemyController>();
             Vector3 position = transform.position;
             string room = position.x > 6.05f ? "dining" : position.z > 7.05f && Mathf.Abs(position.x) < 1.6f ? "corridor" : "hall";
             var snapshot = new Snapshot
@@ -70,6 +86,17 @@ namespace BlackwoodHouse
                 grounded = controller != null && controller.isGrounded,
                 cursorLocked = Cursor.lockState == CursorLockMode.Locked,
                 room = room,
+                aiming = combat != null && combat.Aiming,
+                aimWeight = cameraRig != null ? cameraRig.AimWeight : 0f,
+                cameraFov = cameraRig != null ? cameraRig.GetComponent<Camera>().fieldOfView : 0f,
+                ammo = combat != null ? combat.Weapon.Ammo : 0,
+                shots = combat != null ? combat.Weapon.Shots : 0,
+                reloading = combat != null && combat.Weapon.IsReloading,
+                health = combat != null ? combat.Vitality.Health : 0,
+                playerDead = combat != null && combat.Vitality.IsDead,
+                enemyHealth = enemy != null ? enemy.Vitality.Health : 0,
+                enemyState = enemy != null ? enemy.CurrentState : "absent",
+                enemyPosition = enemy != null ? enemy.transform.position : Vector3.zero,
             };
             string temporary = path + ".tmp";
             File.WriteAllText(temporary, JsonUtility.ToJson(snapshot));
