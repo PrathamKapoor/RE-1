@@ -5,14 +5,15 @@ namespace BlackwoodHouse
 {
     public sealed class PlayerCombat : MonoBehaviour
     {
-        public WeaponState Weapon { get; private set; } = new WeaponState(8);
-        public DamageableState Vitality { get; private set; } = new DamageableState(100);
+        public WeaponState Weapon { get; private set; } = new WeaponState();
+        public DamageableState Vitality { get; private set; } = new DamageableState(InventoryState.MaximumHealth);
         public bool Aiming { get; private set; }
         public float LastFireTime { get; private set; } = float.NegativeInfinity;
         public Transform Muzzle;
         public Camera GameplayCamera;
 
         private ThirdPersonMotor motor;
+        private ProgressionController progression;
         private LineRenderer tracer;
         private Light muzzleFlash;
         private float tracerUntil;
@@ -21,6 +22,7 @@ namespace BlackwoodHouse
         private void Awake()
         {
             motor = GetComponent<ThirdPersonMotor>();
+            progression = GetComponent<ProgressionController>();
             var tracerObject = new GameObject("ShotTracer");
             tracerObject.transform.SetParent(transform, false);
             tracer = tracerObject.AddComponent<LineRenderer>();
@@ -47,6 +49,11 @@ namespace BlackwoodHouse
 
         private void Update()
         {
+            if (progression != null && progression.BlocksGameplay)
+            {
+                Aiming = false;
+                return;
+            }
             Weapon.CompleteReload(Time.time);
             tracer.enabled = Time.time < tracerUntil;
             muzzleFlash.enabled = Time.time < flashUntil;
@@ -65,7 +72,8 @@ namespace BlackwoodHouse
 
         public bool Fire()
         {
-            if (GameplayCamera == null || !Weapon.TryFire(Time.time))
+            if (Vitality.IsDead || (progression != null && progression.BlocksGameplay)
+                || GameplayCamera == null || !Weapon.TryFire(Time.time))
                 return false;
             LastFireTime = Time.time;
             Ray ray = GameplayCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
@@ -89,7 +97,7 @@ namespace BlackwoodHouse
 
         public void TakeDamage(int amount)
         {
-            if (!Vitality.ApplyDamage(amount, Time.time))
+            if ((progression != null && progression.BlocksGameplay) || !Vitality.ApplyDamage(amount, Time.time))
                 return;
             if (Vitality.IsDead)
             {
@@ -97,6 +105,29 @@ namespace BlackwoodHouse
                 if (motor != null)
                     motor.enabled = false;
             }
+        }
+
+        internal void RestoreHealth(int health)
+        {
+            Vitality = new DamageableState(InventoryState.MaximumHealth);
+            Vitality.ApplyDamage(InventoryState.MaximumHealth - health, float.NegativeInfinity);
+            if (motor != null)
+                motor.enabled = !Vitality.IsDead;
+        }
+
+        internal void RestoreFromSave(int health, int ammo, int shots)
+        {
+            bool revived = Vitality.IsDead && health > 0;
+            RestoreHealth(health);
+            if (revived && motor != null)
+                motor.ResetRevivedModel();
+            Weapon = new WeaponState(ammo, shots);
+            Aiming = false;
+            LastFireTime = float.NegativeInfinity;
+            tracerUntil = 0f;
+            flashUntil = 0f;
+            tracer.enabled = false;
+            muzzleFlash.enabled = false;
         }
     }
 }

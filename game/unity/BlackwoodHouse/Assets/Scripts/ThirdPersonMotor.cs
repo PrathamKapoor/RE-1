@@ -14,7 +14,10 @@ namespace BlackwoodHouse
 
         private CharacterController controller;
         private PlayerCombat combat;
+        private ProgressionController progression;
         private float verticalVelocity;
+        private Vector3 modelRestPosition;
+        private Quaternion modelRestRotation;
 
         public Vector3 Velocity { get; private set; }
 
@@ -28,6 +31,12 @@ namespace BlackwoodHouse
         {
             controller = GetComponent<CharacterController>();
             combat = GetComponent<PlayerCombat>();
+            progression = GetComponent<ProgressionController>();
+            if (animator != null)
+            {
+                modelRestPosition = animator.transform.localPosition;
+                modelRestRotation = animator.transform.localRotation;
+            }
         }
 
         private void Start()
@@ -38,10 +47,10 @@ namespace BlackwoodHouse
 
         private void Update()
         {
-            if (Keyboard.current == null)
+            if (Keyboard.current == null || (progression != null && progression.BlocksGameplay))
                 return;
 
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (progression == null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
@@ -92,6 +101,34 @@ namespace BlackwoodHouse
                     ? Mathf.Clamp01(actualHorizontalSpeed / targetHorizontalSpeed) * (running ? 2f : 1f)
                     : 0f;
                 animator.SetFloat("Speed", locomotion, 0.12f, Time.deltaTime);
+            }
+        }
+
+        internal void RestorePose(Vector3 position, float yaw)
+        {
+            controller.enabled = false;
+            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            verticalVelocity = 0f;
+            Velocity = Vector3.zero;
+            if (animator != null)
+                animator.SetFloat("Speed", 0f);
+            controller.enabled = true;
+        }
+
+        internal void ResetRevivedModel()
+        {
+            if (animator == null)
+                return;
+            animator.transform.SetLocalPositionAndRotation(modelRestPosition, modelRestRotation);
+            animator.enabled = true;
+            animator.Rebind();
+            // The death pose keeps its blend progress for the lifetime of the overlay.
+            var overlay = animator.GetComponent<CharacterCombatAnimator>();
+            if (overlay != null)
+            {
+                overlay.enabled = false;
+                Destroy(overlay);
+                animator.gameObject.AddComponent<CharacterCombatAnimator>();
             }
         }
 

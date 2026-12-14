@@ -53,6 +53,7 @@ namespace BlackwoodHouse.Editor
             GameObject player = BuildPlayer();
             BuildCamera(player.transform);
             BuildEnemyEncounter();
+            BuildProgression(player);
 
             EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

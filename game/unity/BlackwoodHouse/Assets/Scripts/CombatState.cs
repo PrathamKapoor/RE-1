@@ -6,6 +6,7 @@ namespace BlackwoodHouse
     [Serializable]
     public sealed class WeaponState
     {
+        public const int Capacity = 8;
         private readonly int capacity;
         private readonly float shotInterval;
         private readonly float reloadDuration;
@@ -17,14 +18,24 @@ namespace BlackwoodHouse
         public bool IsReloading { get; private set; }
         public float ReloadCompleteTime => reloadCompleteTime;
 
+        public WeaponState() : this(Capacity, Capacity, 0, 0.21f, 1.2f) { }
+        public WeaponState(int ammo, int shots) : this(Capacity, ammo, shots, 0.21f, 1.2f) { }
         public WeaponState(int capacity, float shotInterval = 0.21f, float reloadDuration = 1.2f)
+            : this(capacity, capacity, 0, shotInterval, reloadDuration) { }
+
+        private WeaponState(int capacity, int ammo, int shots, float shotInterval, float reloadDuration)
         {
             if (capacity < 0)
                 throw new ArgumentOutOfRangeException(nameof(capacity));
+            if (ammo < 0 || ammo > capacity)
+                throw new ArgumentOutOfRangeException(nameof(ammo));
+            if (shots < 0)
+                throw new ArgumentOutOfRangeException(nameof(shots));
             this.capacity = capacity;
             this.shotInterval = shotInterval;
             this.reloadDuration = reloadDuration;
-            Ammo = capacity;
+            Ammo = ammo;
+            Shots = shots;
         }
 
         public bool TryFire(float now)
@@ -32,7 +43,8 @@ namespace BlackwoodHouse
             if (IsReloading || Ammo == 0 || now < NextFireTime)
                 return false;
             Ammo--;
-            Shots++;
+            if (Shots < int.MaxValue)
+                Shots++;
             NextFireTime = now + shotInterval;
             return true;
         }
@@ -50,10 +62,15 @@ namespace BlackwoodHouse
         {
             if (!IsReloading || now < reloadCompleteTime)
                 return false;
-            Ammo = capacity;
-            IsReloading = false;
+            Refill();
             NextFireTime = now + shotInterval;
             return true;
+        }
+
+        internal void Refill()
+        {
+            Ammo = capacity;
+            IsReloading = false;
         }
     }
 
