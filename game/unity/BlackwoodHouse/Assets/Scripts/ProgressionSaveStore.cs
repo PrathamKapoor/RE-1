@@ -38,29 +38,32 @@ namespace BlackwoodHouse
         public FuseProgression Progression { get; }
         public int Health { get; }
         public int Ammo { get; }
+        public int ReserveAmmo { get; }
         public int Shots { get; }
         public int Generation { get; }
 
-        public ProgressionSave(PlayerPose pose, FuseProgression progression, int health, int ammo, int shots, int generation = 0)
+        public ProgressionSave(PlayerPose pose, FuseProgression progression, int health, int ammo, int shots,
+            int generation = 0, int reserveAmmo = 0)
         {
             Pose = pose;
             Progression = progression;
             Health = health;
             Ammo = ammo;
+            ReserveAmmo = reserveAmmo;
             Shots = shots;
             Generation = generation;
         }
 
         internal bool IsValid => Progression != null && Progression.IsConsistent && Pose.IsValid(Progression.DiningDoorUnlocked)
             && Health >= 0 && Health <= InventoryState.MaximumHealth
-            && Ammo >= 0 && Ammo <= WeaponState.Capacity && Shots >= 0;
+            && Ammo >= 0 && Ammo <= WeaponState.Capacity && ReserveAmmo >= 0 && ReserveAmmo <= WeaponState.MaxReserve && Shots >= 0;
     }
 
     public sealed class ProgressionSaveStore
     {
         private const int Magic = 0x31574842; // BHW1
-        private const int Version = 1;
-        private const int PayloadSize = 44;
+        private const int Version = 2;
+        private const int PayloadSize = 45;
         private const int FileSize = PayloadSize + 32;
         public string FilePath { get; }
 
@@ -163,6 +166,7 @@ namespace BlackwoodHouse
                 writer.Write(save.Pose.RoomCode);
                 writer.Write((byte)save.Health);
                 writer.Write((byte)save.Ammo);
+                writer.Write((byte)save.ReserveAmmo);
                 writer.Write(save.Progression.Powered);
                 writer.Write(save.Shots);
                 InventoryState inventory = save.Progression.Inventory;
@@ -177,18 +181,24 @@ namespace BlackwoodHouse
 
         private static ProgressionSave Decode(byte[] bytes)
         {
-            if (bytes.Length != FileSize)
+            const int legacyPayloadSize = 44;
+            if (bytes.Length != FileSize && bytes.Length != legacyPayloadSize + 32)
                 return null;
+            int payloadSize = bytes.Length - 32;
             using (var sha = SHA256.Create())
             {
-                byte[] hash = sha.ComputeHash(bytes, 0, PayloadSize);
+                byte[] hash = sha.ComputeHash(bytes, 0, payloadSize);
                 for (int i = 0; i < hash.Length; i++)
-                    if (bytes[PayloadSize + i] != hash[i])
+                    if (bytes[payloadSize + i] != hash[i])
                         return null;
             }
             using (var reader = new BinaryReader(new MemoryStream(bytes)))
             {
-                if (reader.ReadInt32() != Magic || reader.ReadInt32() != Version)
+                if (reader.ReadInt32() != Magic)
+                    return null;
+                int version = reader.ReadInt32();
+                if ((version == 1 && payloadSize != legacyPayloadSize) || (version == Version && payloadSize != PayloadSize)
+                    || (version != 1 && version != Version))
                     return null;
                 int generation = reader.ReadInt32();
                 var pose = new PlayerPose(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
@@ -196,6 +206,7 @@ namespace BlackwoodHouse
                     return null;
                 int health = reader.ReadByte();
                 int ammo = reader.ReadByte();
+                int reserveAmmo = version >= 2 ? reader.ReadByte() : WeaponState.DefaultReserve;
                 byte powered = reader.ReadByte();
                 int shots = reader.ReadInt32();
                 int collected = reader.ReadByte();
@@ -204,7 +215,7 @@ namespace BlackwoodHouse
                 for (int i = 0; i < items.Length; i++)
                     items[i] = (PickupId)reader.ReadByte();
                 var progression = FuseProgression.Restore(InventoryState.Restore(items, collected, selected), powered == 1);
-                var save = new ProgressionSave(pose, progression, health, ammo, shots, generation);
+                var save = new ProgressionSave(pose, progression, health, ammo, shots, generation, reserveAmmo);
                 return powered <= 1 && save.IsValid ? save : null;
             }
         }

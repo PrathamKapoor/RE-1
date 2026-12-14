@@ -7,6 +7,8 @@ namespace BlackwoodHouse
     public sealed class WeaponState
     {
         public const int Capacity = 8;
+        public const int DefaultReserve = 16;
+        public const int MaxReserve = 255;
         private readonly int capacity;
         private readonly float shotInterval;
         private readonly float reloadDuration;
@@ -14,16 +16,19 @@ namespace BlackwoodHouse
 
         public int Ammo { get; private set; }
         public int Shots { get; private set; }
+        public int ReserveAmmo { get; private set; }
         public float NextFireTime { get; private set; }
         public bool IsReloading { get; private set; }
         public float ReloadCompleteTime => reloadCompleteTime;
 
-        public WeaponState() : this(Capacity, Capacity, 0, 0.21f, 1.2f) { }
-        public WeaponState(int ammo, int shots) : this(Capacity, ammo, shots, 0.21f, 1.2f) { }
+        public WeaponState() : this(Capacity, Capacity, 0, DefaultReserve, 0.21f, 1.2f) { }
+        public WeaponState(int ammo, int shots) : this(Capacity, ammo, shots, DefaultReserve, 0.21f, 1.2f) { }
+        public WeaponState(int ammo, int shots, int reserveAmmo)
+            : this(Capacity, ammo, shots, reserveAmmo, 0.21f, 1.2f) { }
         public WeaponState(int capacity, float shotInterval = 0.21f, float reloadDuration = 1.2f)
-            : this(capacity, capacity, 0, shotInterval, reloadDuration) { }
+            : this(capacity, capacity, 0, Math.Min(MaxReserve, capacity * 2), shotInterval, reloadDuration) { }
 
-        private WeaponState(int capacity, int ammo, int shots, float shotInterval, float reloadDuration)
+        private WeaponState(int capacity, int ammo, int shots, int reserveAmmo, float shotInterval, float reloadDuration)
         {
             if (capacity < 0)
                 throw new ArgumentOutOfRangeException(nameof(capacity));
@@ -31,11 +36,14 @@ namespace BlackwoodHouse
                 throw new ArgumentOutOfRangeException(nameof(ammo));
             if (shots < 0)
                 throw new ArgumentOutOfRangeException(nameof(shots));
+            if (reserveAmmo < 0 || reserveAmmo > MaxReserve)
+                throw new ArgumentOutOfRangeException(nameof(reserveAmmo));
             this.capacity = capacity;
             this.shotInterval = shotInterval;
             this.reloadDuration = reloadDuration;
             Ammo = ammo;
             Shots = shots;
+            ReserveAmmo = reserveAmmo;
         }
 
         public bool TryFire(float now)
@@ -51,7 +59,7 @@ namespace BlackwoodHouse
 
         public bool StartReload(float now)
         {
-            if (IsReloading || Ammo == capacity)
+            if (IsReloading || Ammo == capacity || ReserveAmmo == 0)
                 return false;
             IsReloading = true;
             reloadCompleteTime = now + reloadDuration;
@@ -62,15 +70,21 @@ namespace BlackwoodHouse
         {
             if (!IsReloading || now < reloadCompleteTime)
                 return false;
-            Refill();
+            int transferred = Math.Min(capacity - Ammo, ReserveAmmo);
+            Ammo += transferred;
+            ReserveAmmo -= transferred;
+            IsReloading = false;
             NextFireTime = now + shotInterval;
             return true;
         }
 
-        internal void Refill()
+        public int AddReserve(int rounds)
         {
-            Ammo = capacity;
-            IsReloading = false;
+            if (rounds <= 0)
+                throw new ArgumentOutOfRangeException(nameof(rounds));
+            int added = Math.Min(rounds, MaxReserve - ReserveAmmo);
+            ReserveAmmo += added;
+            return added;
         }
     }
 

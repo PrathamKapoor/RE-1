@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Security.Cryptography;
 using NUnit.Framework;
 
 namespace BlackwoodHouse.Tests
@@ -57,16 +58,37 @@ namespace BlackwoodHouse.Tests
         }
 
         [Test]
-        public void SelectedAmmunitionIsKeptWhenMagazineIsFull()
+        public void SelectedAmmunitionCanBeBankedWithAFullMagazine()
         {
             var inventory = new InventoryState();
             inventory.TryCollect(PickupId.HallAmmo);
             inventory.Select(0);
-            Assert.That(inventory.TryUseAmmunition(8), Is.False);
-            Assert.That(inventory.TryUseAmmunition(2), Is.True);
+            Assert.That(inventory.TryUseAmmunition(), Is.True);
             Assert.That(inventory.Count, Is.Zero);
             Assert.That(inventory.SelectedSlot, Is.EqualTo(-1));
             Assert.That(inventory.IsCollected(PickupId.HallAmmo), Is.True);
+        }
+
+        [Test]
+        public void AmmunitionBoxesAddReserveWithoutChangingTheMagazine()
+        {
+            var weapon = new WeaponState(8, 0, 3);
+            Assert.That(weapon.AddReserve(8), Is.EqualTo(8));
+            Assert.That(weapon.Ammo, Is.EqualTo(8));
+            Assert.That(weapon.ReserveAmmo, Is.EqualTo(11));
+            Assert.That(weapon.TryFire(0f), Is.True);
+            Assert.That(weapon.StartReload(0.1f), Is.True);
+            Assert.That(weapon.CompleteReload(1.4f), Is.True);
+            Assert.That(weapon.Ammo, Is.EqualTo(8));
+            Assert.That(weapon.ReserveAmmo, Is.EqualTo(10));
+        }
+
+        [Test]
+        public void ReserveIsCappedAtTheSerializableMaximum()
+        {
+            var weapon = new WeaponState(8, 0, 254);
+            Assert.That(weapon.AddReserve(8), Is.EqualTo(1));
+            Assert.That(weapon.ReserveAmmo, Is.EqualTo(255));
         }
 
         [TestCase(false)]
@@ -82,7 +104,7 @@ namespace BlackwoodHouse.Tests
                 if (installed)
                     progression.TryInstallFuse();
                 var original = new ProgressionSave(new PlayerPose(installed ? 8f : 4f, 0.08f, 0.5f, 112f),
-                    progression, 70, 3, 2);
+                    progression, 70, 3, 2, reserveAmmo: 7);
 
                 Assert.That(store.TryWrite(original, out int generation, out string error), Is.True, error);
                 Assert.That(generation, Is.EqualTo(1));
@@ -97,6 +119,7 @@ namespace BlackwoodHouse.Tests
                 Assert.That(loaded.Pose.Yaw, Is.EqualTo(112f));
                 Assert.That(loaded.Health, Is.EqualTo(70));
                 Assert.That(loaded.Ammo, Is.EqualTo(3));
+                Assert.That(loaded.ReserveAmmo, Is.EqualTo(7));
                 Assert.That(loaded.Shots, Is.EqualTo(2));
                 Assert.That(loaded.Progression.Powered, Is.EqualTo(installed));
                 Assert.That(loaded.Progression.DiningDoorUnlocked, Is.EqualTo(installed));
@@ -123,6 +146,20 @@ namespace BlackwoodHouse.Tests
                 Assert.That(store.TryRead(out loaded, out error), Is.False);
                 Assert.That(loaded, Is.Null);
                 Assert.That(error, Does.Contain("corrupt"));
+            });
+        }
+
+        [Test]
+        public void LegacyV1SaveLoadsWithUsableReserve()
+        {
+            WithSave(store =>
+            {
+                WriteLegacyV1(store.FilePath);
+                Assert.That(store.TryRead(out ProgressionSave loaded, out string error), Is.True, error);
+                Assert.That(loaded.Ammo, Is.EqualTo(3));
+                Assert.That(loaded.ReserveAmmo, Is.EqualTo(WeaponState.DefaultReserve));
+                var weapon = new WeaponState(loaded.Ammo, loaded.Shots, loaded.ReserveAmmo);
+                Assert.That(weapon.StartReload(0f), Is.True);
             });
         }
 
@@ -179,7 +216,7 @@ namespace BlackwoodHouse.Tests
         [Test]
         public void RestoredMagazineRetainsRealShotCountAndResumesStandardReload()
         {
-            var weapon = new WeaponState(3, 9);
+            var weapon = new WeaponState(3, 9, 5);
             Assert.That(weapon.TryFire(0f), Is.True);
             Assert.That(weapon.Ammo, Is.EqualTo(2));
             Assert.That(weapon.Shots, Is.EqualTo(10));
@@ -187,8 +224,73 @@ namespace BlackwoodHouse.Tests
             Assert.That(weapon.StartReload(0.1f), Is.True);
             Assert.That(weapon.CompleteReload(0.5f), Is.False);
             Assert.That(weapon.CompleteReload(1.4f), Is.True);
-            Assert.That(weapon.Ammo, Is.EqualTo(8));
+            Assert.That(weapon.Ammo, Is.EqualTo(7));
+            Assert.That(weapon.ReserveAmmo, Is.EqualTo(0));
             Assert.That(weapon.Shots, Is.EqualTo(10));
+        }
+
+        [Test]
+        public void DefaultReserveEventuallyRejectsAnotherReload()
+        {
+            var weapon = new WeaponState(0, 0);
+            float now = 0f;
+            for (int reload = 0; reload < 2; reload++)
+            {
+                Assert.That(weapon.StartReload(now), Is.True);
+                now += 1.3f;
+                Assert.That(weapon.CompleteReload(now), Is.True);
+                for (int shot = 0; shot < 8; shot++)
+                {
+                    now += 0.22f;
+                    Assert.That(weapon.TryFire(now), Is.True);
+                }
+            }
+            Assert.That(weapon.StartReload(now), Is.False);
+        }
+
+        [Test]
+        public void ReloadTransfersOnlyTheRemainingReserve()
+        {
+            var weapon = new WeaponState(0, 0, 3);
+            Assert.That(weapon.StartReload(0f), Is.True);
+            Assert.That(weapon.CompleteReload(1.3f), Is.True);
+            Assert.That(weapon.Ammo, Is.EqualTo(3));
+            Assert.That(weapon.ReserveAmmo, Is.EqualTo(0));
+            Assert.That(weapon.StartReload(1.4f), Is.False);
+        }
+
+        private static void WriteLegacyV1(string path)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            using (var stream = new MemoryStream())
+            using (var writer = new BinaryWriter(stream))
+            {
+                writer.Write(0x31574842);
+                writer.Write(1);
+                writer.Write(1);
+                writer.Write(4f);
+                writer.Write(0.08f);
+                writer.Write(0.5f);
+                writer.Write(0f);
+                writer.Write((byte)1);
+                writer.Write((byte)70);
+                writer.Write((byte)3);
+                writer.Write(false);
+                writer.Write(2);
+                writer.Write((byte)0);
+                writer.Write((sbyte)-1);
+                for (int i = 0; i < InventoryState.Capacity; i++)
+                    writer.Write((byte)0);
+                byte[] payload = stream.ToArray();
+                Assert.That(payload.Length, Is.EqualTo(44));
+                using (var sha = SHA256.Create())
+                using (var output = File.Create(path))
+                {
+                    output.Write(payload, 0, payload.Length);
+                    byte[] hash = sha.ComputeHash(payload);
+                    output.Write(hash, 0, hash.Length);
+                }
+            }
         }
 
         private static void WithSave(Action<ProgressionSaveStore> test)

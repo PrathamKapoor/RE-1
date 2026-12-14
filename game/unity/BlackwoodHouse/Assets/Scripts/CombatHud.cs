@@ -28,7 +28,7 @@ namespace BlackwoodHouse
             GUI.Label(new Rect(24f, Screen.height - 54f, 240f, 28f), $"HEALTH {combat.Vitality.Health}", labelStyle);
             GUI.color = Color.white;
             GUI.Label(new Rect(Screen.width - 190f, Screen.height - 54f, 166f, 28f),
-                combat.Weapon.IsReloading ? "RELOADING" : $"AMMO {combat.Weapon.Ammo} / {WeaponState.Capacity}", labelStyle);
+                combat.Weapon.IsReloading ? "RELOADING" : $"AMMO {combat.Weapon.Ammo} | RES {combat.Weapon.ReserveAmmo}", labelStyle);
             if (combat.Aiming)
             {
                 float x = Screen.width * 0.5f;

@@ -83,9 +83,9 @@ namespace BlackwoodHouse
             return true;
         }
 
-        public bool TryUseAmmunition(int ammo)
+        public bool TryUseAmmunition()
         {
-            if (SelectedItem != ItemKind.Ammunition || ammo < 0 || ammo >= WeaponState.Capacity)
+            if (SelectedItem != ItemKind.Ammunition)
                 return false;
             RemoveAt(SelectedSlot);
             return true;

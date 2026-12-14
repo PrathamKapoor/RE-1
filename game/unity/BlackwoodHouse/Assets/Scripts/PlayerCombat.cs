@@ -115,13 +115,13 @@ namespace BlackwoodHouse
                 motor.enabled = !Vitality.IsDead;
         }
 
-        internal void RestoreFromSave(int health, int ammo, int shots)
+        internal void RestoreFromSave(int health, int ammo, int shots, int reserveAmmo)
         {
             bool revived = Vitality.IsDead && health > 0;
             RestoreHealth(health);
             if (revived && motor != null)
                 motor.ResetRevivedModel();
-            Weapon = new WeaponState(ammo, shots);
+            Weapon = new WeaponState(ammo, shots, reserveAmmo);
             Aiming = false;
             LastFireTime = float.NegativeInfinity;
             tracerUntil = 0f;

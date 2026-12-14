@@ -153,13 +153,13 @@ namespace BlackwoodHouse
                         ShowStatus("Health is already full.");
                     break;
                 case ItemKind.Ammunition:
-                    if (inventory.TryUseAmmunition(combat.Weapon.Ammo))
+                    if (combat.Weapon.ReserveAmmo >= WeaponState.MaxReserve)
+                        ShowStatus("Reserve ammunition full.");
+                    else if (inventory.TryUseAmmunition())
                     {
-                        combat.Weapon.Refill();
-                        ShowStatus("Magazine refilled.");
+                        int added = combat.Weapon.AddReserve(WeaponState.Capacity);
+                        ShowStatus($"{added} reserve rounds added.");
                     }
-                    else
-                        ShowStatus("Magazine is already full.");
                     break;
                 case ItemKind.Fuse:
                     ShowStatus("Install the fuse at the hall relay.");
@@ -271,7 +271,8 @@ namespace BlackwoodHouse
                 return;
             Vector3 position = transform.position;
             var pose = new PlayerPose(position.x, position.y, position.z, transform.eulerAngles.y);
-            var save = new ProgressionSave(pose, Progression, combat.Vitality.Health, combat.Weapon.Ammo, combat.Weapon.Shots);
+            var save = new ProgressionSave(pose, Progression, combat.Vitality.Health, combat.Weapon.Ammo,
+                combat.Weapon.Shots, reserveAmmo: combat.Weapon.ReserveAmmo);
             bool saved = store.TryWrite(save, out int generation, out string error);
             LastSaveError = error;
             if (saved)
@@ -293,7 +294,7 @@ namespace BlackwoodHouse
             Progression = save.Progression;
             ApplyWorldState();
             motor.RestorePose(new Vector3(save.Pose.X, save.Pose.Y, save.Pose.Z), save.Pose.Yaw);
-            combat.RestoreFromSave(save.Health, save.Ammo, save.Shots);
+            combat.RestoreFromSave(save.Health, save.Ammo, save.Shots, save.ReserveAmmo);
             Physics.SyncTransforms();
             if (cameraRig != null)
                 cameraRig.Configure(transform);

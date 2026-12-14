@@ -25,6 +25,8 @@ namespace BlackwoodHouse
             public float aimWeight;
             public float cameraFov;
             public int ammo;
+            public int magazineCapacity;
+            public int reserveAmmo;
             public int shots;
             public bool reloading;
             public int health;
@@ -105,6 +107,8 @@ namespace BlackwoodHouse
                 aimWeight = cameraRig != null ? cameraRig.AimWeight : 0f,
                 cameraFov = cameraRig != null ? cameraRig.GetComponent<Camera>().fieldOfView : 0f,
                 ammo = combat != null ? combat.Weapon.Ammo : 0,
+                magazineCapacity = combat != null ? WeaponState.Capacity : 0,
+                reserveAmmo = combat != null ? combat.Weapon.ReserveAmmo : 0,
                 shots = combat != null ? combat.Weapon.Shots : 0,
                 reloading = combat != null && combat.Weapon.IsReloading,
                 health = combat != null ? combat.Vitality.Health : 0,
