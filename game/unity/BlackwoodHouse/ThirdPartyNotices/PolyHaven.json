@@ -1,0 +1,1863 @@
+{
+  "license": "https://polyhaven.com/license",
+  "models": [
+    {
+      "asset_id": "dining_table",
+      "api": "https://api.polyhaven.com/files/dining_table",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "dining_table\\dining_table.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/dining_table/dining_table_2k.fbx",
+          "sha256": "a674c99709140c490af5f84adb2dfef118655d1b84713ec4a5687db7d24dcb6d",
+          "bytes": 59212
+        },
+        {
+          "path": "dining_table\\textures\\dining_table_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dining_table/dining_table_diff_2k.jpg",
+          "sha256": "47dc7c58b5c37193195cbf91068134562bc6becbd0a2ab5da44bed858b841110",
+          "bytes": 3345927
+        },
+        {
+          "path": "dining_table\\textures\\dining_table_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/dining_table/dining_table_nor_gl_2k.exr",
+          "sha256": "474f046f1b29e9a0668e5e7bcc878ac64a9e13e6be1d8f37509b4ddb2b96cd2f",
+          "bytes": 7281319
+        },
+        {
+          "path": "dining_table\\textures\\dining_table_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/dining_table/dining_table_rough_2k.exr",
+          "sha256": "44f9edb6717ccf18ce62bb709d5d28cf117984977d88c08523ff0383aa919602",
+          "bytes": 2028469
+        }
+      ]
+    },
+    {
+      "asset_id": "dining_chair_02",
+      "api": "https://api.polyhaven.com/files/dining_chair_02",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "dining_chair_02\\dining_chair_02.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/dining_chair_02/dining_chair_02_2k.fbx",
+          "sha256": "402fc2f0eb5e77eaf04131e80a52819072946959174fa26fddfba56dc22ef55c",
+          "bytes": 1032780
+        },
+        {
+          "path": "dining_chair_02\\textures\\dining_chair_02_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dining_chair_02/dining_chair_02_rough_2k.jpg",
+          "sha256": "a15e459a6ed0b6eced885ca3ef2ad11b598eec0e92e99eb224925c07d16d3d1c",
+          "bytes": 615889
+        },
+        {
+          "path": "dining_chair_02\\textures\\dining_chair_02_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dining_chair_02/dining_chair_02_diff_2k.jpg",
+          "sha256": "823eeddb981acc8afbf3a04c8b8fd9152c2b1f776d14786e97116494aceabab8",
+          "bytes": 332586
+        },
+        {
+          "path": "dining_chair_02\\textures\\dining_chair_02_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/dining_chair_02/dining_chair_02_metal_2k.exr",
+          "sha256": "55708bae7a85b6740a045b487e60a2d864f662171704e80c941958ef1c8f0b36",
+          "bytes": 21649
+        },
+        {
+          "path": "dining_chair_02\\textures\\dining_chair_02_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/dining_chair_02/dining_chair_02_nor_gl_2k.exr",
+          "sha256": "43c21aa47ae4c0d618806620845d476600a22a5fca2688d1a2c234e50bed66b4",
+          "bytes": 5235765
+        }
+      ]
+    },
+    {
+      "asset_id": "large_castle_door",
+      "api": "https://api.polyhaven.com/files/large_castle_door",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "large_castle_door\\large_castle_door.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/large_castle_door/large_castle_door_2k.fbx",
+          "sha256": "427686baf056d489120000b150c7fe6bbe59ed3b0e299d4f9a8ab2eb8c31c7d6",
+          "bytes": 404780
+        },
+        {
+          "path": "large_castle_door\\textures\\large_castle_door_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/large_castle_door/large_castle_door_diff_2k.jpg",
+          "sha256": "ca2d7cc8071fd7c57ddbd4b71892bbfa775e0d6cc9b65e70f7eda0398f707302",
+          "bytes": 3105682
+        },
+        {
+          "path": "large_castle_door\\textures\\large_castle_door_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/large_castle_door/large_castle_door_metal_2k.exr",
+          "sha256": "02c006adbce2b288edaf0ca170bd3e9cb39fc1ffad56ed296a9a918acee67ca0",
+          "bytes": 435041
+        },
+        {
+          "path": "large_castle_door\\textures\\large_castle_door_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/large_castle_door/large_castle_door_nor_gl_2k.exr",
+          "sha256": "37b5d966113051640ada858cbb6a03122a887a5a6bd41ed72650f7a3527d37c0",
+          "bytes": 9173296
+        },
+        {
+          "path": "large_castle_door\\textures\\large_castle_door_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/large_castle_door/large_castle_door_rough_2k.exr",
+          "sha256": "3dbab6eca0c631d1be712b49dc98a0dacc23970c578d3f844374770d00728d6e",
+          "bytes": 4452664
+        }
+      ]
+    },
+    {
+      "asset_id": "vintage_grandfather_clock_01",
+      "api": "https://api.polyhaven.com/files/vintage_grandfather_clock_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "vintage_grandfather_clock_01\\vintage_grandfather_clock_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_2k.fbx",
+          "sha256": "b02ea6d7718dd75714d384a16983f9911f229e65f96b5d8baee7f2414e0312b6",
+          "bytes": 346844
+        },
+        {
+          "path": "vintage_grandfather_clock_01\\textures\\vintage_grandfather_clock_01_alpha_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_alpha_2k.png",
+          "sha256": "27dd352b294e6227dd9417583fa458fbfd86090354e64520481b9cd10f7bfb46",
+          "bytes": 188278
+        },
+        {
+          "path": "vintage_grandfather_clock_01\\textures\\vintage_grandfather_clock_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_diff_2k.jpg",
+          "sha256": "568aa20873f72f7a3fd57e90cdf756e6ddd32f1e7e2d2e91656600d7070d34ba",
+          "bytes": 2165017
+        },
+        {
+          "path": "vintage_grandfather_clock_01\\textures\\vintage_grandfather_clock_01_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_metal_2k.exr",
+          "sha256": "64f6e7820e1067117826a58e2836ef48bcbb4028690c45d0fafd2feefa476127",
+          "bytes": 448341
+        },
+        {
+          "path": "vintage_grandfather_clock_01\\textures\\vintage_grandfather_clock_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_nor_gl_2k.exr",
+          "sha256": "afd34dfd394ab0a0b43e526a3feb3b2c8fae79ab8f47572a7970fc8aa03f2513",
+          "bytes": 4374310
+        },
+        {
+          "path": "vintage_grandfather_clock_01\\textures\\vintage_grandfather_clock_01_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/vintage_grandfather_clock_01/vintage_grandfather_clock_01_rough_2k.exr",
+          "sha256": "cd1af695622ba892a404c970aac2304bb38e59a5b4360422847e97393670478f",
+          "bytes": 2297393
+        }
+      ]
+    },
+    {
+      "asset_id": "brass_candleholders",
+      "api": "https://api.polyhaven.com/files/brass_candleholders",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "brass_candleholders\\brass_candleholders.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/brass_candleholders/brass_candleholders_2k.fbx",
+          "sha256": "f39c7da88fa619c6c893daf192df85cb46759ecf7eaf26f6c528d7d877404a62",
+          "bytes": 1283532
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_01_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_01_nor_gl_2k.png",
+          "sha256": "19bee8f025426a5664eab63bed91c5f9decc0f267f38b19830c0b83867915537",
+          "bytes": 11985347
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_03_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_03_diff_2k.png",
+          "sha256": "b1814272b670830cd424d403411327b457f38767ed399ce19ee9a7c8ba6e113a",
+          "bytes": 5892604
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_candles_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_candles_nor_gl_2k.png",
+          "sha256": "366d88e8d27c5a844bd6ffc0fc0d58c1a1f88227b24b085c4d41025c19b213e7",
+          "bytes": 7367569
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_02_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_02_nor_gl_2k.png",
+          "sha256": "a1f121acab696b283c1fd93994a1bf992f7b8d058381b8b05802b3a6cfa3d79c",
+          "bytes": 17540844
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_02_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_02_diff_2k.png",
+          "sha256": "e4b6b5b154e707767af8a216fc78b0c180d8ec8c67cc991a4b5af06e5552fda0",
+          "bytes": 5474025
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_03_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_03_nor_gl_2k.png",
+          "sha256": "4e46770a4e14df9cde6fdc6429070904277b2016d1de663064f9e319a0f9ac39",
+          "bytes": 19578394
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_01_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_01_diff_2k.png",
+          "sha256": "79256917a14e697ec4f20d0f1e706424edb4ad68add44b6e6be02beaf31635e1",
+          "bytes": 5493515
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_01_metal_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_01_metal_2k.png",
+          "sha256": "e9f661220632424607d80b744da858787c7161866bd9564798093b306b4e3e35",
+          "bytes": 18234
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_02_metal_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_02_metal_2k.png",
+          "sha256": "87f6f38cc50f7a47f8b0bd5e76cdac26699d473ed4f97e6555733a434d21bffc",
+          "bytes": 8767
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_03_metal_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_03_metal_2k.png",
+          "sha256": "771c5d5442cdd1216f6b1a7071251330c4fccdb027f058b52886b74e133c7dc0",
+          "bytes": 1465566
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_flame_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_flame_diff_2k.png",
+          "sha256": "51108430686fbde238af48922414b214a9be1649c5a55cf3d2c4e543a49cdaf1",
+          "bytes": 1472096
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_candles_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_candles_rough_2k.png",
+          "sha256": "fd7de70a3bed77d05ae6b70d5037a997d6ae898ce968f1204a482154f03c011d",
+          "bytes": 1064549
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_01_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_01_rough_2k.png",
+          "sha256": "a98b055c4e22989ba9fbbcedc6ec50e782b17809622146bf39dcdf46d0d5e723",
+          "bytes": 2224059
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_02_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_02_rough_2k.png",
+          "sha256": "49b94e26dd929876a61749b5461de7972e31543d5995a1fe87484d4bb9fa1d2b",
+          "bytes": 1864678
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_candles_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_candles_diff_2k.png",
+          "sha256": "6d876543d9986acd7fda81275d34ed3ecd40da6f42a913eeb7b35cfd8b6b8dd5",
+          "bytes": 2670520
+        },
+        {
+          "path": "brass_candleholders\\textures\\brass_candleholders_03_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/brass_candleholders/brass_candleholders_03_rough_2k.png",
+          "sha256": "56735166d8c355a5ab58b806a4467413fc0955c8f9a862c004831b6da4360401",
+          "bytes": 2321504
+        }
+      ]
+    },
+    {
+      "asset_id": "gothic_statue",
+      "api": "https://api.polyhaven.com/files/gothic_statue",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "gothic_statue\\gothic_statue.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/gothic_statue/gothic_statue_2k.fbx",
+          "sha256": "534e73fee42a765bc4a05cc0b6803173fcf7baea840f4afa6bb91cca4afcb055",
+          "bytes": 902972
+        },
+        {
+          "path": "gothic_statue\\textures\\gothic_statue_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/gothic_statue/gothic_statue_diff_2k.jpg",
+          "sha256": "afdc45a14314f4f51e690e974d7ac5918f8509e50da3df2b8aef2b7020b3b959",
+          "bytes": 3663305
+        },
+        {
+          "path": "gothic_statue\\textures\\gothic_statue_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/gothic_statue/gothic_statue_nor_gl_2k.exr",
+          "sha256": "6fb8e424fbe6920195c63b0f473c4706e63e96957a9fdc150f3894ccc217881e",
+          "bytes": 6391655
+        },
+        {
+          "path": "gothic_statue\\textures\\gothic_statue_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/gothic_statue/gothic_statue_rough_2k.exr",
+          "sha256": "5dda5ed5204334efab74d8850161e361dbb1024a32373b4808a18d93e6a0cd62",
+          "bytes": 2275175
+        }
+      ]
+    },
+    {
+      "asset_id": "gothic_coffee_table",
+      "api": "https://api.polyhaven.com/files/gothic_coffee_table",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "gothic_coffee_table\\gothic_coffee_table.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/gothic_coffee_table/gothic_coffee_table_2k.fbx",
+          "sha256": "16e25aafac59c7ad353fc23f721f54a11bdc1da56b431fecd5fc6a2434d9d0b7",
+          "bytes": 729836
+        },
+        {
+          "path": "gothic_coffee_table\\textures\\gothic_coffee_table_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/gothic_coffee_table/gothic_coffee_table_diff_2k.jpg",
+          "sha256": "9e6d3aad11e2898c165906777117c6d4bacc6b3817cc720e1064b63d4d88f596",
+          "bytes": 2063263
+        },
+        {
+          "path": "gothic_coffee_table\\textures\\gothic_coffee_table_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/gothic_coffee_table/gothic_coffee_table_nor_gl_2k.exr",
+          "sha256": "d13a76fdc120d796298fd4bb0cd18bee7820ddeb8b0845794719ee7200fc5b77",
+          "bytes": 5973848
+        },
+        {
+          "path": "gothic_coffee_table\\textures\\gothic_coffee_table_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/gothic_coffee_table/gothic_coffee_table_rough_2k.exr",
+          "sha256": "5b74ee7df1ddec5e182ee14f3279c11cc776dfaeb7f221e54998ed59eaf5a417",
+          "bytes": 2435896
+        }
+      ]
+    },
+    {
+      "asset_id": "lantern_chandelier_01",
+      "api": "https://api.polyhaven.com/files/lantern_chandelier_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "lantern_chandelier_01\\lantern_chandelier_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/lantern_chandelier_01/lantern_chandelier_01_2k.fbx",
+          "sha256": "5da0db7d9e839d0712ef331c2b20e810fc76d9aabbc3d29fa76b38e093c3254b",
+          "bytes": 274412
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/lantern_chandelier_01/lantern_chandelier_01_nor_gl_2k.exr",
+          "sha256": "7c428edeba4582893706c457ca888cb6784a55dbb67bfadc32743c98d7cb5d3f",
+          "bytes": 4079968
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_glass_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/lantern_chandelier_01/lantern_chandelier_01_glass_nor_gl_2k.png",
+          "sha256": "d35f48c6fe0a23e1121599852d41bd966dc91fc21e4a223eb2fbc94ae7182b5b",
+          "bytes": 7840203
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_glass_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/lantern_chandelier_01/lantern_chandelier_01_glass_rough_2k.png",
+          "sha256": "fda60fd5839e8139a0d4045c8f6ac644a4b2bd517e4ef9ffd1d48c5e6a787b36",
+          "bytes": 73258
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lantern_chandelier_01/lantern_chandelier_01_diff_2k.jpg",
+          "sha256": "536ba05a51ba5f2ba8aecdfd7ff91b72089e4ca7a1b098a0a769d2e8d5340fb3",
+          "bytes": 513844
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/lantern_chandelier_01/lantern_chandelier_01_metal_2k.exr",
+          "sha256": "75fb9c7f50b85a4d57eff8a11718a8871649afe205ebbcb23cbf5a0efd6a3a51",
+          "bytes": 3008432
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_glass_metal_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/lantern_chandelier_01/lantern_chandelier_01_glass_metal_2k.png",
+          "sha256": "8cfdfd359a8b276365038051e0b1d4910d60ffc83f35df8fdb8acbb49247e879",
+          "bytes": 4187
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_glass_alpha_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/lantern_chandelier_01/lantern_chandelier_01_glass_alpha_2k.png",
+          "sha256": "eb6407583aac746586115b0b816de88c510939a945328615763b42cde0ca3e44",
+          "bytes": 92752
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_glass_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/lantern_chandelier_01/lantern_chandelier_01_glass_diff_2k.png",
+          "sha256": "f775549d50e8ab278ec5cb246a1535fac6c317a80e4805aa3396d84491a3de00",
+          "bytes": 500732
+        },
+        {
+          "path": "lantern_chandelier_01\\textures\\lantern_chandelier_01_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lantern_chandelier_01/lantern_chandelier_01_rough_2k.jpg",
+          "sha256": "1e94230dba2c941ac5b3ac683c226cc87c2c85e028171ed3b22dbdbf4002a0f3",
+          "bytes": 984393
+        }
+      ]
+    },
+    {
+      "asset_id": "vintage_cabinet_01",
+      "api": "https://api.polyhaven.com/files/vintage_cabinet_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "vintage_cabinet_01\\vintage_cabinet_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/vintage_cabinet_01/vintage_cabinet_01_2k.fbx",
+          "sha256": "bf4270b62fa2efa054fb90ebd18ef03717b5fbee94aa65a0b26acf84a65ac0db",
+          "bytes": 1787660
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_a_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_a_rough_2k.png",
+          "sha256": "01a3d753e086b59c68d6725b5c6db7a474d9c1cdccefbb1a49995ef0d9b0c2ee",
+          "bytes": 5035310
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_a_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_a_nor_gl_2k.png",
+          "sha256": "5a5d0748d14444851fb573ecaf9182788f8efcbe434c92fbbe1f05235f669fe1",
+          "bytes": 13825998
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_b_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_b_rough_2k.png",
+          "sha256": "5d14bc021840ce3e2d9a297ff8cf40b45a57cc011448610a46f938856a81f023",
+          "bytes": 5495142
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_a_metal_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_a_metal_2k.png",
+          "sha256": "2961646c156e4a5167a2822723051f60618a8257e8d7addf35fd808c15c8f734",
+          "bytes": 12664
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_a_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_a_diff_2k.png",
+          "sha256": "3f2b833659bd9c06c93c1141108d8d538e15293b4a42c3bdb7d7686b5eb8742a",
+          "bytes": 17631467
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_b_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_b_nor_gl_2k.png",
+          "sha256": "1e0fb3f2a2aac4aa35b85346048a6d3cadd1e5bb5d895cf1219cc19e3802fe75",
+          "bytes": 13434751
+        },
+        {
+          "path": "vintage_cabinet_01\\textures\\vintage_cabinet_01_b_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_cabinet_01/vintage_cabinet_01_b_diff_2k.png",
+          "sha256": "3a740bd6067861f52f476f00b169677ba67bc83f47aa1360c16977a17d3ed42b",
+          "bytes": 15645729
+        }
+      ]
+    },
+    {
+      "asset_id": "wooden_candlestick",
+      "api": "https://api.polyhaven.com/files/wooden_candlestick",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "wooden_candlestick\\wooden_candlestick.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/wooden_candlestick/wooden_candlestick_2k.fbx",
+          "sha256": "e14d920eacbb802ded396aa8a3bbcbd26a8ccd2be28d0d6dd0eba620a7c4fef2",
+          "bytes": 5900556
+        },
+        {
+          "path": "wooden_candlestick\\textures\\wooden_candlestick_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_candlestick/wooden_candlestick_nor_gl_2k.exr",
+          "sha256": "f3379d6a1e2c8a76f1aa03f7f1cdf18fd8a684d61045f88423a5d79ec968c4ce",
+          "bytes": 4239030
+        },
+        {
+          "path": "wooden_candlestick\\textures\\wooden_candlestick_sss_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_candlestick/wooden_candlestick_sss_2k.png",
+          "sha256": "7b0cddc22ab80980d2bf0e2f15f576f57cc1e2d8dac7301daf0124df71539297",
+          "bytes": 43624
+        },
+        {
+          "path": "wooden_candlestick\\textures\\wooden_candlestick_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_candlestick/wooden_candlestick_diff_2k.jpg",
+          "sha256": "2fd32b41e2271e0426460c955cce1a6d448f3d20d70236c1cef8e64b4b457b87",
+          "bytes": 2953368
+        },
+        {
+          "path": "wooden_candlestick\\textures\\wooden_candlestick_disp_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/wooden_candlestick/wooden_candlestick_disp_2k.png",
+          "sha256": "b51cca1b9ca58e5dfdf8fbc7624a2797cae9dc9c6086dcb1ff64eb1f6bca4246",
+          "bytes": 2225092
+        },
+        {
+          "path": "wooden_candlestick\\textures\\wooden_candlestick_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_candlestick/wooden_candlestick_rough_2k.exr",
+          "sha256": "41e9d38c51a8e849a32e7f8307c76e986a74888566122e81a2871c2b70e8d65e",
+          "bytes": 3078758
+        }
+      ]
+    },
+    {
+      "asset_id": "mantel_clock_01",
+      "api": "https://api.polyhaven.com/files/mantel_clock_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "mantel_clock_01\\mantel_clock_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/mantel_clock_01/mantel_clock_01_2k.fbx",
+          "sha256": "63d777a281ada0d197f83abdd5aaa82ba4838c187f5412c04365cbc2bb4ef815",
+          "bytes": 1179020
+        },
+        {
+          "path": "mantel_clock_01\\textures\\mantel_clock_01_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/mantel_clock_01/mantel_clock_01_metal_2k.exr",
+          "sha256": "8a730bc7ddd6b838cbaa39461131062afc715153f702b9a3cc2254a16f2fe42c",
+          "bytes": 53640
+        },
+        {
+          "path": "mantel_clock_01\\textures\\mantel_clock_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/mantel_clock_01/mantel_clock_01_nor_gl_2k.exr",
+          "sha256": "fcfbfd48c4678a530f40af9db0cf503225d5017404af09f80131778b96cbc0f6",
+          "bytes": 4177474
+        },
+        {
+          "path": "mantel_clock_01\\textures\\mantel_clock_01_anisotropy_angle_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/mantel_clock_01/mantel_clock_01_anisotropy_angle_2k.png",
+          "sha256": "31b57731bce28f7059f266b98d1921ce10f2cd1506c4e9b1b75ea9d517122131",
+          "bytes": 51625
+        },
+        {
+          "path": "mantel_clock_01\\textures\\mantel_clock_01_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/mantel_clock_01/mantel_clock_01_rough_2k.exr",
+          "sha256": "46fa2ef2cb479ad5a60cda3482f0700e9556f0a09f054915fb61835a145ff5d8",
+          "bytes": 4098117
+        },
+        {
+          "path": "mantel_clock_01\\textures\\mantel_clock_01_anisotropy_level_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/mantel_clock_01/mantel_clock_01_anisotropy_level_2k.png",
+          "sha256": "fc4bf53bb76f9b5b118c7a1838f2e4f46b5ef8c93cf91f8e2daecf3a56bf338a",
+          "bytes": 26876
+        },
+        {
+          "path": "mantel_clock_01\\textures\\mantel_clock_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mantel_clock_01/mantel_clock_01_diff_2k.jpg",
+          "sha256": "2004f57093b768e4c2868b5ab697c41456b46a5d640100f17d81f6afccca7e49",
+          "bytes": 1918545
+        }
+      ]
+    },
+    {
+      "asset_id": "painted_wooden_cabinet",
+      "api": "https://api.polyhaven.com/files/painted_wooden_cabinet",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "painted_wooden_cabinet\\painted_wooden_cabinet.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/painted_wooden_cabinet/painted_wooden_cabinet_2k.fbx",
+          "sha256": "65c6981e0c8d7333f7d395d6120edd85e4f58edb12701fd73d0e217d286cd905",
+          "bytes": 101692
+        },
+        {
+          "path": "painted_wooden_cabinet\\textures\\painted_wooden_cabinet_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/painted_wooden_cabinet/painted_wooden_cabinet_rough_2k.exr",
+          "sha256": "67502cc408c3e120d15a8516ccbbf4f55b160c0bcd6d825a1ba33d5ac30a3ca8",
+          "bytes": 2005889
+        },
+        {
+          "path": "painted_wooden_cabinet\\textures\\painted_wooden_cabinet_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/painted_wooden_cabinet/painted_wooden_cabinet_diff_2k.jpg",
+          "sha256": "295ae8c562e3a75379558a4620ef4c06c67385db7a863e6a0b35a2ca73ee1a59",
+          "bytes": 2638553
+        },
+        {
+          "path": "painted_wooden_cabinet\\textures\\painted_wooden_cabinet_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/painted_wooden_cabinet/painted_wooden_cabinet_metal_2k.exr",
+          "sha256": "627382bae653eda5276875c602207f2d705b2d9b301964a603a3315f9ae9ae31",
+          "bytes": 218524
+        },
+        {
+          "path": "painted_wooden_cabinet\\textures\\painted_wooden_cabinet_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/painted_wooden_cabinet/painted_wooden_cabinet_nor_gl_2k.exr",
+          "sha256": "5ddcb7de8f839796cf7ba7c6f4bce9d157d6010dd7a7c21ef1dbbcfcb255ab1b",
+          "bytes": 3951608
+        }
+      ]
+    },
+    {
+      "asset_id": "fancy_picture_frame_01",
+      "api": "https://api.polyhaven.com/files/fancy_picture_frame_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "fancy_picture_frame_01\\fancy_picture_frame_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/fancy_picture_frame_01/fancy_picture_frame_01_2k.fbx",
+          "sha256": "e747ed198ac304f85d70a35ac214cc53a03126ba8c963565818c420741ba3262",
+          "bytes": 63100
+        },
+        {
+          "path": "fancy_picture_frame_01\\textures\\fancy_picture_frame_01_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fancy_picture_frame_01/fancy_picture_frame_01_rough_2k.jpg",
+          "sha256": "5d6bf8f0fcf2303c36744f61ab566e9364cfb8b7fff572566ec85cc37e7f7398",
+          "bytes": 392276
+        },
+        {
+          "path": "fancy_picture_frame_01\\textures\\fancy_picture_frame_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fancy_picture_frame_01/fancy_picture_frame_01_diff_2k.jpg",
+          "sha256": "ea3245d3f7add589ea68cf34f6346afba98aaf54acd8280c37c49b79b068cc01",
+          "bytes": 495698
+        },
+        {
+          "path": "fancy_picture_frame_01\\textures\\fancy_picture_frame_01_canvas_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fancy_picture_frame_01/fancy_picture_frame_01_canvas_diff_2k.png",
+          "sha256": "84e27c33bd33b44c737eee36a1e4678b2a85746e7acf80bcd12121e07d473f7d",
+          "bytes": 2839789
+        },
+        {
+          "path": "fancy_picture_frame_01\\textures\\fancy_picture_frame_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/fancy_picture_frame_01/fancy_picture_frame_01_nor_gl_2k.exr",
+          "sha256": "127eb267da0a4156208aed6041fbe351395ea49315bda099398bf2df4e867a71",
+          "bytes": 7238080
+        },
+        {
+          "path": "fancy_picture_frame_01\\textures\\fancy_picture_frame_01_canvas_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fancy_picture_frame_01/fancy_picture_frame_01_canvas_nor_gl_2k.png",
+          "sha256": "66ae4fd01189075ed1cca6f15d6630e2a89784e105d716782ea9b2cd40e15a85",
+          "bytes": 2359046
+        },
+        {
+          "path": "fancy_picture_frame_01\\textures\\fancy_picture_frame_01_canvas_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fancy_picture_frame_01/fancy_picture_frame_01_canvas_rough_2k.png",
+          "sha256": "537452a5a60756a46e0f8adc30b078ff67e3d660f7a40cb3defbcec6e65a8d19",
+          "bytes": 1724959
+        }
+      ]
+    },
+    {
+      "asset_id": "hanging_picture_frame_01",
+      "api": "https://api.polyhaven.com/files/hanging_picture_frame_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "hanging_picture_frame_01\\hanging_picture_frame_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/hanging_picture_frame_01/hanging_picture_frame_01_2k.fbx",
+          "sha256": "1dc8818a915f9f6d838ccc9b602965799423ab307bead5bc560d112defece9ad",
+          "bytes": 103996
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hanging_picture_frame_01/hanging_picture_frame_01_diff_2k.jpg",
+          "sha256": "2b51f42b1112838d53ac44187535e4e75909c48230b922073cd214c9313ac870",
+          "bytes": 355335
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hanging_picture_frame_01/hanging_picture_frame_01_roughness_2k.jpg",
+          "sha256": "9c49bc162d7aca67c09342bad032c696089d7be7c9b7c932619ae903851d7185",
+          "bytes": 345007
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_artwork_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_01/hanging_picture_frame_01_artwork_nor_gl_2k.png",
+          "sha256": "f6ee69a1cf991d0fc2a33af6450b807f355f0a42d49f99f33f6a932134684ed7",
+          "bytes": 150247
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hanging_picture_frame_01/hanging_picture_frame_01_nor_gl_2k.exr",
+          "sha256": "be7f715cb6451582ef8088fe3274afcbf9171086497bafb3719d91a1382c4567",
+          "bytes": 1639824
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_metallic_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hanging_picture_frame_01/hanging_picture_frame_01_metallic_2k.exr",
+          "sha256": "53c41c03edb5db1e906939fdc351e52c40c5d54508f08fb85e53fd00badcf632",
+          "bytes": 33743
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_artwork_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_01/hanging_picture_frame_01_artwork_diff_2k.png",
+          "sha256": "155d90b84f22abe5081caed4a74c933bc6bd3f25bf315ca594cdac1bcdd6c96d",
+          "bytes": 103916
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_opacity_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_01/hanging_picture_frame_01_opacity_2k.png",
+          "sha256": "04787350327d790e0b8f54f82246d43e4a62a67bd1558c6ae8b271c7f113b256",
+          "bytes": 1311216
+        },
+        {
+          "path": "hanging_picture_frame_01\\textures\\hanging_picture_frame_01_artwork_roughness_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_01/hanging_picture_frame_01_artwork_roughness_2k.png",
+          "sha256": "b2304ac6c64a6992eefa40b9a5f5470310f36b2f11dab8e65afe85a999d6fad3",
+          "bytes": 12840
+        }
+      ]
+    },
+    {
+      "asset_id": "hanging_picture_frame_02",
+      "api": "https://api.polyhaven.com/files/hanging_picture_frame_02",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "hanging_picture_frame_02\\hanging_picture_frame_02.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/hanging_picture_frame_02/hanging_picture_frame_02_2k.fbx",
+          "sha256": "607ac9c496482eb8e67fb9d73c3e57cb9b541a79efeef165f71227a6b8defe1e",
+          "bytes": 152044
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_artwork_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_02/hanging_picture_frame_02_artwork_diff_2k.png",
+          "sha256": "27898c1ec6998909c6e36290177363f2c91485a985b2f867bcf237faeef33ba3",
+          "bytes": 10874385
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_artwork_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_02/hanging_picture_frame_02_artwork_nor_gl_2k.png",
+          "sha256": "f1cdf7d0a805b58f7cb55e62efa586f7be36f8e3f0d316b21b0c1552d94569a8",
+          "bytes": 10566693
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_artwork_roughness_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/hanging_picture_frame_02/hanging_picture_frame_02_artwork_roughness_2k.png",
+          "sha256": "8420883f21001000c0f5c1c6b7c2f8a7897dd631fef365af4b9e37b1a6246946",
+          "bytes": 3044874
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hanging_picture_frame_02/hanging_picture_frame_02_diff_2k.jpg",
+          "sha256": "3007b7b902b60df23a182e97f960abe3c577f4063e45c270688cc5cc7613ba2b",
+          "bytes": 582791
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hanging_picture_frame_02/hanging_picture_frame_02_roughness_2k.jpg",
+          "sha256": "ea243fb712ec3bd5f7a7315114dd7289432107aaac2967ea808ec9baae27f415",
+          "bytes": 411906
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_metallic_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hanging_picture_frame_02/hanging_picture_frame_02_metallic_2k.exr",
+          "sha256": "4ae9266cd86a56ffa0a37b8a588f0ae82056d8d3fe0d5be8b77c154d7b746e40",
+          "bytes": 31428
+        },
+        {
+          "path": "hanging_picture_frame_02\\textures\\hanging_picture_frame_02_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/hanging_picture_frame_02/hanging_picture_frame_02_nor_gl_2k.exr",
+          "sha256": "b169e255e3ea684c96e85569157df2c49158f78c5e3644c3316c3f4b8e2bada9",
+          "bytes": 2493276
+        }
+      ]
+    },
+    {
+      "asset_id": "vintage_oil_lamp",
+      "api": "https://api.polyhaven.com/files/vintage_oil_lamp",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "vintage_oil_lamp\\vintage_oil_lamp.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/vintage_oil_lamp/vintage_oil_lamp_2k.fbx",
+          "sha256": "da277e9708edc7d84c7a5a6ce251bc2d828d12dd8a7d1dc0a14fe36e61e33d2e",
+          "bytes": 262604
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_flame_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_flame_diff_2k.png",
+          "sha256": "9c5576d250275a0ac1f7faf5c4f83e39504005e244a08bab2c36a0895cd7d17d",
+          "bytes": 652928
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_oil_lamp/vintage_oil_lamp_diff_2k.jpg",
+          "sha256": "69acc359b77946a88da6a3f186cd612ee6e929861c441da317f47ed4682c405a",
+          "bytes": 1882113
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_glass_alpha_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_glass_alpha_2k.png",
+          "sha256": "8e365a4f48a7ef5649c4df9e01a540e4aa7c773ab71a3127dee7bef0dac19d32",
+          "bytes": 40666
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_glass_rough_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_glass_rough_2k.png",
+          "sha256": "8e3c75e41c897d8c3f0dbef613b3443b3b1be304fb7ec51921da7fb046173b0b",
+          "bytes": 332824
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_flame_alpha_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_flame_alpha_2k.png",
+          "sha256": "cb6da0d02b5b53a8b5f117c6f806da4dcae5987961c5d429e4a46f907b982db4",
+          "bytes": 129191
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_glass_metal_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_glass_metal_2k.png",
+          "sha256": "ec11fcc3a2a2951b668214418ee21444409eec780e24cbb77f6cf1d857e8e702",
+          "bytes": 8073
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/vintage_oil_lamp/vintage_oil_lamp_metal_2k.exr",
+          "sha256": "f54364f1ba515f89cbf080fcc82f2dbdab5729fc16e327c32fb9d7f3ab279995",
+          "bytes": 923570
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_glass_nor_gl_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_glass_nor_gl_2k.png",
+          "sha256": "081e0895a2e80af14f58498736c030042fce8562e78e4cd880e5da3b6a914cf9",
+          "bytes": 81486
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/vintage_oil_lamp/vintage_oil_lamp_rough_2k.exr",
+          "sha256": "718496051b04c035d22dbb1466f4aaed2416dfb6644479a3a336ac9c6f36cb6d",
+          "bytes": 2868893
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_glass_diff_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/vintage_oil_lamp/vintage_oil_lamp_glass_diff_2k.png",
+          "sha256": "8c27b656ea0f039d88cab1fbccd1eea173d36c473915279b1eac9539ca77491b",
+          "bytes": 111877
+        },
+        {
+          "path": "vintage_oil_lamp\\textures\\vintage_oil_lamp_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/vintage_oil_lamp/vintage_oil_lamp_nor_gl_2k.exr",
+          "sha256": "d74aa23d0aa31690f0a715408f162035888532ed374b5c294ad371b7684fb8a9",
+          "bytes": 1340287
+        }
+      ]
+    },
+    {
+      "asset_id": "wooden_bookshelf_worn",
+      "api": "https://api.polyhaven.com/files/wooden_bookshelf_worn",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "wooden_bookshelf_worn\\wooden_bookshelf_worn.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/wooden_bookshelf_worn/wooden_bookshelf_worn_2k.fbx",
+          "sha256": "632e521d9c4ba1811c465f9f3c509b9ca0bd2b5fe2be6c79812a345762cf4749",
+          "bytes": 314092
+        },
+        {
+          "path": "wooden_bookshelf_worn\\textures\\wooden_bookshelf_worn_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bookshelf_worn/wooden_bookshelf_worn_diff_2k.jpg",
+          "sha256": "2a6b9d7bff3a02aaa07cb9de30f57673bdc4b8c43ed50c95f4bb7eeaed3a5468",
+          "bytes": 3196349
+        },
+        {
+          "path": "wooden_bookshelf_worn\\textures\\wooden_bookshelf_worn_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_bookshelf_worn/wooden_bookshelf_worn_metal_2k.exr",
+          "sha256": "44df37fc0d8bf87e27aea0f0aaf887cad233e4aa15b8afd76170c51767e66145",
+          "bytes": 58266
+        },
+        {
+          "path": "wooden_bookshelf_worn\\textures\\wooden_bookshelf_worn_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_bookshelf_worn/wooden_bookshelf_worn_nor_gl_2k.exr",
+          "sha256": "5b9b970c95671be8cd01ba5deca0765ef062d910e9433713ff0f009d47be679b",
+          "bytes": 8264489
+        },
+        {
+          "path": "wooden_bookshelf_worn\\textures\\wooden_bookshelf_worn_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/wooden_bookshelf_worn/wooden_bookshelf_worn_rough_2k.exr",
+          "sha256": "caee5d4a3eceace797adcf022cdc6d76f808e25e3b6b38c48ae3986389e3010f",
+          "bytes": 3652129
+        }
+      ]
+    },
+    {
+      "asset_id": "decorative_book_set_01",
+      "api": "https://api.polyhaven.com/files/decorative_book_set_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "decorative_book_set_01\\decorative_book_set_01.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/decorative_book_set_01/decorative_book_set_01_2k.fbx",
+          "sha256": "12fbb1b6afd55493d3a7553d48ebf70635c191f2e1e5225dfc9e350837e33b1c",
+          "bytes": 16098076
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/book_hardcover_01_roughness_2k.jpg",
+          "sha256": "79d2a53f3ed718c6acedf54327b91e122309235df52b5587a1ad1cfe9f1afff5",
+          "bytes": 420455
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/book_softcover_01_roughness_2k.jpg",
+          "sha256": "8bc08e2e65b4b5440449c07667e917a7e12638dc8b0e8b0ce9c7e2ab145154e0",
+          "bytes": 419380
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover58_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover58_2k.png",
+          "sha256": "2af889f636c831f68e090e0494c8cbbd8429dd8f439f3175fa17bfd325c6cba9",
+          "bytes": 782409
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover59_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover59_2k.png",
+          "sha256": "918ff537c86a13405c501aa74ad1f44ab3da2016055c1024a3a90de94176959a",
+          "bytes": 560809
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover56_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover56_2k.png",
+          "sha256": "68456a5ff38261c66775fd6efd7ec95c14a39b9ef72d54647d865950e90adefd",
+          "bytes": 3584592
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_mask03_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_mask03_2k.png",
+          "sha256": "6c04ed7059e5108278d0cfbd751c5b68b1727dc359a62e86310f1832878b84b7",
+          "bytes": 76258
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_cover10_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_softcover_01_cover10_2k.png",
+          "sha256": "86e929b6f3ba133a394e2b589b33eda10d097faeacbeacf185ce3a558bf74244",
+          "bytes": 524418
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_mask01_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_mask01_2k.png",
+          "sha256": "bb871efbfa8687092e9598f1a5ad87576e589ef1538344b652050c03b894d765",
+          "bytes": 65580
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_mask03_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_mask03_2k.png",
+          "sha256": "b67e83681f84d41dc00a0db20de0beaa855472ca95a7bad0dd8eea6561bb00f3",
+          "bytes": 79358
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_mask02_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_mask02_2k.png",
+          "sha256": "f4386c4aaadac90cc3814c6ca81428f13e6c8db57fb4157c4715449107659412",
+          "bytes": 6014
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_mask02_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_mask02_2k.png",
+          "sha256": "2e09af8a94925fe699b7687b4025c4651f305ed354b7a79eea87263b18149c18",
+          "bytes": 5905
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover12_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover12_2k.png",
+          "sha256": "973844d42e96220074a26d546236159de121eae8dc6d20c630ac41e2b539cadb",
+          "bytes": 722715
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_mask03_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_mask03_2k.png",
+          "sha256": "c79928a2066c76157b76e7cdbfbb09331908a215221356361a67eae680babe43",
+          "bytes": 36469
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover29_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover29_2k.png",
+          "sha256": "3cf81669a06db51927a7e350a1948f1f78d3e5d8db38037e8b9c805a690446c8",
+          "bytes": 3581886
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_mask01_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_mask01_2k.png",
+          "sha256": "90ff6dff1c951942bec418681571b6aeb06afa475b1974c984ba340ea342c3d8",
+          "bytes": 75502
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover65_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover65_2k.png",
+          "sha256": "9d9a55350314906d51e538ce8d60ef1be8651fa369d16b0035dc70f1819c8040",
+          "bytes": 1356981
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover36_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover36_2k.png",
+          "sha256": "93d19a0314343ba48a71efd3db4084f1b2f547e0ba077b2cc1792bd1a8ba88df",
+          "bytes": 2409517
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover34_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover34_2k.png",
+          "sha256": "0c4be359aec2ca216325ebe62e36de75d6eb6d7e4ccced7d87e9a543849af774",
+          "bytes": 1632467
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover14_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover14_2k.png",
+          "sha256": "be82540f5f96e977ea70f0b8c4dbcb62a964b57af78177cd036ffd6aabaf02c5",
+          "bytes": 845285
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_mask01_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_mask01_2k.png",
+          "sha256": "7e95da9929944d31d9698a47f34587042cfb9a5464f70cb8adf34db5f34221c4",
+          "bytes": 59678
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover27_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover27_2k.png",
+          "sha256": "313591fb3815df041cf68efb366a73a3ca0bfdfe18067a7bb40ea59bbd2d0a45",
+          "bytes": 12355021
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/catalogue_hardcover_01_roughness_2k.jpg",
+          "sha256": "3817a38681e0d8fd777e0bd5493a27bea69cc8fb85f001f37bc627b17b144f04",
+          "bytes": 455297
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover61_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover61_2k.png",
+          "sha256": "893d7f79f13b73f26e6bf30dc1cd063d214a3730b312f260a00ed79ad392ef9e",
+          "bytes": 3975697
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover69_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover69_2k.png",
+          "sha256": "4d1a8a7aba0f5ecffe820017c4315afbda04c227fc87f8fdf125f56240e29021",
+          "bytes": 860890
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/catalogue_hardcover_01_diff_2k.jpg",
+          "sha256": "d988043ae156deff56425864e576fbf35f994a337137c5e74d5a6913fb744274",
+          "bytes": 603521
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/decorative_book_set_01/catalogue_softcover_01_nor_gl_2k.exr",
+          "sha256": "096ab943ab6c5d51841b8fa352c3895e84636ee1eb85402ce40cc558c4d1bbf5",
+          "bytes": 2664358
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover25_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover25_2k.png",
+          "sha256": "9fdbf15b0a87b36e431335bc61c0e2825c014aca7c2793b9cf0908efc812f856",
+          "bytes": 2129273
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover52_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover52_2k.png",
+          "sha256": "ccb76a4c513d948b2e29970c63017b401145f12e2a347fff6380df3b6dd05313",
+          "bytes": 544443
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/decorative_book_set_01/catalogue_hardcover_01_nor_gl_2k.exr",
+          "sha256": "69e464b1ca694a3d608932d719b0ca522c65b2db59781750b4e6baf4c7062a43",
+          "bytes": 2678149
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover71_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover71_2k.png",
+          "sha256": "3a2877855804467d4675c0fbb098ecfab410cf080df2ca48b85231ce5eb81a0e",
+          "bytes": 1847807
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover73_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover73_2k.png",
+          "sha256": "be8a64e654b77d9824f3c26d8c6b3a2e864bb1c9c48c56a2a5d231e6022601b8",
+          "bytes": 1084301
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/magazine_01_diff_2k.jpg",
+          "sha256": "66c567d6ae2d8ab8fd4718d049b1e24a24bf1cca8ad03d51f6541f5636d34932",
+          "bytes": 655729
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover86_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover86_2k.png",
+          "sha256": "7a30f18ae58d52d8bda9afdedff66727eec400e384498a198b58103e0add83aa",
+          "bytes": 2407814
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover82_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover82_2k.png",
+          "sha256": "a7e404f1d8d9425135458a8ae5e89f7aada6fa28c55f928a80f801874e92a755",
+          "bytes": 1191700
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover64_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover64_2k.png",
+          "sha256": "dcc89354721a16635f276d9a9023d9ef3b1cc548ed545e8f191951f49ce44ba9",
+          "bytes": 273985
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/catalogue_softcover_01_diff_2k.jpg",
+          "sha256": "38683d6ae3422c549023373e0aba9c1b3b4d95a463b435e917a2327cb1deb92a",
+          "bytes": 605571
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover06_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover06_2k.png",
+          "sha256": "2f0ceb949603035944ea154a8eb0fc22961abe0386caf3fe4475824d06018580",
+          "bytes": 1549740
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/decorative_book_set_01/book_hardcover_01_nor_gl_2k.exr",
+          "sha256": "3d1d9108313d66953014d32c42fd2aeda7a3b56c8ce0f6137ce12f2ab1f5e9e4",
+          "bytes": 2936269
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover02_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover02_2k.png",
+          "sha256": "159bc449fa00ac1a887a13fc166fa91fd6d16ade69e642c2a29f43ad7f575436",
+          "bytes": 2564657
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/decorative_book_set_01/book_softcover_01_nor_gl_2k.exr",
+          "sha256": "2224e57d3639384f4822d4af1da58b647b62d39e3e8666de11907943c4243080",
+          "bytes": 2817178
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover24_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover24_2k.png",
+          "sha256": "0cfc56a82fc47c1a64a53472b5273821b8752b9b42bcafe8a000907f792f5302",
+          "bytes": 3578499
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover23_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover23_2k.png",
+          "sha256": "ff111027c0dc8561648979fea7ecc037af29ab35be74c17e44601f0c5137a9fa",
+          "bytes": 442804
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover16_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover16_2k.png",
+          "sha256": "f672b589dd6a21b9f8087f05a3b0394a5217dc30b5e6a7349f85d8c215406d6b",
+          "bytes": 1320790
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover35_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover35_2k.png",
+          "sha256": "7faa95542dd26fb26940ec8dafddb638bf0bfe7e581528c5a7a0592d107bd8c1",
+          "bytes": 4969799
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/magazine_01_roughness_2k.jpg",
+          "sha256": "4c9789b1d6bf74eeadf2c5f0fc9f14bd57eaf01607825a5ea1baf0e587a83e8a",
+          "bytes": 408876
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover42_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover42_2k.png",
+          "sha256": "2ced69a633f47f4f930b062533e1690ce2b3a41ddf36d080dae75dc6816ad039",
+          "bytes": 2225395
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_cover60_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_cover60_2k.png",
+          "sha256": "2c219d1e1d17cb1b7c1e980345bac1fe1d6520e374fc32403934174d374dae71",
+          "bytes": 1383971
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover68_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover68_2k.png",
+          "sha256": "7b7a2942c4ce438fa4f2bf42aaab0f3ed87bcc12d196a1ec02edc42770b125e0",
+          "bytes": 2293416
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/catalogue_softcover_01_roughness_2k.jpg",
+          "sha256": "42dd889b7f8a35d9cc47427ae1b91f05fc93b258b96e16480d965b5eb526f711",
+          "bytes": 455430
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover28_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover28_2k.png",
+          "sha256": "2a154f1a0a3b9c60f306137c9285683063082de7558e915df89c32010df99b81",
+          "bytes": 1330674
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/book_softcover_01_diff_2k.jpg",
+          "sha256": "9a2033eed3b9133b7d6c22042e2e88330bb36247dfbbf2dfeada49a8e8a6f6a2",
+          "bytes": 603468
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover39_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover39_2k.png",
+          "sha256": "2b8ec2f8554a11aa2690e1149ccc72fa3a8dbf21366a23a1d7214999c626ca9a",
+          "bytes": 1445529
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover89_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover89_2k.png",
+          "sha256": "2d29eb6e8c2c89bbb7594cb1aa71dafa5ca35a46edf0b352299c20052ccf6c4f",
+          "bytes": 2530034
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_cover57_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_softcover_01_cover57_2k.png",
+          "sha256": "69b2e98bec2c9411098a304d6a3a80ae250b569a1e4cbd326e855836cd3e977b",
+          "bytes": 284336
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover31_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover31_2k.png",
+          "sha256": "89c3daf5fdf45e6f713e6251ed5ccbfa5a988a7b7d3b061443251eeb2c5fc455",
+          "bytes": 2738913
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover46_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover46_2k.png",
+          "sha256": "558072f25ce91933d1ee286b3080e6f54a142c2540813d8070f69b19565136a7",
+          "bytes": 1940643
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover74_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover74_2k.png",
+          "sha256": "d34494be4d8dcc76733215c17e1865de9062ba5eea021d3d4490d51baae8a528",
+          "bytes": 1688911
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover75_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover75_2k.png",
+          "sha256": "6b93cf50cd4ba4cd98111f1d7defcf9281e049f00a4bf881185834401502182f",
+          "bytes": 2944988
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover79_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover79_2k.png",
+          "sha256": "06b3550cb9478bd30a7098ff9e36d283a8095995d75b43eeae912751ff2aeb57",
+          "bytes": 855837
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover78_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover78_2k.png",
+          "sha256": "fc223b66b1a18738768e78ebcf3dbc1566a255c642c29ee2e9e392d23e64ad7d",
+          "bytes": 883182
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover76_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover76_2k.png",
+          "sha256": "62748d1ed0e27f361886ca22bcca33a9b1221e8ae4b614cecbb9364258cef2ba",
+          "bytes": 11778471
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover77_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover77_2k.png",
+          "sha256": "bf2addb522edcafbec27d35af8445acdd3d5d42953adbd2dce1b0d30b7041c01",
+          "bytes": 1782644
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/decorative_book_set_01/book_hardcover_01_diff_2k.jpg",
+          "sha256": "7eb44b50e00da2236828c54edb58cd4b9983fa52abf86e9112ad9d8e66751819",
+          "bytes": 624422
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover13_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover13_2k.png",
+          "sha256": "6260fd0d5fc58af25f058bf11df0d064bac4fa13136e20493a6e9e152ee496af",
+          "bytes": 2727445
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover20_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover20_2k.png",
+          "sha256": "7efb85bdbf1a56f5edb889cd79b82f590f99fed146e7adc7e58998a1523e5f91",
+          "bytes": 1636964
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover70_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover70_2k.png",
+          "sha256": "4d827c0ff512a106ab097ee5a4470b841c45a7703ebcf2d9bdf83efdb7908a56",
+          "bytes": 3629151
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover22_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover22_2k.png",
+          "sha256": "9051c9d23bcb1ecd2889219fb838eb73ee225de7a887ff4b5213284c5e4ea303",
+          "bytes": 978239
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover21_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover21_2k.png",
+          "sha256": "bd7ad42c144782fe4874410c439fbd7cc5ccb8a7bf239522a739e51de31d18ce",
+          "bytes": 2199940
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_cover44_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_cover44_2k.png",
+          "sha256": "05010395274112fa0c9bc060ab908116522156a49d5d88a04ca717f944d332cc",
+          "bytes": 2572166
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover15_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover15_2k.png",
+          "sha256": "c58d67377cca42e20ff2f81751a5c211b6987ba0d5275fb254fe2fd0fa12d276",
+          "bytes": 710159
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover19_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover19_2k.png",
+          "sha256": "d24a75909b8f9ca0980a83328c36edf50864430da49002fd5a1eb6fc54e5c3ea",
+          "bytes": 1560321
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_mask03_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_mask03_2k.png",
+          "sha256": "67a93bab7a2f4ecd4c245dc37a7db33b4d486035b1438756607a14aa88f92427",
+          "bytes": 23972
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover18_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover18_2k.png",
+          "sha256": "772ffe94a4cd6c993f1c151491056da76af6a50d648a55e2d272611fb9386c05",
+          "bytes": 1225676
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_mask03_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_softcover_01_mask03_2k.png",
+          "sha256": "9ae1607be5d4c19495fceb78ffd9fc195620ac9daa431be0b32855418de901d2",
+          "bytes": 17654
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_mask01_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_softcover_01_mask01_2k.png",
+          "sha256": "817c358c7a5a0106b0d1d6e09e5ee449c58ea629b72b2d5fbba2010069a6f05f",
+          "bytes": 45655
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover53_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover53_2k.png",
+          "sha256": "b81f8d139004f2333112908b8b5b123771ae42ca43f0e146b9a3f46e87ab6e54",
+          "bytes": 2452156
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover54_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover54_2k.png",
+          "sha256": "2f58304d269cf7c57c9e5ccb6462074f0903d3fac80cd543e22f9e4602678ef0",
+          "bytes": 1516468
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover49_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover49_2k.png",
+          "sha256": "573e949cd4cb7c1d5fc38f53393e235e9cb919b284157b1d8043419a15a6f2a3",
+          "bytes": 2504631
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover41_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover41_2k.png",
+          "sha256": "f1f0fa6d2c37a77279f352bd401e089a58d7a52f90674fbd23d642e2c47d2264",
+          "bytes": 647828
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_mask01_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_mask01_2k.png",
+          "sha256": "e343dee413bf6229e5f8dcdf6d061e840fb295eb5faca192b2759c24060ac11c",
+          "bytes": 46846
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover47_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover47_2k.png",
+          "sha256": "4d3d3111877382bc1d6ba6f472497373d2666c58128562e818c59dabd0860e43",
+          "bytes": 760155
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover01_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover01_2k.png",
+          "sha256": "18ec8e8b07e736cfb3d447bdf448a0ea62f079dbf8c22100a2bf8552244cbbe9",
+          "bytes": 1842149
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover05_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover05_2k.png",
+          "sha256": "6a0a96610bb4129ddaf76212d8b407ace89d1e9e75339d7544feb951d8fe5e10",
+          "bytes": 1578547
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover09_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover09_2k.png",
+          "sha256": "6ef47dc6ae80ad71142d4b8d972de8bcb2362e5b598cb7acc71e9f5509a6eac3",
+          "bytes": 1223621
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover87_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover87_2k.png",
+          "sha256": "af38e60c7079e6af9b5618762bd2f7a773d414123e2c7349eac3e5ed1eb03e56",
+          "bytes": 5140154
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover45_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover45_2k.png",
+          "sha256": "ca0fc8e3f68cc1a427cc9de1187f485b24801f6d53a821a6ab7fa7ea747f6127",
+          "bytes": 547730
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover85_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover85_2k.png",
+          "sha256": "8c4d4281d8b7f30c157754cc6765d1feaed3396e7be08f63de39e0908d241712",
+          "bytes": 2194251
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover32_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover32_2k.png",
+          "sha256": "ab9486e793de6ae91de7a1c059c3cf1f089649882835c4f2606257f8d7e125c7",
+          "bytes": 2038286
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover83_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover83_2k.png",
+          "sha256": "1463544b815a4354a2869cb371ccbf29758acaa65650717bccdc7166af4a9ba8",
+          "bytes": 2948272
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover38_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover38_2k.png",
+          "sha256": "a11fdb686c7053559a9a4cb124d777a14a5efebed351927d32c4b2ff0cb9247a",
+          "bytes": 392144
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_cover26_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_softcover_01_cover26_2k.png",
+          "sha256": "749ea325bac575b7143ed6b44f5ad8408fdc3cc7058c8bf29dc2026faa7fccb7",
+          "bytes": 1178727
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover88_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover88_2k.png",
+          "sha256": "ed2ef221dd7e6d9a9f0a974379038cd2a652a1d40d8d5a738c7983a69c90c151",
+          "bytes": 830254
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover67_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover67_2k.png",
+          "sha256": "ef5f7212a65ef71fe78b00119664100bc3514972b953151a26dc24b3a34976ba",
+          "bytes": 2478685
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover63_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover63_2k.png",
+          "sha256": "8744a96fe45fc7125651966154d257d8b3d1dffc7af108d49b68cf13d16e16d8",
+          "bytes": 295435
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover07_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover07_2k.png",
+          "sha256": "f797c6ed8cf606fad44bcf020a48bb8e7c1715884ce518823dadbf32c17da091",
+          "bytes": 3546553
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_cover55_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_cover55_2k.png",
+          "sha256": "6232423c55af7a7bea4bf8d5d9cd0630f16427acdc8a4dc22d3df55c74ad498c",
+          "bytes": 2097973
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover81_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover81_2k.png",
+          "sha256": "452762cd04f9499f3dd5ce47c3f33a36cedef45525c835fdfeb956a5305bc0ea",
+          "bytes": 1091366
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover08_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover08_2k.png",
+          "sha256": "d15afc6d909f2becc5c02dc4c3c6d4266c6ac7f257dd74d4e4c94470ac47cc91",
+          "bytes": 3127447
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/decorative_book_set_01/magazine_01_nor_gl_2k.exr",
+          "sha256": "8c7611f4b3a0d2e25d9824aee34b89223233853315fb55146d1eb343743ad17d",
+          "bytes": 2848766
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover17_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover17_2k.png",
+          "sha256": "51af75b8ae0a7107fb42a47a75c3e06bfad10519c10e47104e808d4b09a634a2",
+          "bytes": 2100237
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_softcover_01_mask02_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_softcover_01_mask02_2k.png",
+          "sha256": "bfdf8c0b2dd6fcd553aecd29606b0aa16d56cbeac13f4bcb2156bb524be6f855",
+          "bytes": 6164
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover62_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover62_2k.png",
+          "sha256": "1e40126994f9523b4c72f9a069b66f6447ac5ab18336ee588ff003dee174854c",
+          "bytes": 885724
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover37_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover37_2k.png",
+          "sha256": "46c45c6dc2b1020d07d774933b7b273ce98f5f950f364e7d43962037c119e690",
+          "bytes": 1089915
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover11_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover11_2k.png",
+          "sha256": "87c52efb5ca2ef8d3b6d6550dd2fc19a6003e7addd41069f649bf4ac4815ac6e",
+          "bytes": 925286
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover43_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover43_2k.png",
+          "sha256": "527ace7bc6d35f77c5f129e628fda9c5dd1650eb870aac58b1a5b5d16bf646c3",
+          "bytes": 3542281
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover04_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover04_2k.png",
+          "sha256": "803fa4a9da1d96a56690978a5704f118b400ab808ad6628c907d886400280fd8",
+          "bytes": 1605175
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover80_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover80_2k.png",
+          "sha256": "1e578b78038f2d57e619b2422ec86f8670efffc6911696247591a60eafcb60a1",
+          "bytes": 3477383
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_mask02_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_mask02_2k.png",
+          "sha256": "6886f006a1afeeea384e3001978383001ed5801b190a1262c1248ae70a3067c7",
+          "bytes": 5898
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_mask02_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_mask02_2k.png",
+          "sha256": "a185a9b39f27db593601eb704ddcaac10b75b32da14c8dac95936b1ca0fe7cd3",
+          "bytes": 6191
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\catalogue_hardcover_01_cover03_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/catalogue_hardcover_01_cover03_2k.png",
+          "sha256": "4d838ebddf1d60fad4594e101ff3078f01c11dc941a79e870ecdfcbea6ac9fd2",
+          "bytes": 2433178
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover51_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover51_2k.png",
+          "sha256": "1ce5020c16e89cbdd6bf99e9dec3f3790db92fd1f54f781c120b9448e2e372c8",
+          "bytes": 4554604
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover50_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover50_2k.png",
+          "sha256": "66dd92d5967b06064a94a3fce291f2cceba8e34095a08ca530bd12854be13989",
+          "bytes": 2283026
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover48_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover48_2k.png",
+          "sha256": "3ecd645057d6107b60bcd1e85a7979ae9375f74162ad873a1956c0605c0b6f2f",
+          "bytes": 3853175
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_hardcover_01_cover66_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_hardcover_01_cover66_2k.png",
+          "sha256": "8d5ab0c49edecc5f1f0476f09b51a6e624620530bb0d8bf335bf87c8bb9ce7a8",
+          "bytes": 1679148
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\magazine_01_cover72_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/magazine_01_cover72_2k.png",
+          "sha256": "d89163497f5a2134a5fb00792999c6c4ffba62d2c0de73d0a77cd78ca468d7e8",
+          "bytes": 1369370
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover40_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover40_2k.png",
+          "sha256": "740c01ea03d6448b54eaf8a032ef82a7c28cf0345f9e5d397790c756edca6f0c",
+          "bytes": 1418293
+        },
+        {
+          "path": "decorative_book_set_01\\textures\\book_softcover_01_cover33_2k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/decorative_book_set_01/book_softcover_01_cover33_2k.png",
+          "sha256": "fc3adde1af60600ecd5f707bab35e993381e0100da7268820541adbe97d86530",
+          "bytes": 649976
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "asset_id": "herringbone_parquet",
+      "api": "https://api.polyhaven.com/files/herringbone_parquet",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "herringbone_parquet\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_parquet/herringbone_parquet_diff_2k.jpg",
+          "sha256": "8305c12adf1da61f4d267611948bfdc9293c9b9915da64e41cc1ab68c0167ff1",
+          "bytes": 3482793
+        },
+        {
+          "path": "herringbone_parquet\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_parquet/herringbone_parquet_nor_gl_2k.jpg",
+          "sha256": "8891325197ab8a77689506118fade7bc812944a03bcce47b802e4b8742e590cd",
+          "bytes": 1854683
+        },
+        {
+          "path": "herringbone_parquet\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_parquet/herringbone_parquet_rough_2k.jpg",
+          "sha256": "9fd86e1c5bff348625bab72091d7ea2fa80d197f8e4a5452b378ce8ae0abd9e5",
+          "bytes": 2285252
+        },
+        {
+          "path": "herringbone_parquet\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_parquet/herringbone_parquet_ao_2k.jpg",
+          "sha256": "ea68a86975120133ce33e561d43c5f18d8fb59344aafac63a1d5be0a80a2f43b",
+          "bytes": 1658932
+        },
+        {
+          "path": "herringbone_parquet\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/herringbone_parquet/herringbone_parquet_disp_2k.png",
+          "sha256": "b73453156a33bab35d37abb29925960694b314ece21955338a19a56ce273bbd1",
+          "bytes": 6578146
+        }
+      ]
+    },
+    {
+      "asset_id": "patterned_plaster_wall",
+      "api": "https://api.polyhaven.com/files/patterned_plaster_wall",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "patterned_plaster_wall\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_plaster_wall/patterned_plaster_wall_diff_2k.jpg",
+          "sha256": "812dec391af0028873203ac3acdf817525f10aab0a5c322135e8a5cdf8aabe64",
+          "bytes": 3708200
+        },
+        {
+          "path": "patterned_plaster_wall\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_plaster_wall/patterned_plaster_wall_nor_gl_2k.jpg",
+          "sha256": "14420dca25dc892943f1dcbb2528cc5beb03e403d26820e4d3c0379585727e73",
+          "bytes": 4028276
+        },
+        {
+          "path": "patterned_plaster_wall\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_plaster_wall/patterned_plaster_wall_rough_2k.jpg",
+          "sha256": "e7125b2473023a72d0953985430266e8382f4d5f7aaf3623cce406c544a917ed",
+          "bytes": 1681162
+        },
+        {
+          "path": "patterned_plaster_wall\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_plaster_wall/patterned_plaster_wall_ao_2k.jpg",
+          "sha256": "c1c6b5c47c94187e2d35485f7a621dbfa4bd509ef0e483d922e979a92cfa0152",
+          "bytes": 1891658
+        },
+        {
+          "path": "patterned_plaster_wall\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/patterned_plaster_wall/patterned_plaster_wall_disp_2k.png",
+          "sha256": "01db450b94da1d4952ac16db4e058bf745a905708df2600a4aa4f8f2a9f72a63",
+          "bytes": 6237029
+        }
+      ]
+    },
+    {
+      "asset_id": "decrepit_wallpaper",
+      "api": "https://api.polyhaven.com/files/decrepit_wallpaper",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "decrepit_wallpaper\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_diff_2k.jpg",
+          "sha256": "6a16d2c30016b98cce1176e85c64075fe48255d0302e7d7b9f71198fbe818cf1",
+          "bytes": 3325490
+        },
+        {
+          "path": "decrepit_wallpaper\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_nor_gl_2k.jpg",
+          "sha256": "95507032d5039128729d132c0a5ce76e3fa0e43c8db077b480498ab6cbb42ed9",
+          "bytes": 2906832
+        },
+        {
+          "path": "decrepit_wallpaper\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_rough_2k.jpg",
+          "sha256": "524833c0da045ce27e2ae11936284fea130e6e18e7463e10648fdc701dad5766",
+          "bytes": 1660507
+        },
+        {
+          "path": "decrepit_wallpaper\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/decrepit_wallpaper/decrepit_wallpaper_ao_2k.jpg",
+          "sha256": "3f3982a6ca6c1aa557c37652f978d6932e5227dcf2175b4d5e33f4797d775dec",
+          "bytes": 1770378
+        },
+        {
+          "path": "decrepit_wallpaper\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/decrepit_wallpaper/decrepit_wallpaper_disp_2k.png",
+          "sha256": "ba8112a155874a775330a091e9ce4d1f55d92b0eaa9d86e5e5ae482b8d3cc101",
+          "bytes": 5448717
+        }
+      ]
+    },
+    {
+      "asset_id": "marble_tiles",
+      "api": "https://api.polyhaven.com/files/marble_tiles",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "marble_tiles\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_diff_2k.jpg",
+          "sha256": "9a73fe867cf0c4a14b903542106dee4e33a1de8abf942b1725ff679c00492668",
+          "bytes": 3246069
+        },
+        {
+          "path": "marble_tiles\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_nor_gl_2k.jpg",
+          "sha256": "632eda29b682fb3757fc5d646e53577f80d1546985bf2adae04ec6c4c4c84df0",
+          "bytes": 2439351
+        },
+        {
+          "path": "marble_tiles\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_rough_2k.jpg",
+          "sha256": "2692b2228443814fb762c39e5f829c3c4be07826264c7f6e19934e0f9b7c52b4",
+          "bytes": 2664466
+        },
+        {
+          "path": "marble_tiles\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_tiles/marble_tiles_ao_2k.jpg",
+          "sha256": "0b8841a786a8cab4401be43f19d8fe8a53bbae94824c61d7f74d48a7b85339a6",
+          "bytes": 2146628
+        },
+        {
+          "path": "marble_tiles\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/marble_tiles/marble_tiles_disp_2k.png",
+          "sha256": "ea61ec5b772de36e47d8ab1c521d4beeb34868372c984bf57f2fd091565c0d0a",
+          "bytes": 6057619
+        }
+      ]
+    },
+    {
+      "asset_id": "dark_paneled_wood",
+      "api": "https://api.polyhaven.com/files/dark_paneled_wood",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "dark_paneled_wood\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_diff_2k.jpg",
+          "sha256": "02279c4207c9534caa2b9112b90f33670df5adf8807ca437fca7ddfe3ab9c1d0",
+          "bytes": 2575269
+        },
+        {
+          "path": "dark_paneled_wood\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_nor_gl_2k.jpg",
+          "sha256": "64c03fd1861ebda23ea16c1f807e48186cc7166241df50f09be6777d6749bd70",
+          "bytes": 4035722
+        },
+        {
+          "path": "dark_paneled_wood\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_rough_2k.jpg",
+          "sha256": "f94c9b62f0272114f74895d12b8c3000e64f6121944c08c219a83a4940f27e5e",
+          "bytes": 2856376
+        },
+        {
+          "path": "dark_paneled_wood\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_paneled_wood/dark_paneled_wood_ao_2k.jpg",
+          "sha256": "6375c16da309a63943c2f7203c59addd8ebf7b3cea81c651a0e4adb2ff040582",
+          "bytes": 1928867
+        },
+        {
+          "path": "dark_paneled_wood\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dark_paneled_wood/dark_paneled_wood_disp_2k.png",
+          "sha256": "c84f09353b2ad32322735453695dd1a58d3597627091a87b37911bd1f1f1e38e",
+          "bytes": 5348082
+        }
+      ]
+    },
+    {
+      "asset_id": "lacquered_cherry_wood",
+      "api": "https://api.polyhaven.com/files/lacquered_cherry_wood",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "lacquered_cherry_wood\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+          "sha256": "15728956eae2ae99a4d23e69f94f9690a063477e253c92d04c7109b7702332b8",
+          "bytes": 2694321
+        },
+        {
+          "path": "lacquered_cherry_wood\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+          "sha256": "82464d2d317e36ef59c1d1007c5c104868b83a869318dc0a1f0f3d21f65332a5",
+          "bytes": 667293
+        },
+        {
+          "path": "lacquered_cherry_wood\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_rough_2k.jpg",
+          "sha256": "e1d7ec1e5d030e764b8bcad07048a7e197fae4498e57c29facc83d726e44a290",
+          "bytes": 2589669
+        },
+        {
+          "path": "lacquered_cherry_wood\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_ao_2k.jpg",
+          "sha256": "9e35cd73d6609b8cd0959a9de01c92854f0a91ebd6f2bf9d2ce7632562bcebde",
+          "bytes": 1904600
+        },
+        {
+          "path": "lacquered_cherry_wood\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/lacquered_cherry_wood/lacquered_cherry_wood_disp_2k.png",
+          "sha256": "8b138b81f2900e95848d9f54dbb09a14a8e6ff47f41f1528b7697094a6d051b0",
+          "bytes": 6024142
+        }
+      ]
+    },
+    {
+      "asset_id": "fabric_pattern_07",
+      "api": "https://api.polyhaven.com/files/fabric_pattern_07",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "fabric_pattern_07\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_col_1_2k.jpg",
+          "sha256": "1f4941638b890d4535b1078067be8a831ca302d1e696ed959b4e4512de893cba",
+          "bytes": 2650991
+        },
+        {
+          "path": "fabric_pattern_07\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_nor_gl_2k.jpg",
+          "sha256": "84f15ee5f6b63e7e224051a22426c751cc1fe15a794efd001ebfdb5f84828602",
+          "bytes": 2572375
+        },
+        {
+          "path": "fabric_pattern_07\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_rough_2k.jpg",
+          "sha256": "be3e311614ee6f31d4cb4a774ed678b7a64189d3e1a55ad71033142185da270a",
+          "bytes": 1657764
+        },
+        {
+          "path": "fabric_pattern_07\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_ao_2k.jpg",
+          "sha256": "3289c92d1f085321c753934efccdada4170b8dc86b29a786a81582975d5e0443",
+          "bytes": 1387251
+        }
+      ]
+    },
+    {
+      "asset_id": "marble_01",
+      "api": "https://api.polyhaven.com/files/marble_01",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "marble_01\\diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+          "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48",
+          "bytes": 1269188
+        },
+        {
+          "path": "marble_01\\normal_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_nor_gl_2k.jpg",
+          "sha256": "d5e17ccb2913adbf28fcb781fddf0aa711259ddea6c1c918442f9a3589aa4660",
+          "bytes": 409581
+        },
+        {
+          "path": "marble_01\\roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_rough_2k.jpg",
+          "sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a",
+          "bytes": 281388
+        },
+        {
+          "path": "marble_01\\ao.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_ao_2k.jpg",
+          "sha256": "e0d535b591430f1ebfd8ffa38086949bb074ae470f6fec7f3dcd55f594f52d4e",
+          "bytes": 999921
+        },
+        {
+          "path": "marble_01\\displacement.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/marble_01/marble_01_disp_2k.png",
+          "sha256": "d27d667db4e63e49c109f1afe74c00fcc7d9f579af8d611a441380985ab11587",
+          "bytes": 7618283
+        }
+      ]
+    }
+  ]
+}

@@ -6,3 +6,21 @@ build/
 .runtime/
 samples/audio/*.wav
 samples/rea-managed-sample/*.exe
+
+# Unity machine-local caches and non-redistributable Gawain source assets
+game/unity/BlackwoodHouse/Library/
+game/unity/BlackwoodHouse/Temp/
+game/unity/BlackwoodHouse/Logs/
+game/unity/BlackwoodHouse/obj/
+game/unity/BlackwoodHouse/UserSettings/
+game/unity/BlackwoodHouse/Assets/ThirdParty/Gawain/
+
+# Reproducible binary asset payloads stay local; GUIDs and manifests remain tracked
+game/unity/BlackwoodHouse/Assets/ThirdParty/PolyHaven/**/*.fbx
+game/unity/BlackwoodHouse/Assets/ThirdParty/PolyHaven/**/*.jpg
+game/unity/BlackwoodHouse/Assets/ThirdParty/PolyHaven/**/*.png
+game/unity/BlackwoodHouse/Assets/ThirdParty/PolyHaven/**/*.exr
+game/unity/BlackwoodHouse/Assets/ThirdParty/PeopleSansPeople/**/*.fbx
+game/unity/BlackwoodHouse/Assets/ThirdParty/PeopleSansPeople/**/*.png
+game/unity/BlackwoodHouse/Assets/ThirdParty/PeopleSansPeople/**/*.tga
+game/unity/BlackwoodHouse/Assets/Generated/Materials/Maps/*.png

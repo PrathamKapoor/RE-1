@@ -224,5 +224,48 @@
             "license": "Microsoft Windows/.NET Framework terms; not redistributed",
             "integration": "Compiled the original ChargeCounter fixture for REA managed-static validation"
         }
-    ]
+    ],
+    "unity_visual_slice": {
+        "engine": {
+            "name": "Unity Editor and Universal Render Pipeline",
+            "version": "Unity 6000.7.0f1 native Windows ARM64; URP blank template 17.3.2; URP package 17.7.0; Unity CLI 1.3.0",
+            "source": "Installed through Unity Hub and Unity's verified official CLI installer",
+            "license": "Unity runtime and editor terms; no proprietary RE1 content included",
+            "integration": "Native editor executed successfully and generated game/unity/BlackwoodHouse/Assets/Scenes/VisualSlice.unity; rendered acceptance is recorded separately"
+        },
+        "assets": [
+            {
+                "name": "Poly Haven selected mansion models and PBR materials",
+                "version": "API-selected 2K FBX and texture packages; per-file MD5 verified during download and SHA-256 recorded in manifest",
+                "source": "https://polyhaven.com/ and https://api.polyhaven.com/",
+                "license": "CC0-1.0; https://polyhaven.com/license",
+                "permission": "Local use, modification and redistribution permitted; source URLs and hashes retained",
+                "integration": "18 model packs and 8 architectural PBR texture sets downloaded, 279 files; 15 model packs integrated for furniture, doors, frames, lamps, clocks, sculpture and books, with all 8 texture sets used",
+                "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/PolyHaven.json",
+                "manifest_sha256": "55c75d25ef3aed26750563a48cc41fe3615b2c22b487c27c84e534970ff50551",
+                "limitations": "lantern_chandelier_01 was replaced by brass_candleholders after unreadable rendered geometry. hanging_picture_frame_01 and hanging_picture_frame_02 were rejected after imported glass bounds reached 23.57 by 33.37 metres and 20.41 by 30.69 metres; only fancy_picture_frame_01 is used for framed artwork"
+            },
+            {
+                "name": "Unity PeopleSansPeople realistic human and locomotion subset",
+                "version": "0026dedf5fe7364db4f60a5c22a91d90e1c7b2f5",
+                "source": "https://github.com/Unity-Technologies/PeopleSansPeople",
+                "license": "Apache-2.0; LICENSE.md retained beside imported assets",
+                "permission": "Use, modification and redistribution permitted with licence and notices; only People and Animations_all subsets imported",
+                "integration": "65 verified files, 98,922,263 bytes; PSP_Person humanoid, four albedo variants, normal maps, supplied prefabs and idle/walk/run animation clips",
+                "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/PeopleSansPeople.json",
+                "manifest_sha256": "70d36edc7f4d0dea2d6f2a502e06cf9633260d56b95dfd5290921c66dac5df77",
+                "limitations": "Visual quality and animation retargeting require actual rendered inspection; import alone is not artistic acceptance"
+            },
+            {
+                "name": "The Heretic digital human — Gawain",
+                "version": "15e3fe2c88fe5c5064ad753ee9d121060eab867a",
+                "source": "https://github.com/Unity-Technologies/com.unity.demoteam.digital-human.sample",
+                "license": "Unity asset EULA; educational/non-commercial use and embedded digital-media distribution only; required attribution retained",
+                "permission": "Local non-commercial integration and modification; raw source assets are excluded from Git and may not be redistributed independently",
+                "integration": "Local Gawain prefab with its original Generic avatar, native bind pose and supplied walk cycle, plus URP materials for skin, eyes, hair and clothing; Generic avatar validated and scene generated",
+                "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/Gawain.json",
+                "limitations": "Rendered quality and retargeted animation require inspection; Gawain is an original licensed character, not Chris Redfield or an RE1 asset"
+            }
+        ]
+    }
 }

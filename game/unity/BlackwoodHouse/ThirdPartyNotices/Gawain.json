@@ -1,0 +1,10 @@
+{
+  "name": "The Heretic digital human — Gawain",
+  "source": "https://github.com/Unity-Technologies/com.unity.demoteam.digital-human.sample",
+  "revision": "15e3fe2c88fe5c5064ad753ee9d121060eab867a",
+  "license_file": "ThirdPartyNotices/Gawain-LICENSE.md",
+  "attribution": "\"The Heretic\" character art courtesy of Unity Technologies ApS © 2020",
+  "permission": "Educational or non-commercial use and distribution only as incorporated and embedded components of digital media; modification permitted; attribution required",
+  "local_assets": "Assets/ThirdParty/Gawain; acquired with Git LFS and excluded from Git because raw source-asset redistribution is not granted",
+  "integration": "Local Gawain prefab, original Generic avatar, native bind pose and supplied locomotion, and URP material conversion; rendered verification pending"
+}
