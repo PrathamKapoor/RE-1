@@ -394,11 +394,22 @@ def main() -> int:
     parser.add_argument("--duration-budget", type=int, default=900)
     parser.add_argument("--continue", dest="continue_session", action="store_true")
     parser.add_argument("--gemini-plan", action="store_true")
+    parser.add_argument("--attach", action="append", type=Path, default=[],
+                        help="Attach a file to an OpenCode prompt; repeat for multiple images")
     args = parser.parse_args()
+    argv = None
+    if args.attach:
+        if args.runtime not in {"nemotron", "flash"}:
+            parser.error("--attach is supported only for OpenCode runtimes")
+        prompt = args.prompt_file.read_text(encoding="utf-8-sig")
+        argv = build_command(args.runtime, args.worktree.resolve(), prompt, args.log_dir.resolve(),
+                             args.continue_session, args.gemini_plan)
+        for attachment in args.attach:
+            argv[-1:-1] = ["--file", str(attachment.resolve())]
     record = run_worker(
         task_id=args.task_id, runtime=args.runtime, worktree=args.worktree,
         prompt=args.prompt_file.read_text(encoding="utf-8-sig"), log_dir=args.log_dir,
-        ledger_path=args.ledger, duration_budget=args.duration_budget,
+        ledger_path=args.ledger, duration_budget=args.duration_budget, argv=argv,
         continue_session=args.continue_session, gemini_plan=args.gemini_plan,
     )
     print(json.dumps(record, indent=2, ensure_ascii=False))
