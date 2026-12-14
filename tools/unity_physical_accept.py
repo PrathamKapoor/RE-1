@@ -83,6 +83,8 @@ def main():
     user32.ClientToScreen.restype = wintypes.BOOL
     user32.GetForegroundWindow.argtypes = []
     user32.GetForegroundWindow.restype = wintypes.HWND
+    user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+    user32.SetForegroundWindow.restype = wintypes.BOOL
     user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
     user32.SetWindowPos.restype = wintypes.BOOL
     user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
@@ -98,13 +100,25 @@ def main():
     enum_proc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 
     def sha256(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
+    package_files = sorted(path for path in launcher.parent.rglob("*") if path.is_file())
+    package_digest = hashlib.sha256()
+    for path in package_files:
+        relative = path.relative_to(launcher.parent).as_posix()
+        package_digest.update(f"{relative}\0{sha256(path)}\n".encode("utf-8"))
 
     report = {
         "task_id": "C-PHYSICAL-001",
         "status": "running",
         "launcher": str(launcher),
         "launcher_sha256": sha256(launcher),
+        "package_tree_sha256": package_digest.hexdigest(),
+        "package_file_count": len(package_files),
         "source_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "source_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip()),
         "input_method": "Windows user32 physical scancodes and relative mouse events",
@@ -116,6 +130,9 @@ def main():
     engine_dll = launcher.parent / "UnityPlayer.dll"
     if engine_dll.is_file():
         report["unity_player_sha256"] = sha256(engine_dll)
+    game_assembly = launcher.parent / "BlackwoodHouse_Data" / "Managed" / "BlackwoodHouse.dll"
+    if game_assembly.is_file():
+        report["game_assembly_sha256"] = sha256(game_assembly)
     process = None
     hwnd = None
     held = set()
@@ -151,6 +168,7 @@ def main():
         if user32.GetForegroundWindow() != hwnd:
             user32.ShowWindow(hwnd, 9)
             user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 3)
+            user32.SetForegroundWindow(hwnd)
             rect = wintypes.RECT()
             if not user32.GetClientRect(hwnd, ctypes.byref(rect)):
                 raise ctypes.WinError(ctypes.get_last_error())
@@ -335,6 +353,7 @@ def main():
         process_started = time.monotonic()
         process = subprocess.Popen([
             str(launcher), "-blackwood-telemetry", str(telemetry),
+            "-blackwood-save-dir", str(evidence / "save"),
             "-screen-width", "1280", "-screen-height", "720", "-screen-fullscreen", "0",
         ], cwd=str(launcher.parent))
         report["pid"] = process.pid
@@ -391,6 +410,32 @@ def main():
         capture("05-mouse-camera.png")
         mouse(-120, 0)
 
+        hold_until(0x53, lambda current: position(current)["z"] < -2.1, timeout=8.0)
+        tap(0x45)
+        fuse = snapshot()
+        check(report, "collect hall fuse", {"inventoryCount": 0, "fuseOwned": False}, {"inventoryCount": fuse["inventoryCount"], "fuseOwned": fuse["fuseOwned"]}, fuse["fuseOwned"] and fuse["inventoryCount"] >= 1, "physical E pickup adds the fuse to inventory")
+        capture("05-fuse-pickup.png")
+
+        tap(0x09)
+        inventory = snapshot()
+        check(report, "open limited inventory", {"inventoryOpen": fuse["inventoryOpen"]}, {"inventoryOpen": inventory["inventoryOpen"], "slots": inventory["inventorySlots"]}, inventory["inventoryOpen"] and len(inventory["inventorySlots"]) == 6, "Tab opens the six-slot inventory")
+        hold(0x57, 0.35)
+        left_click()
+        inventory_blocked = snapshot()
+        check(report, "inventory blocks gameplay", {"position": position(inventory), "shots": inventory["shots"]}, {"position": position(inventory_blocked), "shots": inventory_blocked["shots"]}, position(inventory_blocked) == position(inventory) and inventory_blocked["shots"] == inventory["shots"], "W and LMB do not move or fire while inventory is open")
+        capture("05-inventory.png")
+        tap(0x09)
+        inventory_closed = snapshot()
+        check(report, "close inventory", {"inventoryOpen": inventory["inventoryOpen"]}, {"inventoryOpen": inventory_closed["inventoryOpen"]}, not inventory_closed["inventoryOpen"], "Tab closes inventory and restores gameplay input")
+
+        hold_until(0x57, lambda current: position(current)["z"] > 1.6, timeout=10.0)
+        hold_until(0x44, lambda current: position(current)["x"] > 4.6, timeout=10.0)
+        tap(0x45)
+        relay = snapshot()
+        check(report, "install fuse and unlock dining", {"fuseOwned": fuse["fuseOwned"], "powered": fuse["powered"]}, {"fuseOwned": relay["fuseOwned"], "powered": relay["powered"], "diningDoorUnlocked": relay["diningDoorUnlocked"]}, relay["powered"] and relay["diningDoorUnlocked"] and not relay["fuseOwned"], "physical relay interaction consumes fuse and unlocks the east gate")
+        capture("05-relay-powered.png")
+        report["actions"].append("E fuse pickup, Tab inventory, E relay installation")
+
         aligned = hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
         dining = hold_until(0x44, lambda current: current["room"] == "dining" and position(current)["x"] > 6.05, timeout=10.0)
         check(report, "enter dining room", {"position": position(aligned), "room": aligned["room"]}, {"position": position(dining), "room": dining["room"]}, dining["room"] == "dining" and position(dining)["x"] > 6.05, "physical doorway traversal into dining")
@@ -422,9 +467,25 @@ def main():
         capture("08-reload.png")
         report["actions"].append("RMB aim, physical LMB fire, enemy defeat and R reload")
         restore_forward_camera()
+        tap(0x74)
+        saved = snapshot()
+        save_file = evidence / "save" / "progression.sav"
+        check(report, "save east-room checkpoint", {"saveGeneration": reloaded["saveGeneration"]}, {"saveGeneration": saved["saveGeneration"], "room": saved["room"], "powered": saved["powered"]}, saved["saveGeneration"] > 0 and saved["room"] == "dining" and saved["powered"] and save_file.is_file(), "F5 writes the actual powered dining-room checkpoint")
+        report["save_file_sha256"] = sha256(save_file)
+        capture("08-checkpoint-saved.png")
 
         hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
         check(report, "return to hall", position(dining), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "return through the same doorway")
+
+        tap(0x78)
+        restored = snapshot()
+        position_error = max(abs(position(restored)[axis] - position(saved)[axis]) for axis in ("x", "y", "z"))
+        check(report, "load restores east-room checkpoint", {"position": position(hall), "room": hall["room"]}, {"position": position(restored), "room": restored["room"], "saveGeneration": restored["saveGeneration"]}, restored["room"] == "dining" and position_error < 0.2 and restored["saveGeneration"] == saved["saveGeneration"] and restored["powered"] and restored["ammo"] == saved["ammo"] and not restored["lastSaveError"], "F9 restores saved position, progression and resources after moving away")
+        capture("08-checkpoint-restored.png")
+        restore_forward_camera()
+        hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
+        check(report, "leave restored checkpoint", position(restored), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "physical movement works after checkpoint restoration")
+
         hold_until(0x53, lambda current: position(current)["z"] < -4.2, timeout=8.0)
         hold_until(0x41, lambda current: position(current)["x"] < -4.3, timeout=10.0)
         stair_start = snapshot()
@@ -436,8 +497,15 @@ def main():
 
         tap(0x1B)
         released = snapshot()
-        check(report, "release cursor", {"cursorLocked": stair_top["cursorLocked"]}, {"cursorLocked": released["cursorLocked"]}, not released["cursorLocked"], "Escape releases mouse capture")
-        capture("10-cursor-released.png")
+        check(report, "pause releases cursor", {"cursorLocked": stair_top["cursorLocked"], "paused": stair_top["paused"]}, {"cursorLocked": released["cursorLocked"], "paused": released["paused"]}, released["paused"] and not released["cursorLocked"], "Escape pauses gameplay and releases mouse capture")
+        hold(0x57, 0.35)
+        pause_blocked = snapshot()
+        check(report, "pause blocks movement", position(released), position(pause_blocked), position(pause_blocked) == position(released), "W does not move the player while paused")
+        capture("10-paused.png")
+        tap(0x1B)
+        resumed = snapshot()
+        check(report, "resume gameplay", {"paused": released["paused"], "cursorLocked": released["cursorLocked"]}, {"paused": resumed["paused"], "cursorLocked": resumed["cursorLocked"]}, not resumed["paused"] and resumed["cursorLocked"], "second Escape resumes gameplay and recaptures the mouse")
+        capture("10-resumed.png")
         report["process_running_after_input"] = process.poll() is None
         if not report["process_running_after_input"]:
             raise RuntimeError("Player exited before acceptance completed")
