@@ -20,13 +20,17 @@ namespace BlackwoodHouse
         private float pitch = 12f;
         private float currentDistance;
         private float distanceVelocity;
+        private PlayerCombat combat;
+        private float aimWeight;
 
         public float Yaw => yaw;
         public float Pitch => pitch;
+        public float AimWeight => aimWeight;
 
         public void Configure(Transform followTarget)
         {
             target = followTarget;
+            combat = target.GetComponent<PlayerCombat>();
             yaw = target.eulerAngles.y;
             currentDistance = distance;
             Snap();
@@ -36,6 +40,8 @@ namespace BlackwoodHouse
         {
             cameraComponent = GetComponent<Camera>();
             cameraComponent.nearClipPlane = 0.08f;
+            if (target != null)
+                combat = target.GetComponent<PlayerCombat>();
             currentDistance = distance;
         }
 
@@ -50,27 +56,30 @@ namespace BlackwoodHouse
             if (target == null)
                 return;
 
+            aimWeight = ResolveAimWeight(combat != null && combat.Aiming, aimWeight, Time.deltaTime, 8f);
             if (Cursor.lockState == CursorLockMode.Locked && Mouse.current != null)
             {
-                Vector2 delta = Mouse.current.delta.ReadValue() * sensitivity;
+                Vector2 delta = Mouse.current.delta.ReadValue() * sensitivity * Mathf.Lerp(1f, 0.65f, aimWeight);
                 yaw += delta.x;
                 pitch = Mathf.Clamp(pitch - delta.y, -28f, 62f);
             }
+            cameraComponent.fieldOfView = ResolveAimFov(58f, 45f, aimWeight);
 
             Quaternion orbit = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 pivot = target.position + Vector3.up * pivotHeight;
             Vector3 shoulderDirection = orbit * Vector3.right;
-            float clearedShoulder = shoulder;
-            if (Physics.SphereCast(pivot, sphereRadius, shoulderDirection, out RaycastHit shoulderHit, shoulder,
+            float targetShoulder = Mathf.Lerp(shoulder, 0.75f, aimWeight);
+            float clearedShoulder = targetShoulder;
+            if (Physics.SphereCast(pivot, sphereRadius, shoulderDirection, out RaycastHit shoulderHit, targetShoulder,
                     obstructionMask, QueryTriggerInteraction.Ignore))
-                clearedShoulder = ResolveBoomDistance(shoulder, shoulderHit.distance, collisionSkin);
+                clearedShoulder = ResolveBoomDistance(targetShoulder, shoulderHit.distance, collisionSkin);
 
             Vector3 focus = pivot + shoulderDirection * clearedShoulder;
-            float desiredDistance = distance;
+            float desiredDistance = Mathf.Lerp(distance, 1.85f, aimWeight);
             Vector3 boomDirection = orbit * Vector3.back;
             if (Physics.SphereCast(focus, sphereRadius, boomDirection, out RaycastHit hit, desiredDistance,
                     obstructionMask, QueryTriggerInteraction.Ignore))
-                desiredDistance = ResolveBoomDistance(distance, hit.distance, collisionSkin);
+                desiredDistance = ResolveBoomDistance(desiredDistance, hit.distance, collisionSkin);
 
             if (desiredDistance < currentDistance)
             {
@@ -95,6 +104,16 @@ namespace BlackwoodHouse
             Vector3 focus = target.position + Vector3.up * pivotHeight + orbit * Vector3.right * shoulder;
             transform.position = focus - orbit * Vector3.forward * currentDistance;
             transform.rotation = orbit;
+        }
+
+        public static float ResolveAimFov(float hipFov, float aimFov, float weight)
+        {
+            return Mathf.Lerp(hipFov, aimFov, Mathf.Clamp01(weight));
+        }
+
+        public static float ResolveAimWeight(bool aiming, float current, float deltaTime, float sharpness)
+        {
+            return Mathf.MoveTowards(current, aiming ? 1f : 0f, Mathf.Max(0f, sharpness * deltaTime));
         }
 
         public static float ResolveBoomDistance(float desiredDistance, float? hitDistance, float skin)

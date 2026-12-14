@@ -13,6 +13,7 @@ namespace BlackwoodHouse
         [SerializeField] private float rotationSharpness = 14f;
 
         private CharacterController controller;
+        private PlayerCombat combat;
         private float verticalVelocity;
 
         public Vector3 Velocity { get; private set; }
@@ -26,6 +27,7 @@ namespace BlackwoodHouse
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
+            combat = GetComponent<PlayerCombat>();
         }
 
         private void Start()
@@ -54,11 +56,17 @@ namespace BlackwoodHouse
                 (Keyboard.current.dKey.isPressed ? 1f : 0f) - (Keyboard.current.aKey.isPressed ? 1f : 0f),
                 (Keyboard.current.wKey.isPressed ? 1f : 0f) - (Keyboard.current.sKey.isPressed ? 1f : 0f));
             input = Vector2.ClampMagnitude(input, 1f);
-            bool running = Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed;
+            bool aiming = combat != null && combat.Aiming;
+            bool running = (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed) && !aiming;
             float yaw = gameplayCamera != null ? gameplayCamera.transform.eulerAngles.y : transform.eulerAngles.y;
             Vector3 direction = CameraRelativeDirection(input, yaw);
 
-            if (direction.sqrMagnitude > 0.001f)
+            if (aiming)
+            {
+                Quaternion facing = Quaternion.Euler(0f, yaw, 0f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, facing, 1f - Mathf.Exp(-rotationSharpness * Time.deltaTime));
+            }
+            else if (direction.sqrMagnitude > 0.001f)
             {
                 Quaternion facing = Quaternion.LookRotation(direction, Vector3.up);
                 transform.rotation = Quaternion.Slerp(transform.rotation, facing, 1f - Mathf.Exp(-rotationSharpness * Time.deltaTime));
@@ -69,7 +77,7 @@ namespace BlackwoodHouse
             else
                 verticalVelocity += Physics.gravity.y * Time.deltaTime;
 
-            float speed = running ? runSpeed : walkSpeed;
+            float speed = running ? runSpeed : walkSpeed * (aiming ? 0.65f : 1f);
             Velocity = direction * speed + Vector3.up * verticalVelocity;
             Vector3 previousPosition = transform.position;
             controller.Move(Velocity * Time.deltaTime);
