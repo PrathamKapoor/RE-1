@@ -6,5 +6,5 @@
   "attribution": "\"The Heretic\" character art courtesy of Unity Technologies ApS © 2020",
   "permission": "Educational or non-commercial use and distribution only as incorporated and embedded components of digital media; modification permitted; attribution required",
   "local_assets": "Assets/ThirdParty/Gawain; acquired with Git LFS and excluded from Git because raw source-asset redistribution is not granted",
-  "integration": "Local Gawain prefab, original Generic avatar, native bind pose and supplied locomotion, and URP material conversion; rendered verification pending"
+  "integration": "Implemented and independently reviewed: local Gawain prefab, original Generic avatar, native bind pose and supplied locomotion, URP materials, physical room and stair traversal, and ACCEPT WITH ISSUES visual verdict"
 }

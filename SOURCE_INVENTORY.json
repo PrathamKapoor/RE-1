@@ -264,7 +264,7 @@
                 "permission": "Local non-commercial integration and modification; raw source assets are excluded from Git and may not be redistributed independently",
                 "integration": "Local Gawain prefab with its original Generic avatar, native bind pose and supplied walk cycle, plus URP materials for skin, eyes, hair and clothing; Generic avatar validated and scene generated",
                 "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/Gawain.json",
-                "limitations": "Rendered quality and retargeted animation require inspection; Gawain is an original licensed character, not Chris Redfield or an RE1 asset"
+                "limitations": "Native Generic animation and physical traversal are verified; remaining issues are non-blocking lighting and furniture readability. Gawain is an original licensed character, not Chris Redfield or an RE1 asset"
             }
         ]
     }
