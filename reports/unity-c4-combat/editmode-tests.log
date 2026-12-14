@@ -1,0 +1,463 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 4052)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 52912)
+VBCSCompiler prewarm took 44.35 ms
+Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
+[Licensing::Module] Trying to connect to existing licensing client channel...
+OS: 'Windows 11  (10.0.26300) CoreSingleLanguage' Language: 'en' Physical Memory: 15982 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: arm64
+Process architecture: arm64
+Date: 2026-12-14T14:52:40Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mlepn" at "2026-12-14T14:52:40.7254804Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 30700, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.3.65535_arm64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              eb1e75fcbe944d8bae1a561d1a553f11
+  Correlation Id:          3e14b554e00a0c6b833627cda91dfc87
+  External correlation Id: 4438262191443642591
+  Machine Id:              5451Qk6m9Q/I59f1Hb6H1rpYQwU=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mlepn" (connect: 0.00s, validation: 0.00s, handshake: 0.16s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mlepn-notifications" at "2026-12-14T14:52:40.8863258Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 13469251863924-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Module] Licensing Background thread has ended after 0.17s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse
+-runTests
+-testPlatform
+EditMode
+-testResults
+C:\Pratham\RE-1\agent-bootstrap\.runtime\unity\editmode-results.xml
+-logFile
+C:\Pratham\RE-1\agent-bootstrap\.runtime\unity\editmode-tests.log
+Successfully changed project path to: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse
+C:/Pratham/RE-1/agent-bootstrap/game/unity/BlackwoodHouse
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-entities-archetype-allocator-budget=16777216"
+    "memorysetup-entities-query-allocator-budget=16777216"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [46824]  Target information:
+
+Player connection [46824]  * "[IP] 192.168.1.8 [Port] 55504 [Flags] 2 [Guid] 2652100468 [EditorId] 2652100468 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-AM6GA7MF) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [46824] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [46824] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-47036" after 0.7 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: d3a02360e53b6e75df4de2e0542a84cc
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Pratham/RE-1/agent-bootstrap/game/unity/BlackwoodHouseUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Pratham/RE-1/agent-bootstrap/game/unity/BlackwoodHouse/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Qualcomm(R) Adreno(TM) X1-45 GPU (ID=0x37314430)
+    Vendor:   Qualcomm
+    VRAM:     7991 MB
+    Driver:   31.0.152.0
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56036
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.006314 seconds.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Blackwood House - Visual Slice
+Package Manager log level set to [2]
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.318 seconds
+Domain Reload Profiling: 2465ms
+	BeginReloadAssembly (241ms)
+		CreateAndSetChildDomain (14ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (33ms)
+	initialDomainReloadingComplete (120ms)
+	LoadAllAssembliesAndSetupDomain (743ms)
+		LoadAssemblies (221ms)
+		TypeCache.Refresh (441ms)
+			TypeCache.ScanAssembly (409ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1319ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (225ms)
+			ProcessInitializeOnLoadAttributes (83ms)
+			ProcessInitializeOnLoadMethodAttributes (281ms)
+	Serialization: 91ms
+		Read: 91ms, 3653508 bytes
+		Write: 0ms, 0 bytes
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 28 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ide.rider@3.0.40 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.ide.rider@e4950c6d131b)
+    com.unity.ide.visualstudio@2.0.28 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.ide.visualstudio@b5edea5f33f4)
+    com.unity.collab-proxy@2.13.6 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.searcher@4.9.5 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.inputsystem@6.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede)
+    com.unity.render-pipelines.universal@17.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.render-pipelines.universal@713cdbd875f7)
+    com.unity.ugui@2.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.ugui@3dbfbfebfadf)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.uielements@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.ui@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.imgui@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.render-pipelines.core@17.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.render-pipelines.core@a40cd0677441)
+    com.unity.shadergraph@17.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.shadergraph@96fdeecf71e5)
+    com.unity.render-pipelines.universal-config@17.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.render-pipelines.universal-config@767fc04a69c2)
+    com.unity.test-framework@1.9.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.test-framework@952f6b43970a)
+    com.unity.ext.nunit@2.1.1 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.ext.nunit@f6178be85c6e)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.physics@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.animation@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.graph-authoring@1.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.collections@6d25d07c5a2e)
+    com.unity.profiling.core@1.0.3 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.profiling.core@9f367c25a5d3)
+    com.unity.test-framework.performance@6.7.0 (location: C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\PackageCache\com.unity.test-framework.performance@df7918ed21f5)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Pratham/RE-1/agent-bootstrap/game/unity/BlackwoodHouse
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 3s653ms
+[576/730    3s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (3.55 seconds), 1 items updated, 730 evaluated
+AssetDatabase: script compilation time: 10.041761s
+Total cache size 34034440
+Total cache size after purge 34034440, took 00:00:00.1193894
+Begin MonoManager ReloadAssembly
+Out-of-process importers: 'AudioImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ComputeShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'FBXImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'Mesh3DSImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'NativeFormatImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'PrefabImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'RayTracingShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextScriptImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextureImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TrueTypeFontImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VideoClipImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VisualEffectImporter' will import out-of-process when Parallel Import is enabled
+ADB: OOP importers: queue -1003 composition: TextureImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1001 composition: ComputeShaderImporter, RayTracingShaderImporter, ShaderImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1000 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 2 composition: TrueTypeFontImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 100 composition: FBXImporter, Mesh3DSImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 150 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 198 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 199 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 200 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1050 composition: TextScriptImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1100 composition: AudioImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1500 composition: PrefabImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1700 composition: VideoClipImporter (only the named importers above run OOP; the rest stay in-process)
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 6.07 ms, found 3 plugins.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for WebGL target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.667 seconds
+Domain Reload Profiling: 3377ms
+	BeginReloadAssembly (357ms)
+		DisableScriptedObjects (24ms)
+		CreateAndSetChildDomain (68ms)
+	RebuildCommonClasses (15ms)
+	RebuildNativeTypeToScriptingClass (20ms)
+	initialDomainReloadingComplete (109ms)
+	LoadAllAssembliesAndSetupDomain (1207ms)
+		LoadAssemblies (490ms)
+		TypeCache.Refresh (205ms)
+			TypeCache.ScanAssembly (188ms)
+		AnalyzeDomain (70ms)
+			BuildScriptInfoCaches (64ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (1668ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (8ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (181ms)
+			ProcessInitializeOnLoadAttributes (440ms)
+			ProcessInitializeOnLoadMethodAttributes (75ms)
+			AfterProcessingInitializeOnLoad (12ms)
+		AwakeInstancesAfterBackupRestoration (29ms)
+	Serialization: 335ms
+		Read: 278ms, 9331594 bytes
+		Write: 57ms, 161039 bytes
+Starting new worker id: 0 with log in C:/Pratham/RE-1/agent-bootstrap/game/unity/BlackwoodHouse/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=5166a3635c18b324c90cfe5d57fef8e4): Total: 14.636 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2724 ms
+		Asset DB Callback time: managed=55 ms, native=18 ms
+		Scripting: domain reloads=1, domain reload time=1790 ms, compile time=10046 ms, other=0 ms
+		Serialization: total=355.286 ms / 9448.3 KB (read=284.533 ms / 9258.3 KB, write=70.753 ms / 190.0 KB)
+		Project Asset Count: scripts=1041, non-scripts=2626
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.054ms
+	InvokePackagesCallback: 21.449ms
+	ApplyChangesToAssetFolders: 1.128ms
+	Scan: 512.688ms
+	Collect global state as custom dependencies: 33.819ms
+	CategorizeScriptCompilationAssets: 59.087ms
+	ProcessAssetsWithTransientArtifactChanges: 77.243ms
+	CategorizeAssets: 95.085ms
+	CompileScripts: 10045.872ms
+	ImportOutOfDateAssets: 1716.422ms (1682.373ms without children)
+		ReloadNativeAssets: 0.056ms
+		UnloadImportedAssets: 1.487ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.711ms
+		ImportSchedulerStart: 31.791ms
+	PostProcessAllAssets: 55.991ms
+		MonoPostProcessAllAssets: 55.916ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 25.886ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 2.383ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.260ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.976ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.758ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.455ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.344ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.337ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.315ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.261ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.173ms
+			SyncVS.PostprocessSyncProject 0.146ms
+	UnloadStreamsBegin: 3.124ms
+	PersistCurrentRevisions: 0.174ms
+	GenerateScriptTypeHashes: 3.419ms
+	GenerateScriptTypeSerializationHashes: 5.537ms
+	Untracked: 2004.536ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Burst could not load `C:\Pratham\RE-1\agent-bootstrap\game\unity\BlackwoodHouse\Library\BurstCache\JIT\27161f79d3ca5c5e1bb802b51137ec0a.dll` because it was blocked by a Windows code integrity policy (Smart App Control / WDAC). The library will be recompiled on the next compilation.
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.99 seconds
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 1.658ms
+Initializing Unity extensions:
+Unloading 59 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4656 unused Assets / (10.2 MB). Loaded Objects now: 5673.
+Memory consumption went from 373.9 MB to 363.7 MB.
+Total: 10.047500 ms (FindLiveObjects: 0.495900 ms CreateObjectMapping: 0.204500 ms MarkObjects: 5.731600 ms  DeleteObjects: 3.416100 ms)
+
+Serialization during EditorStartup: 502.03 ms / 23056.4 KB (read 431.28 ms / 22866.3 KB, write 70.75 ms / 190.0 KB)
+	DomainReload: 426.98 ms / 12838.0 KB (read 369.69 ms / 12680.8 KB, write 57.29 ms / 157.3 KB)
+[Project] Loading completed in 23.040 seconds
+	Project init time: 				22.504 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.702 seconds
+		Asset Database init time: 		1.068 seconds
+		Global illumination init time: 	1.105 seconds
+		Assemblies load time: 			2.622 seconds
+		Unity extensions init time: 	0.013 seconds
+		Asset Database refresh time: 	14.636 seconds
+	Scene opening time: 			0.104 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797259983711,"processId":47036,"projectLoad":23.0400641,"projectInit":22.5041886,"templateInit":0.0,"packageManagerInit":0.7017954,"assetDatabaseInit":1.0681238,"globalIlluminationInit":1.105281,"assembliesLoad":2.6224842,"unityExtensionsInit":0.0128758,"assetDatabaseRefresh":14.6360425,"sceneOpening":0.1042209}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797259983711,"processId":47036,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/mlepn/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.027s, timestamps: [23.044 - 23.070]
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 5834.
+Memory consumption went from 392.4 MB to 392.4 MB.
+Total: 11.411700 ms (FindLiveObjects: 0.600300 ms CreateObjectMapping: 0.099100 ms MarkObjects: 10.354300 ms  DeleteObjects: 0.012300 ms)
+
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Saving results to: C:/Users/mlepn/AppData/LocalLow/Pratham Kapoor/Blackwood House - Visual Slice\TestResults.xml
+Saving results to: C:\Pratham\RE-1\agent-bootstrap\.runtime\unity\editmode-results.xml
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 5835.
+Memory consumption went from 395.7 MB to 395.7 MB.
+Total: 13.394100 ms (FindLiveObjects: 0.643700 ms CreateObjectMapping: 0.177600 ms MarkObjects: 12.188800 ms  DeleteObjects: 0.020500 ms)
+
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 6106; Successful remaps: 338
+Serialized file version minimum: 0, current 26
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mlepn-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mlepn channel disconnected successfully.
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000000ED8, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000B840, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000000ED8, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000B840, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3320
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797259986711,"processId":47036,"allocatedMemory":16321006,"memoryLabels":[{"Default":191161},{"Permanent":15460},{"NewDelete":70975},{"Thread":4197944},{"Manager":32093},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":89879},{"Material":132},{"GfxDevice":56368},{"Animation":984},{"Audio":1400},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":438536},{"Input":47064},{"JobScheduler":264},{"TextLib":400},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1275164},{"BaseObject":57296},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":4680},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":582230},{"StaticString":3808},{"Utility":2673814},{"Curl":2696},{"PoolAlloc":2248},{"AI":80},{"TypeTree":454880},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":115961},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5404420},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":12716},{"AssetReference":32},{"IPCStream":32}]}

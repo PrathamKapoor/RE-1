@@ -1,0 +1,50 @@
+{
+  "task_id": "C4-VISUAL-REVIEW-003",
+  "runtime": "OpenCode",
+  "provider": "OpenRouter",
+  "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+  "provider_session_id": "ses_d8b2f00d5ffed4HcESOSwAu3VT",
+  "images_received": [
+    "review/01-fresh-launch.png",
+    "review/06-enemy-encounter.png",
+    "review/09-stair-traversal.png"
+  ],
+  "outcome": "no_critical_blockers",
+  "structured_json_contract_followed": false,
+  "findings": [
+    {
+      "severity": "moderate",
+      "image": "09-stair-traversal.png",
+      "defect": "Possible hand or forearm contact with the stair-wall framed object.",
+      "status": "open"
+    },
+    {
+      "severity": "low",
+      "image": "06-enemy-encounter.png",
+      "defect": "Background paintings appear soft and lacking detail.",
+      "status": "open"
+    },
+    {
+      "severity": "low",
+      "image": "01-fresh-launch.png",
+      "defect": "Idle and reaching arm poses remain stiff.",
+      "status": "open"
+    },
+    {
+      "severity": "low_to_moderate",
+      "image": "all reviewed frames",
+      "defect": "Dark regions have crushed shadow detail and limited visible gradients.",
+      "status": "open"
+    }
+  ],
+  "positive_observations": [
+    "Both the player and intended NPC are visibly rendered in the encounter frame.",
+    "HUD text is crisp and consistently positioned.",
+    "No critical camera, geometry, material or stair-alignment blocker was identified.",
+    "No visible texture pop-in or LOD switching was identified in the reviewed frames."
+  ],
+  "raw_evidence": [
+    "review/nemotron-attached.jsonl",
+    "review/nemotron-verdict.jsonl"
+  ]
+}
