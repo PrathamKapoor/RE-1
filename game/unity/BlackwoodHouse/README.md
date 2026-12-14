@@ -1,0 +1,57 @@
+# Blackwood House — Unity visual slice
+
+Unity **6000.7.0f1**, native Windows ARM64, URP, Mono, Direct3D 11. Original three-room visual slice: entrance hall, dining room and connecting corridor, with a licensed Gawain character and modern third-person controller. This is not the Spencer Mansion campaign and does not contain RE1 assets.
+
+Nemotron independently returned **ACCEPT WITH ISSUES** for the actual rendered visual-slice frames. Evidence: `../../../runs/C-VISUAL-REVIEW-003/frames/`. Remaining polish concerns lighting and furniture readability.
+
+## Launch
+
+From `agent-bootstrap` after building:
+
+```powershell
+& "build\Unity-WindowsARM64\BlackwoodHouse.exe"
+```
+
+Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **Esc** release cursor, **left click** recapture cursor. Combat, inventory, puzzles and campaign progression have not yet been migrated into this Unity slice.
+
+## Restore local asset payloads
+
+Binary payloads are intentionally excluded from Git. Restore them from `agent-bootstrap` before building:
+
+```powershell
+python game\unity\tools\download_polyhaven.py
+python game\unity\tools\download_people.py
+python game\unity\tools\download_gawain.py
+```
+
+The downloaders verify published hashes or Git LFS revisions. Gawain restoration is local-only under its EULA.
+
+## Rebuild scene and player
+
+Run from `agent-bootstrap`:
+
+```powershell
+$unity = "C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe"
+$project = "$PWD\game\unity\BlackwoodHouse"
+& $unity -batchmode -quit -projectPath $project -executeMethod BlackwoodHouse.Editor.VisualSliceBuilder.Build
+& $unity -batchmode -quit -projectPath $project -executeMethod BlackwoodHouse.Editor.PlayerBuilder.BuildWindowsArm64
+```
+
+The player builder writes `build/Unity-WindowsARM64/BlackwoodHouse.exe` and `build-report.json` with `architecture=ARM64` and `Mono2x`.
+
+## Verify
+
+```powershell
+& $unity -batchmode -projectPath $project -runTests -testPlatform EditMode -testResults "$PWD\.runtime\unity\editmode-results.xml"
+python tools\unity_physical_accept.py --self-test --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\harness-self-test
+python tools\unity_physical_accept.py --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-001
+```
+
+Physical acceptance hashes the exact executable, launches a fresh process, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for movement, running, camera rotation, room traversal, stair ascent and cursor release. It captures only the game client and fails on any unmet assertion.
+
+## Asset restrictions
+
+- Poly Haven CC0 assets: `ThirdPartyNotices/PolyHaven.json`.
+- PeopleSansPeople Apache-2.0 subset: `ThirdPartyNotices/PeopleSansPeople.json`.
+- Gawain: local-only source assets under `Assets/ThirdParty/Gawain`, excluded from Git under its embedded-media/non-commercial EULA. Licence and attribution: `ThirdPartyNotices/Gawain-LICENSE.md` and `ThirdPartyNotices/Gawain.json`.
+- `hanging_picture_frame_01` and `hanging_picture_frame_02` are rejected because imported glass spans tens of metres and occludes the scene. `fancy_picture_frame_01` is used instead.
