@@ -16,6 +16,7 @@ MODELS = (
     "wooden_candlestick", "mantel_clock_01", "painted_wooden_cabinet",
     "fancy_picture_frame_01", "hanging_picture_frame_01", "hanging_picture_frame_02",
     "vintage_oil_lamp", "wooden_bookshelf_worn", "decorative_book_set_01",
+    "service_pistol",
 )
 TEXTURES = (
     "herringbone_parquet", "patterned_plaster_wall", "decrepit_wallpaper", "marble_tiles",
@@ -89,7 +90,7 @@ def download_asset(asset_id, root, selector):
 
 
 def main():
-    root = Path(__file__).resolve().parents[2] / "BlackwoodHouse/Assets/ThirdParty/PolyHaven"
+    root = Path(__file__).resolve().parents[1] / "BlackwoodHouse/Assets/ThirdParty/PolyHaven"
     root.mkdir(parents=True, exist_ok=True)
     manifest = {"license": LICENSE_URL, "models": [], "textures": []}
     for asset_id in MODELS:

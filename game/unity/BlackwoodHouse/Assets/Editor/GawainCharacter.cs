@@ -68,7 +68,8 @@ namespace BlackwoodHouse.Editor
                 throw new InvalidDataException("Gawain renderer bounds are empty");
             model.transform.localScale *= 1.8f / bounds.size.y;
             bounds = WorldBounds(model);
-            model.transform.localPosition = new Vector3(-bounds.center.x, -bounds.min.y, -bounds.center.z);
+            Vector3 alignment = parent.position - new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            model.transform.position += alignment;
 
             var animator = model.GetComponentInChildren<Animator>();
             if (animator == null)

@@ -1566,6 +1566,43 @@
           "bytes": 649976
         }
       ]
+    },
+    {
+      "asset_id": "service_pistol",
+      "api": "https://api.polyhaven.com/files/service_pistol",
+      "license": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "service_pistol\\service_pistol.fbx",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/2k/service_pistol/service_pistol_2k.fbx",
+          "sha256": "971749903944e83dedb9f3eb6d819781999708188a12bf1e27749f0d2c45b7e9",
+          "bytes": 1094444
+        },
+        {
+          "path": "service_pistol\\textures\\service_pistol_rough_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/service_pistol/service_pistol_rough_2k.exr",
+          "sha256": "a705e80dc4190a04a876ff41acf1a2ef1cc3c9d8cdbc75adfdab31bb5c98689c",
+          "bytes": 3295333
+        },
+        {
+          "path": "service_pistol\\textures\\service_pistol_nor_gl_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/service_pistol/service_pistol_nor_gl_2k.exr",
+          "sha256": "d57c205b0ba7cd33b05a41fb1ccb0a1435c56a32d8faf6f8986ef060643a7316",
+          "bytes": 3738887
+        },
+        {
+          "path": "service_pistol\\textures\\service_pistol_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/service_pistol/service_pistol_diff_2k.jpg",
+          "sha256": "ca680cbbc712ee2c70a337686274eb1e5aae383dbe9b99692c4eedb9e64f6cfb",
+          "bytes": 2867337
+        },
+        {
+          "path": "service_pistol\\textures\\service_pistol_metal_2k.exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/2k/service_pistol/service_pistol_metal_2k.exr",
+          "sha256": "2034d5486a0ce11a8d82a3993c4c0e44565bc08dcedc45362f4854e556857e2c",
+          "bytes": 666674
+        }
+      ]
     }
   ],
   "textures": [

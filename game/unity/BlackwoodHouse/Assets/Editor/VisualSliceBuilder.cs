@@ -52,6 +52,7 @@ namespace BlackwoodHouse.Editor
             BuildLightingAndVolume();
             GameObject player = BuildPlayer();
             BuildCamera(player.transform);
+            BuildEnemyEncounter();
 
             EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -418,6 +419,25 @@ namespace BlackwoodHouse.Editor
             return player;
         }
 
+        private static AnimationClip CreateIdleClip(AnimationClip walkClip)
+        {
+            const string path = GeneratedRoot + "/Gawain_Idle.anim";
+            AssetDatabase.DeleteAsset(path);
+            var idle = new AnimationClip { frameRate = walkClip.frameRate, wrapMode = WrapMode.Loop };
+            foreach (EditorCurveBinding binding in AnimationUtility.GetCurveBindings(walkClip))
+            {
+                AnimationCurve source = AnimationUtility.GetEditorCurve(walkClip, binding);
+                if (source == null || source.length == 0)
+                    continue;
+                float value = source.keys[0].value;
+                AnimationUtility.SetEditorCurve(idle, binding, new AnimationCurve(
+                    new Keyframe(0f, value), new Keyframe(2f, value)));
+            }
+            idle.EnsureQuaternionContinuity();
+            AssetDatabase.CreateAsset(idle, path);
+            return idle;
+        }
+
         private static RuntimeAnimatorController CreateLocomotionController()
         {
             const string path = GeneratedRoot + "/HumanLocomotion.controller";
@@ -425,13 +445,11 @@ namespace BlackwoodHouse.Editor
             var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
             AnimatorStateMachine machine = controller.layers[0].stateMachine;
-            AnimationClip idleClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(GawainRoot + "/Animations/Gawain_BindPose.anim");
-            if (idleClip == null)
-                throw new FileNotFoundException("Gawain bind pose was not imported");
             AnimationClip walkClip = AssetDatabase.LoadAllAssetsAtPath(GawainRoot + "/Models/Gawain_RIG.fbx")
                 .OfType<AnimationClip>().FirstOrDefault(clip => clip.name.Contains("Walk"));
             if (walkClip == null)
                 throw new FileNotFoundException("Gawain walk clip was not imported");
+            AnimationClip idleClip = CreateIdleClip(walkClip);
             AnimationClip runClip = walkClip;
             AnimatorState idle = machine.AddState("Idle");
             AnimatorState walk = machine.AddState("Walk");
@@ -482,6 +500,7 @@ namespace BlackwoodHouse.Editor
             cameraObject.AddComponent<AudioListener>();
             var rig = cameraObject.AddComponent<ThirdPersonCameraRig>();
             target.GetComponent<ThirdPersonMotor>().Configure(camera, target.GetComponentInChildren<Animator>());
+            BuildPlayerCombat(target, camera);
             rig.Configure(target);
             cameraObject.AddComponent<VisualSliceCapture>();
         }
@@ -518,6 +537,8 @@ namespace BlackwoodHouse.Editor
             PointLight("HallColdLanding", new Vector3(-3.5f, 4.1f, 3.4f), new Color(0.4f, 0.56f, 0.85f), 2.5f, 7f);
             PointLight("DiningChandelierWarm", new Vector3(11f, 2.45f, 2f), warm, 6f, 8f);
             PointLight("DiningFireGlow", new Vector3(14.6f, 0.8f, 2f), new Color(1f, 0.32f, 0.08f), 2.2f, 4f);
+            var encounterBounce = PointLight("DiningEncounterBounce", new Vector3(8.2f, 2.1f, 5.4f), new Color(1f, 0.72f, 0.48f), 2.4f, 6f);
+            encounterBounce.shadows = LightShadows.None;
             PointLight("CorridorLampNear", new Vector3(0.8f, 2.1f, 8.7f), warm, 2.6f, 4f);
             PointLight("CorridorLampFar", new Vector3(-0.8f, 2.1f, 11.5f), warm, 2f, 3.5f);
 
