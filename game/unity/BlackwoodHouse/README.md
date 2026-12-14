@@ -12,7 +12,7 @@ From `agent-bootstrap` after building:
 & "build\Unity-WindowsARM64\BlackwoodHouse.exe"
 ```
 
-Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **Esc** release cursor, **left click** recapture cursor. Combat, inventory, puzzles and campaign progression have not yet been migrated into this Unity slice.
+Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **RMB** shoulder aim, **LMB** fire, **R** reload, **E** interact/use, **Tab/I** inventory, **F5** save, **F9** load, **Esc** pause/resume. One dining-room enemy, hitscan combat, timed reloads, a six-slot inventory, a hall-fuse/relay/dining-door progression gate and isolated save/load are implemented. Additional puzzles, the main menu and the broader campaign remain incomplete.
 
 ## Restore local asset payloads
 
@@ -47,7 +47,9 @@ python tools\unity_physical_accept.py --self-test --launcher build\Unity-Windows
 python tools\unity_physical_accept.py --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-001
 ```
 
-Physical acceptance hashes the exact executable, launches a fresh process, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for movement, running, camera rotation, room traversal, stair ascent and cursor release. It captures only the game client and fails on any unmet assertion. The report also records startup time, steady-state frame-time percentiles and peak working-set memory.
+Physical acceptance hashes the complete package tree and gameplay assembly, launches a fresh process with an isolated save directory, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for movement, fuse pickup, inventory blocking, relay installation, room traversal, combat, reload, save/load, stairs and pause/resume. It captures only the game client and fails on any unmet assertion or focus loss. The report also records startup time, frame-time percentiles and peak working-set memory.
+
+Append `--video` to the physical command to record `gameplay.mp4` from sequential game-client frames. Recording requires `python -m pip install --user imageio-ffmpeg`; the MP4 uses the measured capture rate so its duration remains real-time.
 
 ## Asset restrictions
 

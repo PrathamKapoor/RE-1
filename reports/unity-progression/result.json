@@ -1,0 +1,71 @@
+{
+  "task_id": "UNITY-PROGRESSION-001",
+  "classification": "partially_verified",
+  "integrated_commit": "ba1f511cf5aaffa1f16b59ae5e622b315a2474df",
+  "build": {
+    "result": "Succeeded",
+    "path": "build/Unity-WindowsARM64/BlackwoodHouse.exe",
+    "bytes": 709444535,
+    "package_tree_sha256": "dc3c24c8ee43b08c111b54176f5c1d883abd8e642a8d03395ea785317303063d",
+    "game_assembly_sha256": "f5bc8ee76b25ae2a640ddcc2c49eb572ed80fef9b551d08aab0ddf79dc99f18b"
+  },
+  "editmode": {
+    "result": "Passed",
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "evidence": "editmode-results.xml"
+  },
+  "physical_acceptance": {
+    "expected_assertions": 24,
+    "passed_assertions": 19,
+    "complete": false,
+    "passed_evidence": "physical-001/report.json",
+    "focus_failure_evidence": "physical-003/report.json",
+    "verified": [
+      "fuse collection",
+      "six-slot inventory and input blocking",
+      "relay installation and dining unlock",
+      "dining entry",
+      "aiming, combat and reload",
+      "dining checkpoint save",
+      "movement away from checkpoint",
+      "checkpoint restoration",
+      "post-load movement"
+    ],
+    "unverified_in_current_build": [
+      "complete stair approach/ascent in the uninterrupted route",
+      "physical pause, frozen movement and resume"
+    ]
+  },
+  "external_execution": {
+    "implementation": {
+      "runtime": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "provider_request_id": "01a27509-2ffa-7ae0-8a10-8ef43879ea84",
+      "duration_seconds": 681.765,
+      "status": "completed",
+      "worker_commit": null,
+      "commit_blocker": "linked-worktree index.lock and approval-request failure",
+      "evidence": "codex-stdout.jsonl"
+    },
+    "independent_review": {
+      "runtime": "Google Antigravity",
+      "model": "gemini-4-hydrogen-high",
+      "provider_request_id": "e2adc549-4fc5-4c0c-903e-dcec634f9310",
+      "duration_seconds": 200.297,
+      "verdict": "pass",
+      "findings": [],
+      "evidence": "gemini-review.json"
+    }
+  },
+  "blocker": {
+    "type": "foreground_system_dialog",
+    "title": "Your battery is running low.",
+    "process": "PickerHost.exe",
+    "process_id_observed": 44236,
+    "window_handle_observed": 34212094,
+    "effect": "Repeatedly prevented game focus; first run stopped after 19 passing outcomes and later attempts before assertions.",
+    "policy": "The unrelated system process was not killed or manipulated."
+  }
+}

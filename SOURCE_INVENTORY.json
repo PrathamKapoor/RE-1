@@ -240,9 +240,9 @@
                 "source": "https://polyhaven.com/ and https://api.polyhaven.com/",
                 "license": "CC0-1.0; https://polyhaven.com/license",
                 "permission": "Local use, modification and redistribution permitted; source URLs and hashes retained",
-                "integration": "18 model packs and 8 architectural PBR texture sets downloaded, 279 files; 15 model packs integrated for furniture, doors, frames, lamps, clocks, sculpture and books, with all 8 texture sets used",
+                "integration": "19 model packs and 8 architectural PBR texture sets downloaded, 284 files; 16 model packs integrated for furniture, doors, frames, lamps, clocks, sculpture, books and the service pistol, with all 8 texture sets used",
                 "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/PolyHaven.json",
-                "manifest_sha256": "55c75d25ef3aed26750563a48cc41fe3615b2c22b487c27c84e534970ff50551",
+                "manifest_sha256": "d37a7a9d856c41ac126246bea4feb54b0b5ecf88f975048ee40d56c0525dc51b",
                 "limitations": "lantern_chandelier_01 was replaced by brass_candleholders after unreadable rendered geometry. hanging_picture_frame_01 and hanging_picture_frame_02 were rejected after imported glass bounds reached 23.57 by 33.37 metres and 20.41 by 30.69 metres; only fancy_picture_frame_01 is used for framed artwork"
             },
             {

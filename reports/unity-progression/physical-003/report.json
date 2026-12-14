@@ -1,0 +1,34 @@
+{
+  "task_id": "C-PHYSICAL-001",
+  "status": "failed",
+  "launcher": "C:\\Pratham\\RE-1\\agent-bootstrap\\build\\Unity-WindowsARM64\\BlackwoodHouse.exe",
+  "launcher_sha256": "c117ac28aedbd05fa04488fcb04ddec9b2dfb10548a635f56a6ec4d9fac5789f",
+  "package_tree_sha256": "dc3c24c8ee43b08c111b54176f5c1d883abd8e642a8d03395ea785317303063d",
+  "package_file_count": 192,
+  "source_head": "ba1f511cf5aaffa1f16b59ae5e622b315a2474df",
+  "source_dirty": true,
+  "input_method": "Windows user32 physical scancodes and relative mouse events",
+  "assertions": [],
+  "actions": [],
+  "screenshots": [],
+  "errors": [
+    "RuntimeError: Game window lost foreground focus: foreground=34212094 expected=40371802",
+    "failure screenshot: Game window lost foreground focus: foreground=34212094 expected=40371802"
+  ],
+  "unity_player_sha256": "15a69f44bd7a44224ad9a05a2fa94d38f7b6089d8a81e0295b6997aab9af28c5",
+  "game_assembly_sha256": "f5bc8ee76b25ae2a640ddcc2c49eb572ed80fef9b551d08aab0ddf79dc99f18b",
+  "pid": 48280,
+  "window": 40371802,
+  "performance": {
+    "startup_seconds": 3.859,
+    "sample_count": 4,
+    "average_fps": 17.603,
+    "p95_frame_time_ms": 58.297,
+    "p99_frame_time_ms": 58.297,
+    "worst_frame_time_ms": 58.297,
+    "measurement_scope": "0.2-second read-only telemetry samples during the physical route after initial scene stabilization; not a complete per-frame capture",
+    "recording_active": false,
+    "peak_working_set_bytes": 1286893568
+  },
+  "exit_code": 0
+}
