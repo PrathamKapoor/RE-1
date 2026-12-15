@@ -269,14 +269,14 @@ namespace BlackwoodHouse.Editor
             PlaceModel("vintage_oil_lamp", new Vector3(-10.35f, y + 0.78f, 1.42f), 0f, 0.42f, propsRoot, collision: false);
             PlaceCompactBookCluster(propsRoot, "StudyDeskBookCluster",
                 new Vector3(studyDeskBounds.center.x - 0.1f, studyDeskBounds.max.y, studyDeskBounds.center.z + 0.15f),
-                -18f, 0.18f, 0.28f, 0.55f, bookMaterials[0]);
+                -18f, 0.18f, 0.28f, 0.55f, bookMaterials, bookMaterials[0]);
             BuildBookStack(propsRoot, "StudyDeskBookStack",
                 new Vector3(studyDeskBounds.center.x + 0.28f, studyDeskBounds.max.y, studyDeskBounds.center.z - 0.2f),
                 22f, bookMaterials, 2);
             PlaceModel("brass_candleholders", new Vector3(-10.65f, y + 0.78f, 2.0f), 0f, 0.36f, propsRoot, collision: false);
 
             PlaceModel("gothic_coffee_table", new Vector3(-8.2f, y, -0.35f), 0f, 0.55f, propsRoot);
-            PlaceCompactBookCluster(propsRoot, "StudyCoffeeTableBooks", new Vector3(-8.2f, y + 0.55f, -0.35f), 25f, 0.16f, 0.26f, 0.52f, null);
+            PlaceCompactBookCluster(propsRoot, "StudyCoffeeTableBooks", new Vector3(-8.2f, y + 0.55f, -0.35f), 25f, 0.16f, 0.26f, 0.52f, bookMaterials, null);
             PlaceModel("vintage_grandfather_clock_01", new Vector3(-6.65f, y, -0.92f), 0f, 2.25f, propsRoot);
             PlaceModel("gothic_statue", new Vector3(-12.2f, y, -0.65f), 45f, 1.75f, propsRoot);
             PlaceModel("fancy_picture_frame_01", new Vector3(-12.82f, y + 1.45f, 2.0f), 90f, 1.3f, propsRoot, collision: false);
@@ -369,7 +369,7 @@ namespace BlackwoodHouse.Editor
 
             PlaceModel("vintage_oil_lamp", new Vector3(2.75f, 0.72f, 18.25f), 0f, 0.42f, propsRoot, collision: false);
             PlaceModel("vintage_oil_lamp", new Vector3(-1.9f, 1.3f, 18.42f), 180f, 0.42f, propsRoot, collision: false);
-            PlaceCompactBookCluster(propsRoot, "StorageCabinetLedger", new Vector3(-2.75f, 1.4f, 13.68f), 14f, 0.16f, 0.25f, 0.50f, bookMaterials[2]);
+            PlaceCompactBookCluster(propsRoot, "StorageCabinetLedger", new Vector3(-2.75f, 1.4f, 13.68f), 14f, 0.16f, 0.25f, 0.50f, bookMaterials, bookMaterials[2]);
 
             // Hanging overhead lantern (high enough for clear walk-under)
             PlaceModel("lantern_chandelier_01", new Vector3(-0.25f, 2.38f, 16.0f), 0f, 0.72f, propsRoot, collision: false);
@@ -434,7 +434,7 @@ namespace BlackwoodHouse.Editor
             PlaceModel("dining_table", new Vector3(8.35f, 0f, 16.25f), -90f, 0.76f, propsRoot);
             PlaceModel("dining_chair_02", new Vector3(7.35f, 0f, 16.25f), 90f, 1.0f, propsRoot);
             PlaceModel("vintage_oil_lamp", new Vector3(8.35f, 0.76f, 15.72f), 0f, 0.42f, propsRoot, collision: false);
-            PlaceCompactBookCluster(propsRoot, "SafeDeskBookCluster", new Vector3(8.35f, 0.76f, 16.72f), 8f, 0.17f, 0.25f, 0.50f, bookMaterials[1]);
+            PlaceCompactBookCluster(propsRoot, "SafeDeskBookCluster", new Vector3(8.35f, 0.76f, 16.72f), 8f, 0.17f, 0.25f, 0.50f, bookMaterials, bookMaterials[1]);
             PlaceModel("wooden_candlestick", new Vector3(8.52f, 0.76f, 16.18f), 0f, 0.34f, propsRoot, collision: false);
 
             PlaceModel("vintage_cabinet_01", new Vector3(6.2f, 0f, 18.42f), 180f, 1.4f, propsRoot);
@@ -563,6 +563,7 @@ namespace BlackwoodHouse.Editor
 
             Bounds caseBounds = WorldBounds(bookshelf);
             List<float> shelfYs = DiscoverShelfSurfaceYs(bookshelf, caseBounds);
+            BuildShelfSupportPlanes(propsRoot, bookshelf, caseBounds, shelfYs, seed, bookMaterials[0]);
             bool alongX = caseBounds.size.x >= caseBounds.size.z;
             float innerSpan = (alongX ? caseBounds.size.x : caseBounds.size.z) - 0.26f;
             float baseYaw = bookshelf.transform.eulerAngles.y;
@@ -596,9 +597,26 @@ namespace BlackwoodHouse.Editor
                         float xScale = Mathf.Lerp(0.20f, 0.30f, (float)rng.NextDouble());
                         float zScale = Mathf.Lerp(0.45f, 0.58f, (float)rng.NextDouble());
                         Material mat = (s + c) % 3 == 0 ? null : bookMaterials[(s + c) % bookMaterials.Length];
-                        PlaceCompactBookCluster(propsRoot, $"ShelfBookCluster_{seed}_{s}_{c}", pos, baseYaw + yawOffset, h, xScale, zScale, mat);
+                        PlaceCompactBookCluster(propsRoot, $"ShelfBookCluster_{seed}_{s}_{c}", pos, baseYaw + yawOffset, h, xScale, zScale, bookMaterials, mat);
                     }
                 }
+            }
+        }
+
+        private static void BuildShelfSupportPlanes(
+            Transform propsRoot, GameObject bookshelf, Bounds caseBounds, List<float> shelfYs, int seed, Material material)
+        {
+            for (int i = 0; i < shelfYs.Count; i++)
+            {
+                float shelfY = shelfYs[i];
+                var support = Cube($"ShelfSupport_{seed}_{i}", propsRoot,
+                    new Vector3(caseBounds.center.x, shelfY - 0.01f, caseBounds.center.z),
+                    new Vector3(caseBounds.size.x - 0.12f, 0.02f, caseBounds.size.z - 0.12f), material);
+                UnityEngine.Object.DestroyImmediate(support.GetComponent<BoxCollider>());
+                var collider = support.AddComponent<MeshCollider>();
+                collider.sharedMesh = support.GetComponent<MeshFilter>().sharedMesh;
+                support.GetComponent<MeshRenderer>().enabled = false;
+                support.transform.SetParent(bookshelf.transform, true);
             }
         }
 
@@ -645,15 +663,36 @@ namespace BlackwoodHouse.Editor
 
         private static GameObject PlaceCompactBookCluster(
             Transform parent, string name, Vector3 bottomCenter, float yaw, float height,
-            float widthScale, float depthScale, Material overrideMaterial)
+            float widthScale, float depthScale, Material[] bookMaterials, Material overrideMaterial)
         {
-            GameObject cluster = PlaceModel("decorative_book_set_01", bottomCenter, yaw, height, parent, collision: false, overrideMaterial: overrideMaterial);
-            cluster.name = name;
-            Vector3 s = cluster.transform.localScale;
-            cluster.transform.localScale = new Vector3(s.x * widthScale, s.y, s.z * depthScale);
+            var cluster = new GameObject(name);
+            cluster.transform.SetParent(parent, false);
+            cluster.transform.position = bottomCenter;
+            cluster.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+
+            // Approximate the original row's width/height and depth/height before caller scaling.
+            float width = height * 8.71f * widthScale;
+            float depth = height * 1.07f * depthScale;
+            float[] widths = { 0.13f, 0.17f, 0.12f, 0.15f, 0.16f, 0.11f, 0.16f };
+            float[] heights = { 0.94f, 1f, 0.82f, 0.88f, 0.97f, 0.79f, 0.91f };
+            int offset = Mathf.Abs(Mathf.RoundToInt(yaw * 10f)) % widths.Length;
+            float x = -width * 0.5f;
+            for (int i = 0; i < widths.Length; i++)
+            {
+                int index = (i + offset) % widths.Length;
+                float pitch = width * widths[index];
+                float h = height * heights[index];
+                float d = depth * (i == 0 || i == widths.Length - 1 ? 1f : heights[index]);
+                Material cover = overrideMaterial != null && i % 2 == 0
+                    ? overrideMaterial : bookMaterials[index % bookMaterials.Length];
+                Cube($"{name}_Vol{i}", cluster.transform, new Vector3(x + pitch * 0.5f, h * 0.5f, 0f),
+                    new Vector3(pitch - 0.002f, h, d), cover, collision: false);
+                x += pitch;
+            }
             Bounds b = WorldBounds(cluster);
             Vector3 correction = bottomCenter - new Vector3(b.center.x, b.min.y, b.center.z);
             cluster.transform.position += correction;
+            SnapToSupport(parent, cluster);
             DisableBookShadowCasting(cluster);
             return cluster;
         }
@@ -676,8 +715,39 @@ namespace BlackwoodHouse.Editor
                     new Vector3(w, thickness, d), bookMaterials[i % bookMaterials.Length], collision: false, rotation: rot);
                 y += thickness;
             }
+            SnapToSupport(parent, stack.gameObject);
             DisableBookShadowCasting(stack.gameObject);
             return stack.gameObject;
+        }
+
+        private static void SnapToSupport(Transform parent, GameObject books)
+        {
+            if (parent == null)
+                return;
+            Physics.SyncTransforms();
+            Bounds bounds = WorldBounds(books);
+            MeshCollider[] supports = parent.GetComponentsInChildren<MeshCollider>();
+            Vector3 adjustment = Vector3.zero;
+            float bestScore = float.MaxValue;
+            for (float dx = -0.06f; dx <= 0.061f; dx += 0.03f)
+            for (float dz = -0.06f; dz <= 0.061f; dz += 0.03f)
+            {
+                var origin = new Vector3(bounds.center.x + dx, bounds.min.y + 0.03f, bounds.center.z + dz);
+                var ray = new Ray(origin, Vector3.down);
+                foreach (MeshCollider support in supports)
+                {
+                    if (!support.Raycast(ray, out RaycastHit hit, 0.06f))
+                        continue;
+                    float delta = hit.point.y - bounds.min.y;
+                    float score = Mathf.Abs(dx) + Mathf.Abs(dz) + Mathf.Abs(delta) * 0.01f;
+                    if (score >= bestScore)
+                        continue;
+                    bestScore = score;
+                    adjustment = new Vector3(dx, delta, dz);
+                }
+            }
+            if (bestScore < float.MaxValue)
+                books.transform.position += adjustment;
         }
 
         private static void DisableBookShadowCasting(GameObject books)

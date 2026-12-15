@@ -32,6 +32,45 @@ namespace BlackwoodHouse.Tests
         }
 
         [Test]
+        public void PopulatedShelfClustersFitSmallBookRendererBudget()
+        {
+            Transform props = expansionRoot.transform.Find("Props");
+            var books = props.Cast<Transform>().Where(t => IsBookProp(t.gameObject)).ToArray();
+            var shelves = books.Where(t => t.name.StartsWith("ShelfBookCluster_", StringComparison.Ordinal)).ToArray();
+            int total = books.Sum(t => t.GetComponentsInChildren<Renderer>(true).Length);
+            TestContext.Out.WriteLine($"Shelf clusters={shelves.Length}, small-book renderers={total}");
+            foreach (var book in books.Where(t => !t.name.Contains("Stack")))
+            {
+                Bounds b = ComputeWorldBounds(book.gameObject);
+                TestContext.Out.WriteLine($"{book.name} center={b.center.ToString("F5")} size={b.size.ToString("F5")} yaw={book.eulerAngles.y:F4}");
+            }
+            Assert.That(total, Is.LessThanOrEqualTo(400));
+            Assert.That(shelves.Length, Is.GreaterThanOrEqualTo(44));
+            Assert.That(shelves.Select(t => Mathf.RoundToInt(t.eulerAngles.y)).Distinct().Count(), Is.AtLeast(3));
+            var cases = FindDirectChildrenByName(props, "wooden_bookshelf_worn");
+            foreach (var shelf in shelves)
+            {
+                var volumes = shelf.GetComponentsInChildren<MeshRenderer>();
+                Assert.That(volumes.Length, Is.InRange(5, 7), shelf.name);
+                Assert.That(volumes.Select(v => v.sharedMaterial).Distinct().Count(), Is.AtLeast(2), shelf.name);
+                Bounds bounds = ComputeWorldBounds(shelf.gameObject);
+                foreach (var volume in volumes)
+                {
+                    Assert.That(volume.enabled, Is.True, shelf.name);
+                    Assert.That(volume.bounds.min.y, Is.EqualTo(bounds.min.y).Within(0.001f), shelf.name);
+                }
+                Assert.That(cases.Any(bookcase =>
+                {
+                    Bounds frame = ComputeWorldBounds(bookcase);
+                    if (!frame.Contains(bounds.center)) return false;
+                    var probe = new Ray(new Vector3(bounds.center.x, bounds.min.y + 0.03f, bounds.center.z), Vector3.down);
+                    return bookcase.GetComponentsInChildren<MeshCollider>().Any(c =>
+                        c.Raycast(probe, out RaycastHit hit, 0.06f) && Mathf.Abs(hit.point.y - bounds.min.y) < 0.005f);
+                }), Is.True, $"{shelf.name} must rest on a shelf");
+            }
+        }
+
+        [Test]
         public void SmallBooksReceiveShadowsWhileLargeFormsKeepCasting()
         {
             Transform props = expansionRoot.transform.Find("Props");
