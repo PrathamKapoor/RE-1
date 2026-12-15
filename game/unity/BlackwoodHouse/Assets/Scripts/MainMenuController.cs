@@ -33,6 +33,7 @@ namespace BlackwoodHouse
         private GUIStyle subtitleStyle;
         private GUIStyle optionStyle;
         private GUIStyle selectedStyle;
+        private GUIStyle disabledOptionStyle;
         private GUIStyle hintStyle;
         private Texture2D panelTexture;
 
@@ -157,8 +158,10 @@ namespace BlackwoodHouse
                     label += "   " + value;
 
                 bool enabled = GUI.enabled;
-                GUI.enabled = enabled && model.IsOptionEnabled(i);
-                if (GUI.Button(row, label, selected ? selectedStyle : optionStyle))
+                bool optionEnabled = model.IsOptionEnabled(i);
+                GUI.enabled = enabled && optionEnabled;
+                GUIStyle style = !optionEnabled ? disabledOptionStyle : selected ? selectedStyle : optionStyle;
+                if (GUI.Button(row, label, style))
                     OnOptionClicked(i);
                 GUI.enabled = enabled;
             }
@@ -340,23 +343,29 @@ namespace BlackwoodHouse
             {
                 fontSize = 13,
                 alignment = TextAnchor.MiddleLeft,
-                normal = { textColor = new Color(0.62f, 0.63f, 0.66f) }
+                normal = { textColor = new Color(0.74f, 0.75f, 0.77f) }
             };
             optionStyle = new GUIStyle(GUI.skin.button)
             {
                 fontSize = 18,
                 alignment = TextAnchor.MiddleLeft,
-                normal = { textColor = new Color(0.78f, 0.78f, 0.79f) }
+                normal = { textColor = new Color(0.88f, 0.88f, 0.89f) },
+                hover = { textColor = new Color(0.98f, 0.91f, 0.78f) },
+                focused = { textColor = new Color(0.98f, 0.91f, 0.78f) }
             };
             selectedStyle = new GUIStyle(optionStyle)
             {
                 normal = { textColor = new Color(1f, 0.78f, 0.42f) }
             };
+            disabledOptionStyle = new GUIStyle(optionStyle)
+            {
+                normal = { textColor = new Color(0.43f, 0.44f, 0.46f) }
+            };
             hintStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 12,
                 alignment = TextAnchor.MiddleLeft,
-                normal = { textColor = new Color(0.6f, 0.62f, 0.65f) }
+                normal = { textColor = new Color(0.72f, 0.73f, 0.75f) }
             };
         }
     }
