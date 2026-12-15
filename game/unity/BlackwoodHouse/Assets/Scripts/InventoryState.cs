@@ -123,8 +123,6 @@ namespace BlackwoodHouse
                 inventory.slots[i] = id;
                 seen |= 1 << (int)id;
             }
-            if (inventory.IsCollected(PickupId.DiningKey) != inventory.Contains(ItemKind.Key))
-                return null;
             inventory.Select(selected);
             return inventory.SelectedSlot == selected ? inventory : null;
         }
@@ -136,6 +134,7 @@ namespace BlackwoodHouse
         public bool Powered { get; private set; }
         public bool FuseOwned => Inventory.Contains(ItemKind.Fuse);
         public bool DiningDoorUnlocked => Powered;
+        public bool SafeRoomUnlocked => Powered && Inventory.IsCollected(PickupId.DiningKey) && !Inventory.Contains(ItemKind.Key);
         internal bool IsConsistent => Inventory.IsCollected(PickupId.HallFuse) == (Powered || FuseOwned)
             && !(Powered && FuseOwned) && (Powered || !Inventory.IsCollected(PickupId.DiningKey));
 
@@ -153,6 +152,11 @@ namespace BlackwoodHouse
                 return false;
             Powered = true;
             return true;
+        }
+
+        public bool TryUnlockSafeRoom()
+        {
+            return !SafeRoomUnlocked && Inventory.TryConsume(ItemKind.Key);
         }
 
         internal static FuseProgression Restore(InventoryState inventory, bool powered)
@@ -182,6 +186,13 @@ namespace BlackwoodHouse
         {
             if (!Paused)
                 InventoryOpen = !InventoryOpen;
+        }
+
+        /// <summary>Clears every in-game overlay when the production menu takes over.</summary>
+        public void CloseAll()
+        {
+            Paused = false;
+            InventoryOpen = false;
         }
     }
 }

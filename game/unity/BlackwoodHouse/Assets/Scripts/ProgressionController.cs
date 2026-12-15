@@ -27,6 +27,8 @@ namespace BlackwoodHouse
         [SerializeField] private GameObject relayPoweredIndicator;
         [SerializeField] private GameObject diningGate;
         [SerializeField] private Transform diningPrompt;
+        [SerializeField] private GameObject safeRoomGate;
+        [SerializeField] private Transform safeRoomPrompt;
         [SerializeField] private EnemyController enemy;
         [SerializeField] private ThirdPersonCameraRig cameraRig;
 
@@ -44,11 +46,14 @@ namespace BlackwoodHouse
 
         public FuseProgression Progression { get; private set; } = new FuseProgression();
         public bool Paused => menu.Paused;
+        public bool PlayerDead => combat.Vitality.IsDead;
         public bool InventoryOpen => menu.InventoryOpen;
-        public bool BlocksGameplay => menu.BlocksGameplay || Time.frameCount <= blockedFrame;
+        public bool MenuVisible { get; private set; }
+        public bool BlocksGameplay => menu.BlocksGameplay || MenuVisible || Time.frameCount <= blockedFrame;
         public int SaveGeneration { get; private set; }
         public string LastSaveError { get; private set; } = "";
         public string Prompt { get; private set; } = "";
+        public float LastInteractionTime { get; private set; } = float.NegativeInfinity;
         public string Status => Time.unscaledTime < statusUntil ? status : "";
 
         public void Configure(WorldPickup[] worldPickups, Transform relayPoint, GameObject poweredIndicator,
@@ -61,6 +66,12 @@ namespace BlackwoodHouse
             diningPrompt = gatePrompt;
             enemy = encounter;
             cameraRig = rig;
+        }
+
+        public void ConfigureSafeRoom(GameObject gate, Transform prompt)
+        {
+            safeRoomGate = gate;
+            safeRoomPrompt = prompt;
         }
 
         private void Awake()
@@ -90,6 +101,11 @@ namespace BlackwoodHouse
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null)
                 return;
+            if (MenuVisible)
+            {
+                Prompt = "";
+                return;
+            }
 
             if (keyboard.escapeKey.wasPressedThisFrame || keyboard.tabKey.wasPressedThisFrame || keyboard.iKey.wasPressedThisFrame)
             {
@@ -128,6 +144,29 @@ namespace BlackwoodHouse
             blockedFrame = Time.frameCount + 1;
             SetWorldFrozen(false);
             UpdateCursor();
+        }
+
+        /// <summary>True when a compatible checkpoint is present for Continue.</summary>
+        public bool HasSave() => store != null && store.TryRead(out _, out _);
+
+        /// <summary>Gives the production menu exclusive control of input and time.</summary>
+        public void SetMenuVisible(bool visible)
+        {
+            if (MenuVisible == visible)
+                return;
+            MenuVisible = visible;
+            if (visible)
+                menu.CloseAll();
+            blockedFrame = Time.frameCount;
+            SetWorldFrozen(visible);
+            UpdateCursor();
+        }
+
+        public bool TryLoadFromMenu(out string error)
+        {
+            bool loaded = Load();
+            error = loaded ? "" : LastSaveError;
+            return loaded;
         }
 
         public void SelectSlot(int slot)
@@ -194,8 +233,9 @@ namespace BlackwoodHouse
 
         private void UpdateCursor()
         {
-            Cursor.lockState = menu.BlocksGameplay ? CursorLockMode.None : CursorLockMode.Locked;
-            Cursor.visible = menu.BlocksGameplay;
+            bool blocked = menu.BlocksGameplay || MenuVisible;
+            Cursor.lockState = blocked ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = blocked;
         }
 
         private void UpdateInteraction(bool pressed)
@@ -219,6 +259,7 @@ namespace BlackwoodHouse
                     ShowStatus(collected ? $"Picked up {name}." : "Inventory full.");
                     if (collected)
                     {
+                        LastInteractionTime = Time.time;
                         Prompt = "";
                         ApplyWorldState();
                     }
@@ -230,6 +271,7 @@ namespace BlackwoodHouse
                     : Progression.FuseOwned ? "E  Install fuse" : "Hall relay · Fuse required";
                 if (pressed && Progression.TryInstallFuse())
                 {
+                    LastInteractionTime = Time.time;
                     ApplyWorldState();
                     Prompt = "Relay online · Dining door unlocked";
                     ShowStatus("Power restored. Dining door unlocked.");
@@ -238,6 +280,18 @@ namespace BlackwoodHouse
             else if (IsReachable(diningPrompt, ref nearest))
             {
                 Prompt = Progression.DiningDoorUnlocked ? "Dining room" : "Dining door locked · Restore power at the hall relay";
+            }
+            else if (IsReachable(safeRoomPrompt, ref nearest))
+            {
+                Prompt = Progression.SafeRoomUnlocked ? "Safe room unlocked"
+                    : Progression.Inventory.Contains(ItemKind.Key) ? "E  Unlock safe room" : "Safe room locked · Dining key required";
+                if (pressed && Progression.TryUnlockSafeRoom())
+                {
+                    LastInteractionTime = Time.time;
+                    ApplyWorldState();
+                    Prompt = "Safe room unlocked";
+                    ShowStatus("Safe room unlocked.");
+                }
             }
         }
 
@@ -263,6 +317,8 @@ namespace BlackwoodHouse
                 relayPoweredIndicator.SetActive(Progression.Powered);
             if (diningGate != null)
                 diningGate.SetActive(!Progression.DiningDoorUnlocked);
+            if (safeRoomGate != null)
+                safeRoomGate.SetActive(!Progression.SafeRoomUnlocked);
         }
 
         private void Save()
@@ -280,15 +336,15 @@ namespace BlackwoodHouse
             ShowStatus(saved ? "Game saved." : error);
         }
 
-        private void Load()
+        private bool Load()
         {
             if (store == null)
-                return;
+                return false;
             bool loaded = store.TryRead(out ProgressionSave save, out string error);
             LastSaveError = error;
             ShowStatus(loaded ? "Game loaded." : error);
             if (!loaded)
-                return;
+                return false;
 
             blockedFrame = Time.frameCount;
             Progression = save.Progression;
@@ -299,6 +355,7 @@ namespace BlackwoodHouse
             if (cameraRig != null)
                 cameraRig.Configure(transform);
             SaveGeneration = save.Generation;
+            return true;
         }
 
         private void ShowStatus(string message)

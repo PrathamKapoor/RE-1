@@ -11,6 +11,8 @@ namespace BlackwoodHouse
         [SerializeField] private float shoulder = 0.55f;
         [SerializeField] private float pivotHeight = 1.55f;
         [SerializeField] private float sensitivity = 0.11f;
+        [SerializeField] private float hipFov = 58f;
+        [SerializeField] private float aimFov = 45f;
         [SerializeField] private float sphereRadius = 0.2f;
         [SerializeField] private float collisionSkin = 0.08f;
         [SerializeField] private LayerMask obstructionMask = ~(1 << 2);
@@ -34,6 +36,16 @@ namespace BlackwoodHouse
             yaw = target.eulerAngles.y;
             currentDistance = distance;
             Snap();
+        }
+
+        /// <summary>Applies already-clamped values from the production menu settings.</summary>
+        public void ApplyMenuSettings(MainMenuSettings settings)
+        {
+            if (settings == null)
+                return;
+            sensitivity = settings.MouseSensitivity;
+            hipFov = settings.HipFov;
+            aimFov = settings.AimFov;
         }
 
         private void Awake()
@@ -63,7 +75,7 @@ namespace BlackwoodHouse
                 yaw += delta.x;
                 pitch = Mathf.Clamp(pitch - delta.y, -28f, 62f);
             }
-            cameraComponent.fieldOfView = ResolveAimFov(58f, 45f, aimWeight);
+            cameraComponent.fieldOfView = ResolveAimFov(hipFov, aimFov, aimWeight);
 
             Quaternion orbit = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 pivot = target.position + Vector3.up * pivotHeight;

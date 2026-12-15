@@ -1,11 +1,13 @@
 using System;
 using System.IO;
 using System.Security.Cryptography;
+using UnityEngine;
 
 namespace BlackwoodHouse
 {
     public readonly struct PlayerPose
     {
+        private static readonly ExpansionLayout Layout = ExpansionLayout.CreateMansionLayout();
         public readonly float X, Y, Z, Yaw;
 
         public PlayerPose(float x, float y, float z, float yaw)
@@ -16,17 +18,50 @@ namespace BlackwoodHouse
             Yaw = yaw;
         }
 
-        internal byte RoomCode => X > 6.05f ? (byte)2 : Z > 7.05f && Math.Abs(X) < 1.6f ? (byte)3 : (byte)1;
-        public string Room => RoomCode == 2 ? "dining" : RoomCode == 3 ? "corridor" : "hall";
+        internal byte RoomCode
+        {
+            get
+            {
+                switch (Layout.FindRoomAt(new Vector3(X, Y, Z)))
+                {
+                    case ExpansionLayout.DiningRoomId: return 2;
+                    case ExpansionLayout.NorthCorridorId: return 3;
+                    case ExpansionLayout.StudyRoomId: return 4;
+                    case ExpansionLayout.StorageRoomId: return 5;
+                    case ExpansionLayout.SafeRoomId: return 6;
+                    default: return 1;
+                }
+            }
+        }
+
+        public string Room
+        {
+            get
+            {
+                switch (RoomCode)
+                {
+                    case 2: return "dining";
+                    case 3: return "corridor";
+                    case 4: return "study";
+                    case 5: return "storage_room";
+                    case 6: return "safe_room";
+                    default: return "hall";
+                }
+            }
+        }
 
         internal bool IsValid(bool unlocked)
         {
             if (!(Y >= -0.25f && Y <= 4f && Yaw >= 0f && Yaw <= 360f))
                 return false;
+            var position = new Vector3(X, Y, Z);
             switch (RoomCode)
             {
                 case 2: return unlocked && X <= 16f && Z >= -4f && Z <= 8f;
                 case 3: return Z <= 13f;
+                case 4: return Layout.GetRoom(ExpansionLayout.StudyRoomId).ContainsPoint(position, -0.05f);
+                case 5: return Layout.GetRoom(ExpansionLayout.StorageRoomId).ContainsPoint(position, -0.05f);
+                case 6: return Layout.GetRoom(ExpansionLayout.SafeRoomId).ContainsPoint(position, -0.05f);
                 default: return X >= -6f && X <= 6.05f && Z >= -7f && Z <= 7.05f;
             }
         }
@@ -55,14 +90,15 @@ namespace BlackwoodHouse
         }
 
         internal bool IsValid => Progression != null && Progression.IsConsistent && Pose.IsValid(Progression.DiningDoorUnlocked)
-            && Health >= 0 && Health <= InventoryState.MaximumHealth
+            && (Pose.RoomCode != 6 || Progression.SafeRoomUnlocked)
+            && Health > 0 && Health <= InventoryState.MaximumHealth
             && Ammo >= 0 && Ammo <= WeaponState.Capacity && ReserveAmmo >= 0 && ReserveAmmo <= WeaponState.MaxReserve && Shots >= 0;
     }
 
     public sealed class ProgressionSaveStore
     {
         private const int Magic = 0x31574842; // BHW1
-        private const int Version = 2;
+        private const int Version = 3;
         private const int PayloadSize = 45;
         private const int FileSize = PayloadSize + 32;
         public string FilePath { get; }
@@ -197,12 +233,21 @@ namespace BlackwoodHouse
                 if (reader.ReadInt32() != Magic)
                     return null;
                 int version = reader.ReadInt32();
-                if ((version == 1 && payloadSize != legacyPayloadSize) || (version == Version && payloadSize != PayloadSize)
-                    || (version != 1 && version != Version))
+                if (version < 1 || version > Version || (version == 1 && payloadSize != legacyPayloadSize)
+                    || (version >= 2 && payloadSize != PayloadSize))
                     return null;
                 int generation = reader.ReadInt32();
                 var pose = new PlayerPose(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
-                if (generation <= 0 || reader.ReadByte() != pose.RoomCode)
+                byte savedRoomCode = reader.ReadByte();
+                if (generation <= 0)
+                    return null;
+                if (version <= 2)
+                {
+                    byte legacyRoomCode = pose.X > 6.05f ? (byte)2 : pose.Z > 7.05f && Math.Abs(pose.X) < 1.6f ? (byte)3 : (byte)1;
+                    if (savedRoomCode != legacyRoomCode)
+                        return null;
+                }
+                else if (savedRoomCode != pose.RoomCode)
                     return null;
                 int health = reader.ReadByte();
                 int ammo = reader.ReadByte();

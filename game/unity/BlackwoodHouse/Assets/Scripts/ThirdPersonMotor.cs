@@ -20,6 +20,19 @@ namespace BlackwoodHouse
         private Quaternion modelRestRotation;
 
         public Vector3 Velocity { get; private set; }
+        public Vector3 MovementInput { get; private set; }
+        public CollisionFlags LastCollisionFlags => controller.collisionFlags;
+        public string LastCollisionName { get; private set; } = "";
+        public Vector3 LastCollisionNormal { get; private set; }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (hit.normal.y < 0.5f || LastCollisionName == "")
+            {
+                LastCollisionName = hit.collider.name;
+                LastCollisionNormal = hit.normal;
+            }
+        }
 
         public void Configure(Camera camera, Animator characterAnimator)
         {
@@ -41,8 +54,9 @@ namespace BlackwoodHouse
 
         private void Start()
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            bool menuVisible = progression != null && progression.MenuVisible;
+            Cursor.lockState = menuVisible ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = menuVisible;
         }
 
         private void Update()
@@ -69,6 +83,7 @@ namespace BlackwoodHouse
             bool running = (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed) && !aiming;
             float yaw = gameplayCamera != null ? gameplayCamera.transform.eulerAngles.y : transform.eulerAngles.y;
             Vector3 direction = CameraRelativeDirection(input, yaw);
+            MovementInput = direction;
 
             if (aiming)
             {
@@ -89,6 +104,8 @@ namespace BlackwoodHouse
             float speed = running ? runSpeed : walkSpeed * (aiming ? 0.65f : 1f);
             Velocity = direction * speed + Vector3.up * verticalVelocity;
             Vector3 previousPosition = transform.position;
+            LastCollisionName = "";
+            LastCollisionNormal = Vector3.zero;
             controller.Move(Velocity * Time.deltaTime);
 
             if (animator != null)

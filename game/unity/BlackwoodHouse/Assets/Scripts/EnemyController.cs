@@ -131,7 +131,7 @@ namespace BlackwoodHouse
                 return false;
             Vector3 eye = transform.position + Vector3.up * 1.5f;
             Vector3 target = player.transform.position + Vector3.up * 1.2f;
-            if (Physics.Raycast(eye, (target - eye).normalized, out RaycastHit hit, offset.magnitude + 0.5f))
+            if (Physics.Raycast(eye, (target - eye).normalized, out RaycastHit hit, offset.magnitude + 0.5f, ~0, QueryTriggerInteraction.Ignore))
                 return hit.collider.GetComponentInParent<PlayerCombat>() != null;
             return false;
         }

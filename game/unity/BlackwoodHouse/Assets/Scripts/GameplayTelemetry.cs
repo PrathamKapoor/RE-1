@@ -13,6 +13,11 @@ namespace BlackwoodHouse
             public int frame;
             public float fps;
             public Vector3 playerPosition;
+            public Vector3 movementInput;
+            public Vector3 velocity;
+            public string collisionFlags;
+            public string collisionObject;
+            public Vector3 collisionNormal;
             public float playerYaw;
             public Vector3 cameraPosition;
             public float cameraYaw;
@@ -39,13 +44,25 @@ namespace BlackwoodHouse
             public bool fuseOwned;
             public bool powered;
             public bool diningDoorUnlocked;
+            public bool safeRoomUnlocked;
             public bool paused;
             public bool inventoryOpen;
             public int saveGeneration;
             public string lastSaveError;
+            public bool mainMenuOpen;
+            public bool settingsOpen;
+            public bool deathScreenOpen;
+            public bool canContinue;
+            public string graphicsProfile;
+            public float renderScale;
+            public int msaaSampleCount;
+            public float shadowDistance;
+            public int shadowCascades;
+            public int mainLightShadowmapResolution;
         }
 
         private CharacterController controller;
+        private ThirdPersonMotor motor;
         private Animator animator;
         private ThirdPersonCameraRig cameraRig;
         private PlayerCombat combat;
@@ -57,6 +74,7 @@ namespace BlackwoodHouse
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
+            motor = GetComponent<ThirdPersonMotor>();
             animator = GetComponentInChildren<Animator>();
             combat = GetComponent<PlayerCombat>();
             progression = GetComponent<ProgressionController>();
@@ -86,6 +104,9 @@ namespace BlackwoodHouse
             Vector3 position = transform.position;
             string room = new PlayerPose(position.x, position.y, position.z, 0f).Room;
             FuseProgression state = progression != null ? progression.Progression : null;
+            MainMenuController mainMenu = MainMenuController.Active;
+            GraphicsQualityController graphics = GraphicsQualityController.Active;
+            GraphicsProfile quality = graphics?.CurrentProfile;
             var slots = new string[InventoryState.Capacity];
             for (int i = 0; i < slots.Length; i++)
                 slots[i] = (state?.Inventory.GetSlot(i) ?? ItemKind.Empty).ToString();
@@ -95,6 +116,11 @@ namespace BlackwoodHouse
                 frame = Time.frameCount,
                 fps = 1f / Mathf.Max(Time.unscaledDeltaTime, 0.0001f),
                 playerPosition = position,
+                movementInput = motor != null ? motor.MovementInput : Vector3.zero,
+                velocity = motor != null ? motor.Velocity : Vector3.zero,
+                collisionFlags = motor != null ? motor.LastCollisionFlags.ToString() : "MissingMotor",
+                collisionObject = motor != null ? motor.LastCollisionName : "MissingMotor",
+                collisionNormal = motor != null ? motor.LastCollisionNormal : Vector3.zero,
                 playerYaw = transform.eulerAngles.y,
                 cameraPosition = cameraRig != null ? cameraRig.transform.position : Vector3.zero,
                 cameraYaw = cameraRig != null ? cameraRig.Yaw : 0f,
@@ -121,10 +147,21 @@ namespace BlackwoodHouse
                 fuseOwned = state?.FuseOwned ?? false,
                 powered = state?.Powered ?? false,
                 diningDoorUnlocked = state?.DiningDoorUnlocked ?? false,
+                safeRoomUnlocked = state?.SafeRoomUnlocked ?? false,
                 paused = progression != null && progression.Paused,
                 inventoryOpen = progression != null && progression.InventoryOpen,
                 saveGeneration = progression != null ? progression.SaveGeneration : 0,
                 lastSaveError = progression != null ? progression.LastSaveError : "",
+                mainMenuOpen = mainMenu != null && mainMenu.MainMenuOpen,
+                settingsOpen = mainMenu != null && mainMenu.SettingsOpen,
+                deathScreenOpen = mainMenu != null && mainMenu.DeathScreenOpen,
+                canContinue = mainMenu != null && mainMenu.CanContinue,
+                graphicsProfile = quality != null ? quality.Level.ToString() : GraphicsProfiles.Default.ToString(),
+                renderScale = quality != null ? quality.RenderScale : 1f,
+                msaaSampleCount = quality != null ? quality.MsaaSampleCount : 2,
+                shadowDistance = quality != null ? quality.ShadowDistance : 50f,
+                shadowCascades = quality != null ? quality.ShadowCascades : 2,
+                mainLightShadowmapResolution = quality != null ? quality.MainLightShadowmapResolution : 2048,
             };
             string temporary = path + ".tmp";
             File.WriteAllText(temporary, JsonUtility.ToJson(snapshot));

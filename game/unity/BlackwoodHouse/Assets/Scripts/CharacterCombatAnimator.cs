@@ -10,6 +10,7 @@ namespace BlackwoodHouse
         private Animator animator;
         private PlayerCombat playerCombat;
         private EnemyController enemy;
+        private ProgressionController progression;
         private ThirdPersonCameraRig cameraRig;
         private Vector3 initialPosition;
         private Quaternion initialRotation;
@@ -21,6 +22,7 @@ namespace BlackwoodHouse
             animator = GetComponentInChildren<Animator>();
             playerCombat = GetComponentInParent<PlayerCombat>();
             enemy = GetComponentInParent<EnemyController>();
+            progression = GetComponentInParent<ProgressionController>();
             cameraRig = FindAnyObjectByType<ThirdPersonCameraRig>();
             initialPosition = transform.localPosition;
             initialRotation = transform.localRotation;
@@ -81,6 +83,12 @@ namespace BlackwoodHouse
             {
                 Pose("jnt_RightArm", Quaternion.Euler(-70f * attack, 0f, 0f), 1f);
                 Pose("jnt_LeftArm", Quaternion.Euler(-70f * attack, 0f, 0f), 1f);
+            }
+            float interaction = progression == null ? 0f : 1f - Mathf.Clamp01((Time.time - progression.LastInteractionTime) / 0.45f);
+            if (interaction > 0.001f && aimWeight < 0.5f)
+            {
+                AimSegment("jnt_RightArm", "jnt_RightForeArm", transform.forward, interaction);
+                AimSegment("jnt_RightForeArm", "jnt_RightHand", transform.forward, interaction);
             }
         }
 

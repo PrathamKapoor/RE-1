@@ -53,10 +53,13 @@ namespace BlackwoodHouse
             if (progression.Paused)
             {
                 float left = (Screen.width - 260f) * 0.5f;
-                float top = (Screen.height - 114f) * 0.5f;
-                GUI.Box(new Rect(left, top, 260f, 114f), "Paused");
+                float top = (Screen.height - 162f) * 0.5f;
+                GUI.Box(new Rect(left, top, 260f, 162f), "Paused");
                 if (GUI.Button(new Rect(left + 20f, top + 44f, 220f, 38f), "Resume (Esc)"))
                     progression.Resume();
+                if (GUI.Button(new Rect(left + 20f, top + 92f, 220f, 38f), "Main Menu")
+                    && MainMenuController.Active != null)
+                    MainMenuController.Active.ReturnToMenu();
             }
             else if (progression.InventoryOpen)
             {

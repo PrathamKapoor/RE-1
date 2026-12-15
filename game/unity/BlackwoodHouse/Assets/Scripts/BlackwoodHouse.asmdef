@@ -1,7 +1,7 @@
 {
   "name": "BlackwoodHouse",
   "rootNamespace": "BlackwoodHouse",
-  "references": ["Unity.InputSystem"],
+  "references": ["Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

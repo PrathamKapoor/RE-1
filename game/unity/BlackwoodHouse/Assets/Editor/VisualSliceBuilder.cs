@@ -54,6 +54,9 @@ namespace BlackwoodHouse.Editor
             BuildCamera(player.transform);
             BuildEnemyEncounter();
             BuildProgression(player);
+            BuildMansionExpansion();
+            BuildSafeRoomKeyGate(player);
+            MainMenuBuilder.Build();
 
             EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -360,8 +363,8 @@ namespace BlackwoodHouse.Editor
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             instance.name = id;
             instance.transform.localPosition = Vector3.zero;
-            instance.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
-            instance.transform.localScale = Vector3.one;
+            instance.transform.localRotation = prefab.transform.localRotation * Quaternion.Euler(0f, yaw, 0f);
+            instance.transform.localScale = prefab.transform.localScale;
 
             foreach (Renderer renderer in instance.GetComponentsInChildren<Renderer>())
             {

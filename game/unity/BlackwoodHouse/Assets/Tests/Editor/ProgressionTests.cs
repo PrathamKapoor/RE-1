@@ -184,6 +184,30 @@ namespace BlackwoodHouse.Tests
         }
 
         [Test]
+        public void VersionTwoDoorwayCheckpointUsesLegacyRoomCode()
+        {
+            WithSave(store =>
+            {
+                WriteVersionTwoDoorway(store.FilePath);
+                Assert.That(store.TryRead(out ProgressionSave loaded, out string error), Is.True, error);
+                Assert.That(loaded.Progression.DiningDoorUnlocked, Is.True);
+                Assert.That(loaded.ReserveAmmo, Is.EqualTo(7));
+            });
+        }
+
+        [Test]
+        public void ZeroHealthCheckpointIsRejected()
+        {
+            WithSave(store =>
+            {
+                var save = new ProgressionSave(new PlayerPose(4f, 0f, 0f, 0f), new FuseProgression(), 0, 8, 0);
+                Assert.That(store.TryWrite(save, out _, out _), Is.False);
+                Assert.That(store.TryRead(out ProgressionSave loaded, out _), Is.False);
+                Assert.That(loaded, Is.Null);
+            });
+        }
+
+        [Test]
         public void MissingExplicitSaveDirectoryDoesNotFallBackToTheDefault()
         {
             Assert.That(ProgressionSaveStore.ResolveDirectory(Array.Empty<string>(), "profile"),
@@ -230,6 +254,45 @@ namespace BlackwoodHouse.Tests
         }
 
         [Test]
+        public void SafeRoomKeyUnlockPersistsThroughConsumptionAndSave()
+        {
+            WithSave(store =>
+            {
+                var progression = new FuseProgression();
+                progression.Inventory.TryCollect(PickupId.HallFuse);
+                Assert.That(progression.TryInstallFuse(), Is.True);
+                progression.Inventory.TryCollect(PickupId.DiningKey);
+                Assert.That(progression.SafeRoomUnlocked, Is.False);
+                Assert.That(progression.TryUnlockSafeRoom(), Is.True);
+                Assert.That(progression.SafeRoomUnlocked, Is.True);
+                Assert.That(progression.Inventory.Contains(ItemKind.Key), Is.False);
+                Assert.That(progression.TryUnlockSafeRoom(), Is.False);
+                var save = new ProgressionSave(new PlayerPose(6.5f, 0f, 16.25f, 0f), progression, 100, 8, 0, reserveAmmo: 16);
+                Assert.That(store.TryWrite(save, out _, out string error), Is.True, error);
+                Assert.That(store.TryRead(out ProgressionSave loaded, out error), Is.True, error);
+                Assert.That(loaded.Pose.Room, Is.EqualTo("safe_room"));
+                Assert.That(loaded.Progression.SafeRoomUnlocked, Is.True);
+                Assert.That(loaded.Progression.Inventory.Contains(ItemKind.Key), Is.False);
+            });
+        }
+
+        [TestCase(-9.5f, 3f, 2f, "study")]
+        [TestCase(0f, 0f, 16f, "storage_room")]
+        public void ExpandedRoomsAcceptFloorLevelCheckpoints(float x, float y, float z, string expectedRoom)
+        {
+            WithSave(store =>
+            {
+                var progression = new FuseProgression();
+                progression.Inventory.TryCollect(PickupId.HallFuse);
+                progression.TryInstallFuse();
+                var save = new ProgressionSave(new PlayerPose(x, y, z, 0f), progression, 100, 8, 0);
+                Assert.That(store.TryWrite(save, out _, out string error), Is.True, error);
+                Assert.That(store.TryRead(out ProgressionSave loaded, out error), Is.True, error);
+                Assert.That(loaded.Pose.Room, Is.EqualTo(expectedRoom));
+            });
+        }
+
+        [Test]
         public void DefaultReserveEventuallyRejectsAnotherReload()
         {
             var weapon = new WeaponState(0, 0);
@@ -257,6 +320,41 @@ namespace BlackwoodHouse.Tests
             Assert.That(weapon.Ammo, Is.EqualTo(3));
             Assert.That(weapon.ReserveAmmo, Is.EqualTo(0));
             Assert.That(weapon.StartReload(1.4f), Is.False);
+        }
+
+        private static void WriteVersionTwoDoorway(string path)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            using (var stream = new MemoryStream())
+            using (var writer = new BinaryWriter(stream))
+            {
+                writer.Write(0x31574842);
+                writer.Write(2);
+                writer.Write(1);
+                writer.Write(6.03f);
+                writer.Write(0.08f);
+                writer.Write(0f);
+                writer.Write(0f);
+                writer.Write((byte)1);
+                writer.Write((byte)70);
+                writer.Write((byte)3);
+                writer.Write((byte)7);
+                writer.Write(true);
+                writer.Write(2);
+                writer.Write((byte)2);
+                writer.Write((sbyte)-1);
+                for (int i = 0; i < InventoryState.Capacity; i++)
+                    writer.Write((byte)0);
+                byte[] payload = stream.ToArray();
+                Assert.That(payload.Length, Is.EqualTo(45));
+                using (var sha = SHA256.Create())
+                using (var output = File.Create(path))
+                {
+                    output.Write(payload, 0, payload.Length);
+                    byte[] hash = sha.ComputeHash(payload);
+                    output.Write(hash, 0, hash.Length);
+                }
+            }
         }
 
         private static void WriteLegacyV1(string path)

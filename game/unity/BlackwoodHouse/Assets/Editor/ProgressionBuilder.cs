@@ -66,6 +66,19 @@ namespace BlackwoodHouse.Editor
                 Object.FindAnyObjectByType<EnemyController>(), rig);
         }
 
+        private static void BuildSafeRoomKeyGate(GameObject player)
+        {
+            DoorDefinition door = ExpansionLayout.CreateMansionLayout().GetDoor("door_storage_safe");
+            var root = new GameObject("SafeKeyProgression").transform;
+            Material wood = ArchitectureMaterial("dark_paneled_wood");
+            GameObject gate = Cube("SafeRoomKeyGate", root,
+                new Vector3(door.Position.x, door.Position.y + 1.1f, door.Position.z),
+                new Vector3(0.16f, 2.2f, door.Width), wood);
+            Transform prompt = ProgressionPoint("SafeRoomKeyPrompt", root,
+                new Vector3(door.Position.x - 0.4f, door.Position.y + 1f, door.Position.z));
+            player.GetComponent<ProgressionController>().ConfigureSafeRoom(gate, prompt);
+        }
+
         private static Transform ProgressionPoint(string name, Transform parent, Vector3 position)
         {
             Transform point = new GameObject(name).transform;
