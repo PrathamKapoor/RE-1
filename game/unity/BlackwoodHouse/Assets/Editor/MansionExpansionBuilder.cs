@@ -654,6 +654,7 @@ namespace BlackwoodHouse.Editor
             Bounds b = WorldBounds(cluster);
             Vector3 correction = bottomCenter - new Vector3(b.center.x, b.min.y, b.center.z);
             cluster.transform.position += correction;
+            DisableBookShadowCasting(cluster);
             return cluster;
         }
 
@@ -675,7 +676,18 @@ namespace BlackwoodHouse.Editor
                     new Vector3(w, thickness, d), bookMaterials[i % bookMaterials.Length], collision: false, rotation: rot);
                 y += thickness;
             }
+            DisableBookShadowCasting(stack.gameObject);
             return stack.gameObject;
+        }
+
+        private static void DisableBookShadowCasting(GameObject books)
+        {
+            foreach (Renderer renderer in books.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                if (PrefabUtility.IsPartOfPrefabInstance(renderer))
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+            }
         }
 
         private static void AddTrackedLight(

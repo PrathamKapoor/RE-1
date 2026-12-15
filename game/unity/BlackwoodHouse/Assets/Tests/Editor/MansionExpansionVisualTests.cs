@@ -4,6 +4,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 namespace BlackwoodHouse.Tests
@@ -28,6 +29,38 @@ namespace BlackwoodHouse.Tests
         {
             if (scene.IsValid())
                 EditorSceneManager.ClosePreviewScene(scene);
+        }
+
+        [Test]
+        public void SmallBooksReceiveShadowsWhileLargeFormsKeepCasting()
+        {
+            Transform props = expansionRoot.transform.Find("Props");
+            var books = props.Cast<Transform>().Where(t => IsBookProp(t.gameObject)).ToArray();
+            var clusters = books.Where(t => !t.name.Contains("Stack")).ToArray();
+            var stacks = books.Where(t => t.name.Contains("Stack")).ToArray();
+            Assert.That(clusters, Is.Not.Empty);
+            Assert.That(stacks, Is.Not.Empty);
+
+            CheckRenderers("Bookcases", FindDirectChildrenByName(props, "wooden_bookshelf_worn")
+                .SelectMany(go => go.GetComponentsInChildren<Renderer>(true)), ShadowCastingMode.On);
+            CheckRenderers("Desks", FindDirectChildrenByName(props, "dining_table")
+                .SelectMany(go => go.GetComponentsInChildren<Renderer>(true)), ShadowCastingMode.On);
+            CheckRenderers("Architecture", expansionRoot.transform.Find("Architecture")
+                .GetComponentsInChildren<Renderer>(true), ShadowCastingMode.On);
+            TestContext.Out.WriteLine($"Cluster roots={clusters.Length}, stack roots={stacks.Length}");
+            CheckRenderers("Books", books.SelectMany(t => t.GetComponentsInChildren<Renderer>(true)), ShadowCastingMode.Off);
+        }
+
+        private static void CheckRenderers(string label, IEnumerable<Renderer> source, ShadowCastingMode expected)
+        {
+            Renderer[] renderers = source.ToArray();
+            Assert.That(renderers, Is.Not.Empty, label);
+            TestContext.Out.WriteLine($"{label} renderers={renderers.Length}, casting={renderers.Count(r => r.shadowCastingMode != ShadowCastingMode.Off)}, receiving={renderers.Count(r => r.receiveShadows)}");
+            foreach (Renderer renderer in renderers)
+            {
+                Assert.That(renderer.receiveShadows, Is.True, renderer.name);
+                Assert.That(renderer.shadowCastingMode, Is.EqualTo(expected), renderer.name);
+            }
         }
 
         [Test]
