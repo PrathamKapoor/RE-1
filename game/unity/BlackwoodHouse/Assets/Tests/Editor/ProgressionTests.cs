@@ -131,6 +131,24 @@ namespace BlackwoodHouse.Tests
         }
 
         [Test]
+        public void SmallNegativeEulerYawDoesNotRejectValidDiningCheckpoint()
+        {
+            WithSave(store =>
+            {
+                var progression = new FuseProgression();
+                progression.Inventory.TryCollect(PickupId.HallFuse);
+                Assert.That(progression.TryInstallFuse(), Is.True);
+                progression.Inventory.TryCollect(PickupId.DiningKey);
+                var save = new ProgressionSave(new PlayerPose(8.0363846f, 0.03999986f, 2.197763f, -0.00550518f),
+                    progression, 40, 8, 3, reserveAmmo: 21);
+
+                Assert.That(store.TryWrite(save, out _, out string error), Is.True, error);
+                Assert.That(store.TryRead(out ProgressionSave loaded, out error), Is.True, error);
+                Assert.That(loaded.Pose.Yaw, Is.InRange(0f, 360f));
+            });
+        }
+
+        [Test]
         public void MissingAndCorruptFilesReturnNoSnapshot()
         {
             WithSave(store =>

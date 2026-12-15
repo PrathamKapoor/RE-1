@@ -15,7 +15,7 @@ namespace BlackwoodHouse
             X = x;
             Y = y;
             Z = z;
-            Yaw = yaw;
+            Yaw = (yaw % 360f + 360f) % 360f;
         }
 
         internal byte RoomCode
