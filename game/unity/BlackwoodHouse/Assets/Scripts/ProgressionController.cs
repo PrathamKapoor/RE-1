@@ -214,6 +214,7 @@ namespace BlackwoodHouse
             if (frozen == worldFrozen)
                 return;
             worldFrozen = frozen;
+            BlackwoodAudio.SetPaused(frozen);
             if (frozen)
             {
                 previousTimeScale = Time.timeScale;
@@ -260,6 +261,8 @@ namespace BlackwoodHouse
                     if (collected)
                     {
                         LastInteractionTime = Time.time;
+                        if (BlackwoodAudio.Active != null)
+                            BlackwoodAudio.Active.Play("pickup", transform.position);
                         Prompt = "";
                         ApplyWorldState();
                     }
@@ -272,6 +275,8 @@ namespace BlackwoodHouse
                 if (pressed && Progression.TryInstallFuse())
                 {
                     LastInteractionTime = Time.time;
+                    if (BlackwoodAudio.Active != null)
+                        BlackwoodAudio.Active.Play("relay", relay.position);
                     ApplyWorldState();
                     Prompt = "Relay online · Dining door unlocked";
                     ShowStatus("Power restored. Dining door unlocked.");
@@ -288,6 +293,8 @@ namespace BlackwoodHouse
                 if (pressed && Progression.TryUnlockSafeRoom())
                 {
                     LastInteractionTime = Time.time;
+                    if (BlackwoodAudio.Active != null)
+                        BlackwoodAudio.Active.Play("door_unlock", safeRoomPrompt.position);
                     ApplyWorldState();
                     Prompt = "Safe room unlocked";
                     ShowStatus("Safe room unlocked.");

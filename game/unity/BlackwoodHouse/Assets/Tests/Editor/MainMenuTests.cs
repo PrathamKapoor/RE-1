@@ -105,7 +105,7 @@ namespace BlackwoodHouse.Tests
             Assert.That(menu.OptionValue(1), Is.EqualTo("58"));
             Assert.That(menu.OptionValue(2), Is.EqualTo("45"));
 
-            menu.Move(3);
+            menu.Move(5);
             Assert.That(menu.Confirm(), Is.EqualTo(MainMenuCommand.Back));
             Assert.That(menu.Screen, Is.EqualTo(MainMenuScreen.Title));
             Assert.That(menu.Selection, Is.EqualTo(2));
@@ -156,6 +156,37 @@ namespace BlackwoodHouse.Tests
             menu.Select(2);
             Assert.That(menu.Selection, Is.EqualTo(2));
             Assert.That(menu.Confirm(), Is.EqualTo(MainMenuCommand.OpenSettings));
+        }
+
+        [Test]
+        public void AudioSettingsExposeIndependentLevelsAndBackRow()
+        {
+            var menu = new MainMenuModel { ContinueAvailable = true };
+            menu.Move(2);
+            menu.Confirm();
+            Assert.That(menu.OptionCount, Is.EqualTo(6));
+            Assert.That(menu.OptionLabel(3), Is.EqualTo("SFX volume"));
+            Assert.That(menu.OptionLabel(4), Is.EqualTo("Ambient volume"));
+            Assert.That(menu.OptionLabel(5), Is.EqualTo("Back"));
+            Assert.That(menu.OptionValue(3), Is.EqualTo("80%"));
+            Assert.That(menu.OptionValue(4), Is.EqualTo("55%"));
+
+            menu.Move(3);
+            Assert.That(menu.Adjust(1), Is.True);
+            Assert.That(menu.OptionValue(3), Is.EqualTo("85%"));
+            Assert.That(menu.OptionValue(4), Is.EqualTo("55%"));
+            menu.Move(1);
+            Assert.That(menu.Adjust(-1), Is.True);
+            Assert.That(menu.OptionValue(4), Is.EqualTo("50%"));
+            menu.Move(1);
+            Assert.That(menu.Confirm(), Is.EqualTo(MainMenuCommand.Back));
+        }
+
+        [Test]
+        public void UnavailableContinueIsLabelledWithoutSave()
+        {
+            var menu = new MainMenuModel { ContinueAvailable = false };
+            Assert.That(menu.OptionLabel(1), Is.EqualTo("Continue (no save)"));
         }
 
         [Test]

@@ -24,13 +24,18 @@ namespace BlackwoodHouse
         public const float MaxHipFov = 95f;
         public const float MinAimFov = 28f;
         public const float MaxAimFov = 65f;
+        public const float DefaultSfxVolume = 0.8f;
+        public const float DefaultAmbientVolume = 0.55f;
 
         public const float SensitivityStep = 0.01f;
         public const float FovStep = 1f;
+        public const float VolumeStep = 0.05f;
 
         public float MouseSensitivity { get; private set; } = DefaultMouseSensitivity;
         public float HipFov { get; private set; } = DefaultHipFov;
         public float AimFov { get; private set; } = DefaultAimFov;
+        public float SfxVolume { get; private set; } = DefaultSfxVolume;
+        public float AmbientVolume { get; private set; } = DefaultAmbientVolume;
 
         public bool TrySetMouseSensitivity(float value)
         {
@@ -85,6 +90,38 @@ namespace BlackwoodHouse
             return applied && Math.Abs(previous - AimFov) > 0.0001f;
         }
 
+        public bool TrySetSfxVolume(float value)
+        {
+            if (!IsFinite(value) || value < 0f || value > 1f)
+                return false;
+            SfxVolume = value;
+            return true;
+        }
+
+        public bool TrySetAmbientVolume(float value)
+        {
+            if (!IsFinite(value) || value < 0f || value > 1f)
+                return false;
+            AmbientVolume = value;
+            return true;
+        }
+
+        public bool AdjustSfxVolume(float steps)
+        {
+            float value = (float)Math.Round(Math.Max(0f, Math.Min(1f, SfxVolume + steps * VolumeStep)), 2);
+            float previous = SfxVolume;
+            bool applied = TrySetSfxVolume(value);
+            return applied && Math.Abs(previous - SfxVolume) > 0.0001f;
+        }
+
+        public bool AdjustAmbientVolume(float steps)
+        {
+            float value = (float)Math.Round(Math.Max(0f, Math.Min(1f, AmbientVolume + steps * VolumeStep)), 2);
+            float previous = AmbientVolume;
+            bool applied = TrySetAmbientVolume(value);
+            return applied && Math.Abs(previous - AmbientVolume) > 0.0001f;
+        }
+
         private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
     }
 
@@ -101,7 +138,7 @@ namespace BlackwoodHouse
         public MainMenuScreen Screen { get; private set; } = MainMenuScreen.Title;
         public bool ContinueAvailable { get; set; }
         public string Status { get; set; } = "";
-        public int OptionCount => 4;
+        public int OptionCount => Screen == MainMenuScreen.Settings ? 6 : 4;
         public int Selection => Screen == MainMenuScreen.Title ? titleSelection : settingsSelection;
 
         public bool IsOptionEnabled(int index) =>
@@ -116,14 +153,16 @@ namespace BlackwoodHouse
                     case 0: return "Mouse sensitivity";
                     case 1: return "Hip field of view";
                     case 2: return "Aim field of view";
-                    case 3: return "Back";
+                    case 3: return "SFX volume";
+                    case 4: return "Ambient volume";
+                    case 5: return "Back";
                     default: return "";
                 }
             }
             switch (index)
             {
                 case 0: return "New Game";
-                case 1: return "Continue";
+                case 1: return ContinueAvailable ? "Continue" : "Continue (no save)";
                 case 2: return "Settings";
                 case 3: return "Quit";
                 default: return "";
@@ -139,6 +178,8 @@ namespace BlackwoodHouse
                 case 0: return Settings.MouseSensitivity.ToString("0.00", CultureInfo.InvariantCulture);
                 case 1: return Settings.HipFov.ToString("0", CultureInfo.InvariantCulture);
                 case 2: return Settings.AimFov.ToString("0", CultureInfo.InvariantCulture);
+                case 3: return FormatPercent(Settings.SfxVolume);
+                case 4: return FormatPercent(Settings.AmbientVolume);
                 default: return "";
             }
         }
@@ -160,11 +201,14 @@ namespace BlackwoodHouse
             SetSelection(enabled[position]);
         }
 
+        private static string FormatPercent(float value) =>
+            ((int)Math.Round(value * 100f)).ToString("0", CultureInfo.InvariantCulture) + "%";
+
         public MainMenuCommand Confirm()
         {
             if (Screen == MainMenuScreen.Settings)
             {
-                if (Selection != 3)
+                if (Selection != OptionCount - 1)
                     return MainMenuCommand.None;
                 Screen = MainMenuScreen.Title;
                 titleSelection = 2;
@@ -202,6 +246,8 @@ namespace BlackwoodHouse
                 case 0: return Settings.AdjustMouseSensitivity(steps);
                 case 1: return Settings.AdjustHipFov(steps);
                 case 2: return Settings.AdjustAimFov(steps);
+                case 3: return Settings.AdjustSfxVolume(steps);
+                case 4: return Settings.AdjustAmbientVolume(steps);
                 default: return false;
             }
         }

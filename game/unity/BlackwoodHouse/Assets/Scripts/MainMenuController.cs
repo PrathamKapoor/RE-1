@@ -138,7 +138,7 @@ namespace BlackwoodHouse
             }
 
             float width = Mathf.Min(560f, Screen.width - 60f);
-            float height = model.Screen == MainMenuScreen.Settings ? 408f : 376f;
+            float height = model.Screen == MainMenuScreen.Settings ? 504f : 376f;
             Rect panel = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
             GUI.Box(panel, GUIContent.none, panelStyle);
 
@@ -159,9 +159,12 @@ namespace BlackwoodHouse
 
                 bool enabled = GUI.enabled;
                 bool optionEnabled = model.IsOptionEnabled(i);
-                GUI.enabled = enabled && optionEnabled;
-                GUIStyle style = !optionEnabled ? disabledOptionStyle : selected ? selectedStyle : optionStyle;
-                if (GUI.Button(row, label, style))
+                if (!optionEnabled)
+                {
+                    GUI.Label(row, label, disabledOptionStyle);
+                    continue;
+                }
+                if (GUI.Button(row, label, selected ? selectedStyle : optionStyle))
                     OnOptionClicked(i);
                 GUI.enabled = enabled;
             }
@@ -182,6 +185,8 @@ namespace BlackwoodHouse
 
         private void Dispatch(MainMenuCommand command)
         {
+            if (command != MainMenuCommand.None && BlackwoodAudio.Active != null)
+                BlackwoodAudio.Active.Play2D("ui_confirm");
             switch (command)
             {
                 case MainMenuCommand.NewGame:
@@ -288,17 +293,25 @@ namespace BlackwoodHouse
         {
             if (cameraRig != null)
                 cameraRig.ApplyMenuSettings(model.Settings);
+            if (BlackwoodAudio.Active != null)
+                BlackwoodAudio.Active.SetVolumes(model.Settings.SfxVolume, model.Settings.AmbientVolume);
         }
 
         private void LoadSettings()
         {
-            if (!PlayerPrefs.HasKey(SettingsPrefix + "HipFov") || !PlayerPrefs.HasKey(SettingsPrefix + "AimFov")
-                || !PlayerPrefs.HasKey(SettingsPrefix + "MouseSensitivity"))
-                return;
-            model.Settings.TrySetHipFov(PlayerPrefs.GetFloat(SettingsPrefix + "HipFov", MainMenuSettings.DefaultHipFov));
-            model.Settings.TrySetAimFov(PlayerPrefs.GetFloat(SettingsPrefix + "AimFov", MainMenuSettings.DefaultAimFov));
-            model.Settings.TrySetMouseSensitivity(PlayerPrefs.GetFloat(
-                SettingsPrefix + "MouseSensitivity", MainMenuSettings.DefaultMouseSensitivity));
+            if (PlayerPrefs.HasKey(SettingsPrefix + "HipFov") && PlayerPrefs.HasKey(SettingsPrefix + "AimFov")
+                && PlayerPrefs.HasKey(SettingsPrefix + "MouseSensitivity"))
+            {
+                model.Settings.TrySetHipFov(PlayerPrefs.GetFloat(SettingsPrefix + "HipFov", MainMenuSettings.DefaultHipFov));
+                model.Settings.TrySetAimFov(PlayerPrefs.GetFloat(SettingsPrefix + "AimFov", MainMenuSettings.DefaultAimFov));
+                model.Settings.TrySetMouseSensitivity(PlayerPrefs.GetFloat(
+                    SettingsPrefix + "MouseSensitivity", MainMenuSettings.DefaultMouseSensitivity));
+            }
+            if (PlayerPrefs.HasKey(SettingsPrefix + "SfxVolume"))
+                model.Settings.TrySetSfxVolume(PlayerPrefs.GetFloat(SettingsPrefix + "SfxVolume", MainMenuSettings.DefaultSfxVolume));
+            if (PlayerPrefs.HasKey(SettingsPrefix + "AmbientVolume"))
+                model.Settings.TrySetAmbientVolume(PlayerPrefs.GetFloat(
+                    SettingsPrefix + "AmbientVolume", MainMenuSettings.DefaultAmbientVolume));
             ApplySettings();
         }
 
@@ -307,6 +320,8 @@ namespace BlackwoodHouse
             PlayerPrefs.SetFloat(SettingsPrefix + "MouseSensitivity", model.Settings.MouseSensitivity);
             PlayerPrefs.SetFloat(SettingsPrefix + "HipFov", model.Settings.HipFov);
             PlayerPrefs.SetFloat(SettingsPrefix + "AimFov", model.Settings.AimFov);
+            PlayerPrefs.SetFloat(SettingsPrefix + "SfxVolume", model.Settings.SfxVolume);
+            PlayerPrefs.SetFloat(SettingsPrefix + "AmbientVolume", model.Settings.AmbientVolume);
             PlayerPrefs.Save();
         }
 
@@ -359,7 +374,7 @@ namespace BlackwoodHouse
             };
             disabledOptionStyle = new GUIStyle(optionStyle)
             {
-                normal = { textColor = new Color(0.43f, 0.44f, 0.46f) }
+                normal = { textColor = new Color(0.56f, 0.57f, 0.60f) }
             };
             hintStyle = new GUIStyle(GUI.skin.label)
             {

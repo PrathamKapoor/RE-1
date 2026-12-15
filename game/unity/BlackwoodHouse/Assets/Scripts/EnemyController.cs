@@ -168,6 +168,8 @@ namespace BlackwoodHouse
         {
             CurrentState = state;
             stateUntil = Time.time + duration;
+            if (state == "windup" && BlackwoodAudio.Active != null)
+                BlackwoodAudio.Active.Play("steward_cue", transform.position);
         }
 
         public void TakeDamage(int amount)

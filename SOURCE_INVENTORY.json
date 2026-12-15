@@ -265,7 +265,24 @@
                 "integration": "Local Gawain prefab with its original Generic avatar, native bind pose and supplied walk cycle, plus URP materials for skin, eyes, hair and clothing; Generic avatar validated and scene generated",
                 "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/Gawain.json",
                 "limitations": "Native Generic animation and physical traversal are verified; remaining issues are non-blocking lighting and furniture readability. Gawain is an original licensed character, not Chris Redfield or an RE1 asset"
+            },
+            {
+                "name": "Blackwood House original procedural audio",
+                "version": "22050 Hz mono PCM16; deterministic project-authored synthesis; 11 clips",
+                "source": "Original project synthesis; no third-party samples or cloud-generated audio",
+                "license": "Project-original local production asset; no external asset license required",
+                "permission": "Use and redistribution within Blackwood House permitted; source clips and hashes retained",
+                "integration": "room_tone, storm_landing, step_wood, step_rug, relay, service_bell, steward_cue, ui_confirm, door_unlock, pickup and clock_answer imported under Assets/Resources/Audio; PlayMode captures actual Unity-mixed PCM",
+                "manifest": "game/unity/BlackwoodHouse/ThirdPartyNotices/OriginalAudio.json",
+                "manifest_sha256": "bf6551a31fb56b7331877ae72b541a384cc404ac4a47e31bc48b0587b6f0245c",
+                "limitations": "Procedural cues are intentionally restrained; final speaker/headphone mix remains subject to human listening review"
             }
-        ]
+        ],
+        "optional_asset_evaluation": {
+            "tool": "Tripo Studio and DCC Bridge",
+            "compatibility": "Documentation lists Windows and Unity 6 LTS+ with URP detection, and Blender 4.1+; the installed Unity 6000.7.0f1 and Blender 5.3.1 meet those version statements, but no plugin was installed or transfer verified",
+            "rights_and_cost": "Studio Free plan requires an account, uploads and attribution with IP assigned to Tripo; API generation is pay-as-you-go. Private project content was not uploaded and no credits, trial, purchase or account change was made",
+            "decision": "No production dependency on Tripo. Existing licensed Poly Haven assets, original procedural geometry and the Blender/FBX workflow remain the verified path"
+        }
     }
 }

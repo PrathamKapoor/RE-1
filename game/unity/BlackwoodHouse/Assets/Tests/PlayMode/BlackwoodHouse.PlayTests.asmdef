@@ -1,0 +1,14 @@
+{
+  "name": "BlackwoodHouse.PlayTests",
+  "rootNamespace": "BlackwoodHouse.Tests",
+  "references": ["UnityEngine.TestRunner"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "UnityEngine.AudioModule.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
