@@ -57,6 +57,7 @@ def main():
     parser.add_argument("--launcher", required=True, type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--title", default="Blackwood House")
+    parser.add_argument("--quality", choices=("Low", "Medium", "High"), default="Medium")
     parser.add_argument("--video", action="store_true", help="Record the process-owned game window to gameplay.mp4")
     parser.add_argument("--video-fps", type=int, default=8)
     parser.add_argument("--self-test", action="store_true")
@@ -169,6 +170,9 @@ def main():
             user32.ShowWindow(hwnd, 9)
             user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 3)
             user32.SetForegroundWindow(hwnd)
+            time.sleep(0.1)
+            if user32.GetForegroundWindow() == hwnd:
+                return
             rect = wintypes.RECT()
             if not user32.GetClientRect(hwnd, ctypes.byref(rect)):
                 raise ctypes.WinError(ctypes.get_last_error())
@@ -275,6 +279,16 @@ def main():
         time.sleep(0.28)
         return result
 
+    def wait_for(predicate, timeout=10.0):
+        result = snapshot()
+        started = time.monotonic()
+        while time.monotonic() - started < timeout:
+            if predicate(result):
+                return result
+            time.sleep(0.1)
+            result = snapshot()
+        return result
+
     def tap(code):
         focus()
         key(code, True)
@@ -303,6 +317,14 @@ def main():
         time.sleep(0.12)
         user32.mouse_event(0x0004, 0, 0, 0, 0)
         time.sleep(0.28)
+
+    def click_client(x, y):
+        focus()
+        point = wintypes.POINT(x, y)
+        if not user32.ClientToScreen(hwnd, ctypes.byref(point)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        user32.SetCursorPos(point.x, point.y)
+        left_click()
 
     def aim_at_enemy():
         for _ in range(10):
@@ -354,6 +376,7 @@ def main():
         process = subprocess.Popen([
             str(launcher), "-blackwood-telemetry", str(telemetry),
             "-blackwood-save-dir", str(evidence / "save"),
+            "-blackwood-quality", args.quality,
             "-screen-width", "1280", "-screen-height", "720", "-screen-fullscreen", "0",
         ], cwd=str(launcher.parent))
         report["pid"] = process.pid
@@ -369,20 +392,24 @@ def main():
         user32.ShowWindow(hwnd, 9)
         user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 3)
         first = snapshot()
-        report["performance"] = {"startup_seconds": round(time.monotonic() - process_started, 3)}
+        report["performance"] = {"startup_seconds": round(time.monotonic() - process_started, 3), "measurement_profile": args.quality}
         time.sleep(5)
         sample_thread = threading.Thread(target=sample_frames, daemon=True)
         sample_thread.start()
         hwnd = find_window() or hwnd
         report["window"] = int(hwnd)
         focus()
-        deadline = time.monotonic() + 10
-        while snapshot()["frame"] <= first["frame"] and time.monotonic() < deadline:
-            time.sleep(0.1)
+        menu = snapshot()
+        check(report, "main menu shown on fresh launch", {"mainMenuOpen": True}, {"mainMenuOpen": menu["mainMenuOpen"], "canContinue": menu["canContinue"]}, menu["mainMenuOpen"] and not menu["canContinue"], "fresh save directory opens at title menu without Continue")
+        capture("00-main-menu.png")
+        tap(0x0D)
+        started = wait_for(lambda current: not current["mainMenuOpen"], timeout=20.0)
+        check(report, "new game enters gameplay", {"mainMenuOpen": menu["mainMenuOpen"]}, {"mainMenuOpen": started["mainMenuOpen"], "cursorLocked": started["cursorLocked"]}, not started["mainMenuOpen"] and started["cursorLocked"], "Enter starts New Game and captures the mouse")
+        check(report, "startup graphics profile", {"requested": args.quality}, {"actual": started["graphicsProfile"], "renderScale": started["renderScale"]}, started["graphicsProfile"] == args.quality, "command-line graphics profile is applied")
         start_video()
         capture("01-fresh-launch.png")
         initial = snapshot()
-        report["actions"].append("fresh launch")
+        report["actions"].append("main menu -> New Game")
 
         moved = hold_until(0x57, lambda current: position(current)["z"] - position(initial)["z"] > 1.4)
         check(report, "walk forward", position(initial), position(moved), position(moved)["z"] - position(initial)["z"] > 1.4, "W moves player forward")
@@ -428,13 +455,25 @@ def main():
         inventory_closed = snapshot()
         check(report, "close inventory", {"inventoryOpen": inventory["inventoryOpen"]}, {"inventoryOpen": inventory_closed["inventoryOpen"]}, not inventory_closed["inventoryOpen"], "Tab closes inventory and restores gameplay input")
 
+        hold_until(0x57, lambda current: position(current)["z"] > 2.7, timeout=10.0)
+        tap(0x45)
+        ammo_pickup = snapshot()
+        check(report, "collect ammunition box", {"inventoryCount": inventory_closed["inventoryCount"]}, {"inventoryCount": ammo_pickup["inventoryCount"], "slots": ammo_pickup["inventorySlots"]}, ammo_pickup["inventoryCount"] == inventory_closed["inventoryCount"] + 1 and "Ammunition" in ammo_pickup["inventorySlots"], "physical E pickup adds an ammunition box to inventory")
+        tap(0x09)
+        tap(0x32)
+        tap(0x45)
+        ammo_banked = snapshot()
+        check(report, "bank ammunition with full magazine", {"ammo": inventory_closed["ammo"], "reserveAmmo": inventory_closed["reserveAmmo"], "inventoryCount": ammo_pickup["inventoryCount"]}, {"ammo": ammo_banked["ammo"], "reserveAmmo": ammo_banked["reserveAmmo"], "inventoryCount": ammo_banked["inventoryCount"], "fuseOwned": ammo_banked["fuseOwned"]}, ammo_banked["ammo"] == inventory_closed["ammo"] and ammo_banked["reserveAmmo"] == inventory_closed["reserveAmmo"] + 8 and ammo_banked["inventoryCount"] == ammo_pickup["inventoryCount"] - 1 and ammo_banked["fuseOwned"], "using an ammo box banks eight reserve rounds without changing a full magazine")
+        capture("05-ammo-banked.png")
+        tap(0x09)
+
         hold_until(0x57, lambda current: position(current)["z"] > 1.6, timeout=10.0)
         hold_until(0x44, lambda current: position(current)["x"] > 4.6, timeout=10.0)
         tap(0x45)
         relay = snapshot()
         check(report, "install fuse and unlock dining", {"fuseOwned": fuse["fuseOwned"], "powered": fuse["powered"]}, {"fuseOwned": relay["fuseOwned"], "powered": relay["powered"], "diningDoorUnlocked": relay["diningDoorUnlocked"]}, relay["powered"] and relay["diningDoorUnlocked"] and not relay["fuseOwned"], "physical relay interaction consumes fuse and unlocks the east gate")
         capture("05-relay-powered.png")
-        report["actions"].append("E fuse pickup, Tab inventory, E relay installation")
+        report["actions"].append("E fuse and ammo pickups, Tab inventory, ammo banking, E relay installation")
 
         aligned = hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
         dining = hold_until(0x44, lambda current: current["room"] == "dining" and position(current)["x"] > 6.05, timeout=10.0)
@@ -449,6 +488,37 @@ def main():
         aim_at_enemy()
         capture("06-enemy-encounter.png")
         after_shots = combat_start
+        for _ in range(2):
+            aim_at_enemy()
+            left_click()
+            after_shots = snapshot()
+        shots_delta = after_shots["shots"] - combat_start["shots"]
+        check(report, "weapon fire consumes ammunition", {"ammo": combat_start["ammo"], "shots": combat_start["shots"]}, {"ammo": after_shots["ammo"], "shots": after_shots["shots"]}, shots_delta == 2 and after_shots["ammo"] == combat_start["ammo"] - shots_delta, "physical shots decrement ammunition consistently")
+        right_up()
+        tap(0x52)
+        time.sleep(1.3)
+        pre_death_reload = snapshot()
+        expected_transfer = min(combat_start["magazineCapacity"] - after_shots["ammo"], combat_start["reserveAmmo"])
+        check(report, "reload restores ammunition", {"ammo": after_shots["ammo"], "reserveAmmo": after_shots["reserveAmmo"], "reloading": after_shots["reloading"]}, {"ammo": pre_death_reload["ammo"], "reserveAmmo": pre_death_reload["reserveAmmo"], "reloading": pre_death_reload["reloading"]}, pre_death_reload["ammo"] == after_shots["ammo"] + expected_transfer and pre_death_reload["reserveAmmo"] == combat_start["reserveAmmo"] - expected_transfer and not pre_death_reload["reloading"], "R completes timed reload using finite reserve rounds")
+        restore_forward_camera()
+        tap(0x74)
+        retry_checkpoint = snapshot()
+        save_file = evidence / "save" / "progression.sav"
+        check(report, "save combat checkpoint", {"saveGeneration": pre_death_reload["saveGeneration"]}, {"saveGeneration": retry_checkpoint["saveGeneration"], "room": retry_checkpoint["room"]}, retry_checkpoint["saveGeneration"] > 0 and retry_checkpoint["room"] == "dining" and save_file.is_file(), "F5 writes a checkpoint before the death test")
+        capture("08-checkpoint-saved.png")
+
+        death = wait_for(lambda current: current["deathScreenOpen"], timeout=45.0)
+        check(report, "enemy damage opens death screen", {"health": retry_checkpoint["health"], "deathScreenOpen": False}, {"health": death["health"], "deathScreenOpen": death["deathScreenOpen"]}, death["health"] == 0 and death["deathScreenOpen"], "real enemy damage produces the death/retry screen")
+        capture("07-death.png")
+        tap(0x52)
+        retried = wait_for(lambda current: not current["deathScreenOpen"] and current["health"] > 0, timeout=20.0)
+        retry_position_error = max(abs(position(retried)[axis] - position(retry_checkpoint)[axis]) for axis in ("x", "y", "z"))
+        check(report, "retry restores combat checkpoint", {"health": death["health"], "deathScreenOpen": death["deathScreenOpen"]}, {"health": retried["health"], "deathScreenOpen": retried["deathScreenOpen"], "room": retried["room"]}, retried["health"] == retry_checkpoint["health"] and retried["room"] == "dining" and retry_position_error < 0.2 and retried["saveGeneration"] == retry_checkpoint["saveGeneration"] and retried["ammo"] == retry_checkpoint["ammo"] and retried["reserveAmmo"] == retry_checkpoint["reserveAmmo"], "R retries from the actual checkpoint and restores the player")
+        capture("07-retried.png")
+        right_down()
+
+        combat_start = snapshot()
+        after_shots = combat_start
         for _ in range(6):
             aim_at_enemy()
             left_click()
@@ -456,25 +526,31 @@ def main():
             if after_shots["enemyHealth"] == 0:
                 break
         shots_delta = after_shots["shots"] - combat_start["shots"]
-        check(report, "weapon fire consumes ammunition", {"ammo": combat_start["ammo"], "shots": combat_start["shots"]}, {"ammo": after_shots["ammo"], "shots": after_shots["shots"]}, shots_delta >= 3 and after_shots["ammo"] == combat_start["ammo"] - shots_delta, "physical shots decrement ammunition consistently")
-        check(report, "enemy defeated by hitscan fire", {"health": combat_start["enemyHealth"]}, {"health": after_shots["enemyHealth"], "state": after_shots["enemyState"]}, after_shots["enemyHealth"] == 0, "aimed physical shots defeat the dining enemy")
+        check(report, "enemy defeated by hitscan fire", {"health": combat_start["enemyHealth"]}, {"health": after_shots["enemyHealth"], "state": after_shots["enemyState"]}, after_shots["enemyHealth"] == 0, "aimed physical shots defeat the dining enemy after retry")
         capture("07-combat.png")
         right_up()
         tap(0x52)
         time.sleep(1.3)
         reloaded = snapshot()
         expected_transfer = min(combat_start["magazineCapacity"] - after_shots["ammo"], combat_start["reserveAmmo"])
-        check(report, "reload restores ammunition", {"ammo": after_shots["ammo"], "reserveAmmo": after_shots["reserveAmmo"], "reloading": after_shots["reloading"]}, {"ammo": reloaded["ammo"], "reserveAmmo": reloaded["reserveAmmo"], "reloading": reloaded["reloading"]}, reloaded["ammo"] == after_shots["ammo"] + expected_transfer and reloaded["reserveAmmo"] == combat_start["reserveAmmo"] - expected_transfer and not reloaded["reloading"], "R completes timed reload using finite reserve rounds")
+        check(report, "reload after retry", {"ammo": after_shots["ammo"], "reserveAmmo": after_shots["reserveAmmo"]}, {"ammo": reloaded["ammo"], "reserveAmmo": reloaded["reserveAmmo"]}, reloaded["ammo"] == after_shots["ammo"] + expected_transfer and reloaded["reserveAmmo"] == combat_start["reserveAmmo"] - expected_transfer and not reloaded["reloading"], "finite reserve reload works after death and retry")
         capture("08-reload.png")
-        report["actions"].append("RMB aim, physical LMB fire, enemy defeat and R reload")
+        report["actions"].append("fire, save, die, retry, defeat enemy and reload")
         restore_forward_camera()
+
+        hold_until(0x44, lambda current: position(current)["x"] > 7.7, timeout=8.0)
+        hold_until(0x57, lambda current: position(current)["z"] > 2.0, timeout=8.0)
+        tap(0x45)
+        dining_key = snapshot()
+        check(report, "collect dining key", {"safeRoomUnlocked": False}, {"slots": dining_key["inventorySlots"], "safeRoomUnlocked": dining_key["safeRoomUnlocked"]}, "Key" in dining_key["inventorySlots"] and not dining_key["safeRoomUnlocked"], "physical E pickup adds the dining key without unlocking the safe room")
+        capture("06-dining-key.png")
         tap(0x74)
         saved = snapshot()
-        save_file = evidence / "save" / "progression.sav"
-        check(report, "save east-room checkpoint", {"saveGeneration": reloaded["saveGeneration"]}, {"saveGeneration": saved["saveGeneration"], "room": saved["room"], "powered": saved["powered"]}, saved["saveGeneration"] > 0 and saved["room"] == "dining" and saved["powered"] and save_file.is_file(), "F5 writes the actual powered dining-room checkpoint")
+        check(report, "save east-room checkpoint", {"saveGeneration": retry_checkpoint["saveGeneration"]}, {"saveGeneration": saved["saveGeneration"], "room": saved["room"], "powered": saved["powered"], "slots": saved["inventorySlots"]}, saved["saveGeneration"] > retry_checkpoint["saveGeneration"] and saved["room"] == "dining" and saved["powered"] and "Key" in saved["inventorySlots"] and save_file.is_file(), "F5 writes the powered dining checkpoint including the key")
         report["save_file_sha256"] = sha256(save_file)
         capture("08-checkpoint-saved.png")
 
+        hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
         hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
         check(report, "return to hall", position(dining), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "return through the same doorway")
 
@@ -484,6 +560,7 @@ def main():
         check(report, "load restores east-room checkpoint", {"position": position(hall), "room": hall["room"]}, {"position": position(restored), "room": restored["room"], "saveGeneration": restored["saveGeneration"]}, restored["room"] == "dining" and position_error < 0.2 and restored["saveGeneration"] == saved["saveGeneration"] and restored["powered"] and restored["ammo"] == saved["ammo"] and restored["reserveAmmo"] == saved["reserveAmmo"] and not restored["lastSaveError"], "F9 restores saved position, progression and resources after moving away")
         capture("08-checkpoint-restored.png")
         restore_forward_camera()
+        hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
         hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
         check(report, "leave restored checkpoint", position(restored), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "physical movement works after checkpoint restoration")
 
@@ -496,6 +573,33 @@ def main():
         capture("09-stair-traversal.png")
         report["actions"].append("approach staircase and W ascent")
 
+        hold_until(0x57, lambda current: position(current)["y"] > 2.75 and position(current)["z"] > 1.6, timeout=15.0)
+        study = hold_until(0x41, lambda current: current["room"] == "study" and position(current)["x"] < -7.4, timeout=15.0)
+        check(report, "enter upper study", position(stair_top), {"position": position(study), "room": study["room"], "movementInput": study["movementInput"], "collisionFlags": study["collisionFlags"], "collisionObject": study["collisionObject"], "collisionNormal": study["collisionNormal"], "velocity": study["velocity"]}, study["room"] == "study" and position(study)["y"] > 2.75, "physical stairs and upper doorway reach the study")
+        mouse(-120, 0)
+        capture("09-study.png")
+        restore_forward_camera()
+        hold_until(0x44, lambda current: position(current)["x"] > -4.5, timeout=8.0)
+        hold_until(0x53, lambda current: position(current)["z"] < -4.2 and position(current)["y"] < 1.0, timeout=20.0)
+        hold_until(0x44, lambda current: position(current)["x"] > -0.4, timeout=15.0)
+        storage = hold_until(0x57, lambda current: current["room"] == "storage_room" and position(current)["z"] > 13.4, timeout=20.0)
+        check(report, "enter storage room", position(study), {"position": position(storage), "room": storage["room"]}, storage["room"] == "storage_room" and position(storage)["z"] > 13.4, "physical corridor traversal reaches storage")
+        capture("09-storage.png")
+
+        hold_until(0x57, lambda current: position(current)["z"] > 15.5, timeout=10.0)
+        hold_until(0x44, lambda current: position(current)["x"] > 3.1, timeout=10.0)
+        tap(0x45)
+        safe_unlocked = snapshot()
+        check(report, "unlock safe room with dining key", {"safeRoomUnlocked": False}, {"safeRoomUnlocked": safe_unlocked["safeRoomUnlocked"], "slots": safe_unlocked["inventorySlots"]}, safe_unlocked["safeRoomUnlocked"] and "Key" not in safe_unlocked["inventorySlots"], "physical safe-door interaction consumes the dining key and opens the gate")
+        safe = hold_until(0x44, lambda current: current["room"] == "safe_room" and position(current)["x"] > 3.55, timeout=10.0)
+        check(report, "enter safe room", position(storage), {"position": position(safe), "room": safe["room"]}, safe["room"] == "safe_room" and position(safe)["x"] > 3.55, "physical movement through unlocked safe-room gate")
+        tap(0x74)
+        safe_saved = snapshot()
+        check(report, "save safe-room checkpoint", {"saveGeneration": saved["saveGeneration"]}, {"saveGeneration": safe_saved["saveGeneration"], "room": safe_saved["room"], "safeRoomUnlocked": safe_saved["safeRoomUnlocked"]}, safe_saved["saveGeneration"] > saved["saveGeneration"] and safe_saved["room"] == "safe_room" and safe_saved["safeRoomUnlocked"], "F5 saves the valid unlocked safe-room checkpoint")
+        report["save_file_sha256"] = sha256(save_file)
+        capture("10-safe-room.png")
+        report["actions"].append("upper study, storage, safe-room key unlock and save")
+
         tap(0x1B)
         released = snapshot()
         check(report, "pause releases cursor", {"cursorLocked": stair_top["cursorLocked"], "paused": stair_top["paused"]}, {"cursorLocked": released["cursorLocked"], "paused": released["paused"]}, released["paused"] and not released["cursorLocked"], "Escape pauses gameplay and releases mouse capture")
@@ -507,6 +611,31 @@ def main():
         resumed = snapshot()
         check(report, "resume gameplay", {"paused": released["paused"], "cursorLocked": released["cursorLocked"]}, {"paused": resumed["paused"], "cursorLocked": resumed["cursorLocked"]}, not resumed["paused"] and resumed["cursorLocked"], "second Escape resumes gameplay and recaptures the mouse")
         capture("10-resumed.png")
+
+        tap(0x1B)
+        click_client(640, 390)
+        title = wait_for(lambda current: current["mainMenuOpen"], timeout=10.0)
+        check(report, "return to main menu", {"paused": resumed["paused"]}, {"mainMenuOpen": title["mainMenuOpen"], "canContinue": title["canContinue"]}, title["mainMenuOpen"] and title["canContinue"], "pause-menu Main Menu button opens title with Continue available")
+        capture("10-title.png")
+        tap(0x53)
+        tap(0x0D)
+        continued = wait_for(lambda current: not current["mainMenuOpen"], timeout=15.0)
+        continue_position_error = max(abs(position(continued)[axis] - position(safe_saved)[axis]) for axis in ("x", "y", "z"))
+        check(report, "continue loads safe-room checkpoint", {"mainMenuOpen": title["mainMenuOpen"]}, {"mainMenuOpen": continued["mainMenuOpen"], "room": continued["room"], "saveGeneration": continued["saveGeneration"]}, not continued["mainMenuOpen"] and continued["room"] == "safe_room" and continue_position_error < 0.2 and continued["saveGeneration"] == safe_saved["saveGeneration"] and continued["reserveAmmo"] == safe_saved["reserveAmmo"], "Continue restores the safe-room checkpoint from the title menu")
+        capture("10-continued.png")
+
+        tap(0x70)
+        low = snapshot()
+        check(report, "low graphics profile", {"graphicsProfile": args.quality}, {"graphicsProfile": low["graphicsProfile"], "renderScale": low["renderScale"], "msaa": low["msaaSampleCount"]}, low["graphicsProfile"] == "Low" and low["renderScale"] < 0.76 and low["msaaSampleCount"] == 1, "F1 applies Low graphics settings")
+        capture("10-graphics-low.png")
+        tap(0x72)
+        high = snapshot()
+        check(report, "high graphics profile", {"graphicsProfile": low["graphicsProfile"]}, {"graphicsProfile": high["graphicsProfile"], "msaa": high["msaaSampleCount"], "shadowDistance": high["shadowDistance"]}, high["graphicsProfile"] == "High" and high["msaaSampleCount"] == 2 and high["shadowDistance"] == 70.0, "F3 applies High graphics settings")
+        capture("10-graphics-high.png")
+        tap(0x71)
+        medium = snapshot()
+        check(report, "medium graphics profile", {"graphicsProfile": high["graphicsProfile"]}, {"graphicsProfile": medium["graphicsProfile"], "renderScale": medium["renderScale"], "msaa": medium["msaaSampleCount"]}, medium["graphicsProfile"] == "Medium" and medium["renderScale"] == 1.0 and medium["msaaSampleCount"] == 2, "F2 restores the current Medium visual profile")
+        report["actions"].append("title Continue and Low/High/Medium profile switching")
         report["process_running_after_input"] = process.poll() is None
         if not report["process_running_after_input"]:
             raise RuntimeError("Player exited before acceptance completed")
