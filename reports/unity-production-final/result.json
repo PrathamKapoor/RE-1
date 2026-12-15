@@ -1,0 +1,103 @@
+{
+  "task_id": "UNITY-PRODUCTION-FINAL",
+  "classification": "independently_verified",
+  "integrated_commit": "0002181a26764777e5ea4bf07589cc66f3b05b63",
+  "acceptance_commit": "71c75ab706f58ee05287d249125720c1a1b75f05",
+  "build": {
+    "result": "Succeeded",
+    "path": "build/Unity-WindowsARM64/BlackwoodHouse.exe",
+    "bytes": 724082131,
+    "package_tree_sha256": "4dc683cad331af5ab9f54f58802b0ee37aae748fa6720a8bc8ed7f15b24d8b6e",
+    "game_assembly_sha256": "a19d9bc97b2fd0857bd21b9c34a52f2e6842f53675c97628c4a6bf084765cc7c"
+  },
+  "editmode": {
+    "result": "Passed",
+    "total": 67,
+    "passed": 67,
+    "failed": 0,
+    "evidence": "editmode-results.xml"
+  },
+  "physical_acceptance": {
+    "assertions_per_profile": 44,
+    "profiles": {
+      "Low": {
+        "status": "passed",
+        "average_fps": 45.21,
+        "p95_frame_time_ms": 30.588,
+        "p99_frame_time_ms": 33.014,
+        "worst_frame_time_ms": 38.189,
+        "startup_seconds": 2.797,
+        "peak_working_set_bytes": 1381912576,
+        "evidence": "profiles/low/report.json"
+      },
+      "Medium": {
+        "status": "passed",
+        "average_fps": 35.636,
+        "p95_frame_time_ms": 38.662,
+        "p99_frame_time_ms": 40.229,
+        "worst_frame_time_ms": 43.278,
+        "startup_seconds": 2.797,
+        "peak_working_set_bytes": 1384304640,
+        "recording_active": false,
+        "evidence": "profiles/medium-ordinary/report.json"
+      },
+      "High": {
+        "status": "passed",
+        "average_fps": 28.701,
+        "p95_frame_time_ms": 47.007,
+        "p99_frame_time_ms": 48.779,
+        "worst_frame_time_ms": 49.191,
+        "startup_seconds": 2.796,
+        "peak_working_set_bytes": 1408262144,
+        "evidence": "profiles/high/report.json"
+      }
+    },
+    "verified": [
+      "title menu and New Game",
+      "walking, running, camera-relative movement and mouse camera",
+      "fuse and ammunition pickups and full-magazine reserve banking",
+      "inventory open/close and blocked input",
+      "relay installation and dining-door unlock",
+      "shoulder aim, firing and finite-reserve reload",
+      "real enemy-caused death and checkpoint retry",
+      "dining key and safe-room unlock",
+      "upper study, storage and safe-room traversal",
+      "safe-room checkpoint save/load and title Continue",
+      "stairs, pause, frozen movement and resume",
+      "Low, Medium and High profile switching",
+      "clean process exit"
+    ]
+  },
+  "gameplay_video": {
+    "evidence": "gameplay.mp4",
+    "duration_seconds": 108.719,
+    "width": 1280,
+    "height": 720,
+    "average_capture_fps": 8.002,
+    "frame_count": 870,
+    "sha256": "b91f1a9144030515e33e6b954bb44cb15c7d6d047f1564dc5fb1f10926d5ccc9",
+    "decode_evidence": "video-decode.log"
+  },
+  "independent_review": {
+    "code": {
+      "runtime": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "provider_request_id": "01a276f4-d3e3-7660-8f50-b4989f40b747",
+      "verdict": "initial blockers resolved before final passing build"
+    },
+    "visual": {
+      "runtime": "OpenCode",
+      "provider": "OpenRouter",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "provider_request_id": "ses_d884aca55ffeLagwvQr9cfmLGi",
+      "verdict": "no major visual bugs; minor menu-contrast suggestion",
+      "evidence": "visual-review.jsonl"
+    }
+  },
+  "remaining_limitations": [
+    "High profile is below 30 FPS at 28.701 FPS; Low and ordinary Medium exceed 30 FPS.",
+    "Non-highlighted menu text could use stronger contrast.",
+    "This is a complete short original technical slice, not a full campaign or RE1 recreation.",
+    "Audio, further animation polish and original RE1 integration remain incomplete."
+  ]
+}

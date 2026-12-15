@@ -1,43 +1,40 @@
 # Current project status
 
-## Unity production build — implemented and independently verified
+## Unity production slice — implemented and independently verified
 
-Production engine: **Unity 6000.7.0f1**, native Windows ARM64, URP, Mono2x, Direct3D 11. Godot is retained only as a rollback and behavioural reference.
+Production engine: **Unity 6000.7.0f1**, native Windows ARM64, URP 17.7, Mono2x, Direct3D 11. Godot is retained only as rollback and behavioral reference.
 
 **Launch:** `build/Unity-WindowsARM64/BlackwoodHouse.exe`
 
-Controls: WASD movement, Shift run, mouse camera, RMB aim, LMB fire, R reload, E interact/use, Tab/I inventory, F5 save, F9 load, Esc pause/resume. Ammo boxes bank reserve rounds; R transfers reserve rounds into the magazine.
+Controls: WASD, Shift run, mouse camera, RMB aim, LMB fire, R reload/retry, E interact/use, Tab/I inventory, F5 save, F9 load, Esc pause, F1 Low, F2 Medium, F3 High.
 
 | Gate | Verified result | Evidence |
 |---|---|---|
-| C4 combat and visuals | **16/16 EditMode tests**, **14/14 physical assertions**; Nemotron found no critical visual blockers | `reports/unity-c4-combat/` |
-| Current deterministic tests | **32/32 passed**, including reserve exhaustion, partial reload, ammo banking, cap and v1 migration | `reports/unity-progression/editmode-results.xml` |
-| Current physical gameplay | **24/24 assertions passed** in both recorded and ordinary runs | `reports/unity-progression/physical-005/report.json`, `reports/unity-progression/performance-002/report.json` |
-| Independent implementation review | Gemini passed progression; Flash confirmed all four ammunition-review fixes and fresh evidence | `reports/unity-progression/flash-rereview.jsonl` |
-| Gameplay recording | Real game-client MP4, 1280×720, 45.344 s, 8.005 FPS measured capture; decoded frames verified | `reports/unity-progression/physical-005/gameplay.mp4` |
-| Native player | ARM64 PE; **709,445,559 bytes**; Mono2x, DX11 | `build/Unity-WindowsARM64/build-report.json` |
-| Package identity | Tree `403410abd4d146a31e14677bdc439cbdc08cf6e771cd722869be3caeb655f669`; assembly `5db70dbc82f46161989b46f4626ad8c53e9870debedcf349c3f137e01d5de111` | `reports/unity-progression/performance-002/report.json` |
-| Ordinary performance | **40.615 FPS**, **33.061 ms P95**, **34.312 ms P99**, **34.715 ms worst**; **2.812 s startup**; **1.323 GB peak** | `reports/unity-progression/performance-002/report.json` |
+| Deterministic tests | **67/67 passed** | `reports/unity-production-final/editmode-results.xml` |
+| Low profile | **44/44 physical assertions**, **45.210 FPS** | `reports/unity-production-final/profiles/low/report.json` |
+| Ordinary Medium | **44/44 physical assertions**, **35.636 FPS** | `reports/unity-production-final/profiles/medium-ordinary/report.json` |
+| High profile | **44/44 physical assertions**, **28.701 FPS** | `reports/unity-production-final/profiles/high/report.json` |
+| Independent code review | Codex findings addressed before final build | `reports/unity-production-final/result.json` |
+| Independent visual review | Nemotron found **no major visual bugs**; minor menu-contrast suggestion | `reports/unity-production-final/visual-review.jsonl` |
+| Gameplay recording | 108.719 s, 1280×720, 870 frames, 8.002 FPS measured capture; decode verified | `reports/unity-production-final/gameplay.mp4` |
+| Native player | ARM64 PE; **724,082,131 bytes**; Mono2x | `build/Unity-WindowsARM64/build-report.json` |
+| Package identity | Tree `4dc683cad331af5ab9f54f58802b0ee37aae748fa6720a8bc8ed7f15b24d8b6e`; assembly `a19d9bc97b2fd0857bd21b9c34a52f2e6842f53675c97628c4a6bf084765cc7c` | `reports/unity-production-final/report.json` |
 
-The physical harness hashes the complete package tree and gameplay assembly, launches a fresh process, verifies foreground focus, uses physical input, reads only telemetry and isolates save data per run. Any required assertion or focus failure fails the run.
+The physical harness verifies title/New Game, movement, camera, fuse and ammo pickups, inventory blocking, relay unlock, combat, actual enemy-caused death, checkpoint retry, dining key, study/storage/safe-room traversal, checkpoint load, title Continue, pause/resume and graphics switching. It uses physical input and read-only telemetry, hashes the complete package tree and fails on any unmet assertion.
 
 ## External implementation and review
 
-- Codex implemented the progression slice through an audited external session; its worktree commit was blocked by `index.lock`, so the reviewed files were integrated by A0.
-- Gemini independently reviewed progression and returned no findings.
-- Flash rejected four initial ammunition issues. A0 implemented the fixes and tests; Flash confirmed all four source fixes. Fresh **32-test** and two **24-assertion** runs resolved its remaining stale-evidence objection.
-- Execution records are preserved under `reports/unity-progression/`, `EXECUTION_AUDIT.json` and the persistent execution ledger.
+- Flash recovered main-menu and graphics work; interrupted invocations were completed and verified by A0.
+- Gemini implemented the data-driven study/storage/safe-room expansion.
+- Codex independently identified integration blockers that were fixed before the final passing build.
+- Nemotron independently inspected the actual title, study, storage, safe-room, retry and profile frames and found no major visual bugs.
+- Execution records are preserved in `EXECUTION_AUDIT.json` and the persistent execution ledger.
 
-## Resolved verification blocker
+## Remaining limitations
 
-Earlier runs were interrupted by Windows' persistent **“Your battery is running low”** dialog. The dialog has cleared. Explicit foreground recovery remains in the harness, and both final routes completed without focus errors.
+- This is a complete **short original technical slice**, not a full campaign or RE1 recreation.
+- High profile is below 30 FPS at **28.701 FPS**; Low and ordinary Medium exceed 30 FPS.
+- Menu non-highlighted text could have stronger contrast. Further animation, architecture and audio polish remains.
+- RE1 interoperability remains subject to provenance and permissions; no proprietary RE1 assets are included.
 
-## Open production work
-
-- Main menu, additional interconnected puzzles and broader campaign content are not complete.
-- Low/Medium/High graphics profiles and their comparative measurements are not implemented.
-- RE1 interoperability and original campaign integration remain blocked by the established provenance/permission gates; no RE1 proprietary assets are included.
-- Non-blocking visual polish remains: stiff arm poses, possible stair-hand/frame contact, soft paintings and crushed shadow detail.
-- Gawain raw assets remain local-only under their EULA and ignored by Git.
-
-See `PROGRESS.md` for the concise milestone and `game/unity/BlackwoodHouse/README.md` for exact rebuild and verification commands.
+See `PROGRESS.md` for the concise milestone and `game/unity/BlackwoodHouse/README.md` for exact build and verification commands.

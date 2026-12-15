@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T20:44:12.000Z",
+  "generated_at": "2026-12-15T03:21:21.000Z",
   "summary": {
-    "verified_external_invocations": 96,
-    "completed_external_invocations": 72,
-    "failed_external_invocations": 13,
+    "verified_external_invocations": 103,
+    "completed_external_invocations": 77,
+    "failed_external_invocations": 15,
     "orchestrator_internal_agents": 3,
-    "orchestrator_integration_commits": 51,
+    "orchestrator_integration_commits": 54,
     "planned_uninvoked_task_ids": [
       "FAILCLOSE-SMOKE"
     ],
@@ -5418,6 +5418,118 @@
       "git": {"head_before": "34359c9af6ed221fa2007ead9ca6934e159c1119", "head_after": "34359c9af6ed221fa2007ead9ca6934e159c1119", "worker_commits": [], "integration_commit": "e2038dbc6edf7d88c3d0a4355c0ba5d131648c38", "acceptance_commit": "a63b15cf83c0aaec83058f22ffb9205a7924830e"},
       "evidence": {"stdout": "reports/unity-progression/flash-rereview.jsonl", "fresh_results": "reports/unity-progression/result.json"},
       "verification": {"status": "pass_after_fresh_evidence", "evidence": "All four source findings resolved; 32/32 EditMode and two 24/24 physical runs supplied fresh artifacts."}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-MAIN-MENU-001", "invocation_id": "UNITY-MAIN-MENU-001-d9d32d83d08d",
+      "runtime": "flash", "provider": "OpenCode Zen", "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\unity-main-menu",
+      "started_at": "2026-12-14T21:03:01.150Z", "ended_at": "2026-12-14T21:12:38.602Z",
+      "duration_seconds": 577.078, "process_id": 55284, "provider_request_id": "ses_d89a24c6cffe3lrA8HBmtxV2Iw",
+      "token_usage": {"input": 149899, "output": 16304, "reasoning": 26672, "cache": {"read": 7545600, "write": 0}},
+      "token_usage_scope": "sum_step_finish_tokens", "exit_code": 1, "status": "failed",
+      "error": {"type": "provider.transport", "message": "ECONNRESET"},
+      "files": [
+        {"path": "game/unity/BlackwoodHouse/Assets/Editor/MainMenuBuilder.cs", "change": "created"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Editor/VisualSliceBuilder.cs", "change": "modified"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/CombatHud.cs", "change": "modified"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/InventoryState.cs", "change": "modified"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/MainMenuController.cs", "change": "created"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/MainMenuModel.cs", "change": "created"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/ProgressionController.cs", "change": "modified"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/ThirdPersonCameraRig.cs", "change": "modified"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Tests/Editor/MainMenuTests.cs", "change": "created"}
+      ],
+      "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": []},
+      "evidence": {"stdout": ".runtime/unity/flash-main-menu/stdout.jsonl", "worktree": "worktrees/unity-main-menu"},
+      "verification": {"status": "incomplete_files_preserved", "evidence": "Provider connection reset; missing death/telemetry was completed by A0 before integration."}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-GRAPHICS-001", "invocation_id": "UNITY-GRAPHICS-001-c1c52406622c",
+      "runtime": "flash", "provider": "OpenCode Zen", "model": "opencode/hy4-flash-free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\unity-graphics",
+      "started_at": "2026-12-14T22:05:14.046Z", "ended_at": "2026-12-14T22:20:16.250Z",
+      "duration_seconds": 901.531, "process_id": 62180, "provider_request_id": "ses_d89694abdffedg7KXrdMRCeqkR",
+      "token_usage": {"input": 88643, "output": 5071, "reasoning": 14817, "cache": {"read": 1818624, "write": 0}},
+      "token_usage_scope": "sum_step_finish_tokens", "exit_code": 1, "status": "timed_out",
+      "error": {"class": "timeout", "cleanup_confirmation": "root_exit_only"},
+      "files": [
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/GraphicsQuality.cs", "change": "created"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset", "change": "modified"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Tests/Editor/GraphicsProfileTests.cs", "change": "created"}
+      ],
+      "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": []},
+      "evidence": {"stdout": ".runtime/unity/flash-graphics/stdout.jsonl", "worktree": "worktrees/unity-graphics"},
+      "verification": {"status": "definitions_preserved_runtime_completed_by_A0", "evidence": "Worker timed out before runtime controller; A0 completed and verified all three profiles."}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-EXPANSION-001", "invocation_id": "UNITY-EXPANSION-001-da60d5595893",
+      "runtime": "gemini", "provider": "Google Antigravity", "model": "gemini-4-hydrogen-high",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap\\worktrees\\unity-expansion",
+      "started_at": "2026-12-14T22:05:09.066Z", "ended_at": "2026-12-14T22:23:05.789Z",
+      "duration_seconds": 1076.546, "process_id": 16508, "provider_request_id": "063c48e9-d020-4f5c-8f34-17c7d7758248",
+      "token_usage": {"input_tokens": 290723, "output_tokens": 84558, "thinking_tokens": 54283, "cache_read_tokens": 8393811, "total_tokens": 375281},
+      "token_usage_scope": "cli_reported_total", "exit_code": 0, "status": "completed", "error": null,
+      "files": [
+        {"path": "game/unity/BlackwoodHouse/Assets/Editor/MansionExpansionBuilder.cs", "change": "created"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Scripts/ExpansionLayout.cs", "change": "created"},
+        {"path": "game/unity/BlackwoodHouse/Assets/Tests/Editor/ExpansionLayoutTests.cs", "change": "created"}
+      ],
+      "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": []},
+      "evidence": {"stdout": ".runtime/unity/gemini-expansion/stdout.json", "worktree": "worktrees/unity-expansion"},
+      "verification": {"status": "completed_and_physically_verified", "evidence": "Study, storage and safe-room traversal passed in the final 44-assertion route."}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-FINAL-REVIEW-001", "invocation_id": "UNITY-FINAL-REVIEW-001-b157a5523f7b",
+      "runtime": "codex", "provider": "ChatGPT/Codex", "model": "gpt-6.2-sol",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap",
+      "started_at": "2026-12-14T23:48:02.240Z", "ended_at": "2026-12-14T23:50:46.188Z",
+      "duration_seconds": 163.75, "process_id": 57968, "provider_request_id": "01a276f4-d3e3-7660-8f50-b4989f40b747",
+      "token_usage": {"input_tokens": 852471, "cached_input_tokens": 759296, "cache_write_input_tokens": 0, "output_tokens": 5065, "reasoning_output_tokens": 1660},
+      "token_usage_scope": "final_turn_completed", "exit_code": 0, "status": "completed", "error": null,
+      "files": [{"path": "game/unity/BlackwoodHouse/Assets/Scripts/BlackwoodHouse.asmdef", "change": "modified"}],
+      "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": []},
+      "evidence": {"stdout": ".runtime/unity/codex-final-review/stdout.jsonl"},
+      "verification": {"status": "initial_blockers_resolved", "findings": ["URP reference and setter", "post-retry RMB", "doorway route alignment", "startup cursor", "expanded save bounds and legacy mapping", "zero-health saves", "render-scale test"]}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-FINAL-VISUAL-001", "invocation_id": "UNITY-FINAL-VISUAL-001-28c1a30a79b6",
+      "runtime": "nemotron", "provider": "OpenRouter", "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap",
+      "started_at": "2026-12-15T03:09:00.627Z", "ended_at": "2026-12-15T03:09:37.062Z",
+      "duration_seconds": 36.079, "process_id": 60976, "provider_request_id": "ses_d88533800ffeDFu8YGCyb0na7d",
+      "token_usage": null, "token_usage_scope": "unavailable", "exit_code": 0, "status": "completed", "error": null,
+      "files": [], "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": []},
+      "evidence": {"stdout": ".runtime/unity/nemotron-final-review/stdout.jsonl"},
+      "verification": {"status": "images_inspected_chronology_corrected", "evidence": "Actual frames inspected; resource chronology concerns were addressed in a separate rendering-only review."}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-FINAL-VISUAL-001-VERDICT", "invocation_id": "UNITY-FINAL-VISUAL-001-VERDICT-bd191ab73935",
+      "runtime": "nemotron", "provider": "OpenRouter", "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap",
+      "started_at": "2026-12-15T03:13:06.681Z", "ended_at": "2026-12-15T03:13:31.864Z",
+      "duration_seconds": 24.86, "process_id": 24052, "provider_request_id": "ses_d88533800ffeDFu8YGCyb0na7d",
+      "token_usage": null, "token_usage_scope": "unavailable", "exit_code": 0, "status": "completed", "error": null,
+      "files": [], "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": []},
+      "evidence": {"stdout": ".runtime/unity/nemotron-final-verdict/stdout.jsonl"},
+      "verification": {"status": "not_accepted_as_final_verdict", "evidence": "Follow-up ignored its prompt and repeated chronology errors; fresh rendering-only review used for final visual verdict."}
+    },
+    {
+      "event": "external_execution", "execution_kind": "verified_external_agent_invocation",
+      "task_id": "UNITY-FINAL-VISUAL-002", "invocation_id": "UNITY-FINAL-VISUAL-002-5c870e0a2f1d",
+      "runtime": "nemotron", "provider": "OpenRouter", "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "worktree": "C:\\Pratham\\RE-1\\agent-bootstrap",
+      "started_at": "2026-12-15T03:18:13.186Z", "ended_at": "2026-12-15T03:19:13.253Z",
+      "duration_seconds": 59.75, "process_id": 37920, "provider_request_id": "ses_d884aca55ffeLagwvQr9cfmLGi",
+      "token_usage": null, "token_usage_scope": "unavailable", "exit_code": 0, "status": "completed", "error": null,
+      "files": [], "git": {"head_before": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "head_after": "0662be6faef79947f9dfcd68486b49dfa1f95ce9", "worker_commits": [], "integration_commit": "0002181a26764777e5ea4bf07589cc66f3b05b63", "acceptance_commit": "71c75ab706f58ee05287d249125720c1a1b75f05"},
+      "evidence": {"stdout": "reports/unity-production-final/visual-review.jsonl"},
+      "verification": {"status": "no_major_visual_bugs", "findings": ["minor non-highlighted menu contrast"], "evidence": "All seven actual final images inspected; no major rendering defects reported."}
     }
   ],
   "orchestrator_internal_agents": [
@@ -19048,7 +19160,9 @@
   "independent_cross_checks": {
     "gemini_antigravity_opencode_audit": "runs/AUDIT-GEMINI/session.json",
     "real_dispatch_sqlite": "runs/DISPATCH-SMOKE/tasks.db",
-    "migration_comparison": "runs/ORCH-MIGRATION/{original,migrated}.json"
+    "migration_comparison": "runs/ORCH-MIGRATION/{original,migrated}.json",
+    "unity_final_visual_review": "reports/unity-production-final/visual-review.jsonl",
+    "unity_final_physical_verification": "reports/unity-production-final/result.json"
   },
   "limitations": [
     "OS process IDs are null where no process-history evidence exists; provider session IDs are not relabeled as PIDs.",

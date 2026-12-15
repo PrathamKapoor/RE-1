@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="67" result="Passed" total="67" passed="67" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.1145414">
+  <test-suite type="TestSuite" id="1000" name="Blackwood House - Visual Slice" fullname="Blackwood House - Visual Slice" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.114541" total="67" passed="67" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1076" name="BlackwoodHouse.EditorTests.dll" fullname="C:/Pratham/RE-1/agent-bootstrap/game/unity/BlackwoodHouse/Library/ScriptAssemblies/BlackwoodHouse.EditorTests.dll" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.105530" total="67" passed="67" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8956" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1077" name="BlackwoodHouse" fullname="BlackwoodHouse" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.105029" total="67" passed="67" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1078" name="Tests" fullname="BlackwoodHouse.Tests" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.104851" total="67" passed="67" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CombatStateTests" fullname="BlackwoodHouse.Tests.CombatStateTests" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.024583" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="AimFovInterpolates" fullname="BlackwoodHouse.Tests.CombatStateTests.AimFovInterpolates" methodname="AimFovInterpolates" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="333212905" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.010012" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="AimTransitionMovesTowardTargetWithoutOvershoot" fullname="BlackwoodHouse.Tests.CombatStateTests.AimTransitionMovesTowardTargetWithoutOvershoot" methodname="AimTransitionMovesTowardTargetWithoutOvershoot" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="1212606558" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.001992" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="CooldownRejectsImmediateSecondShot" fullname="BlackwoodHouse.Tests.CombatStateTests.CooldownRejectsImmediateSecondShot" methodname="CooldownRejectsImmediateSecondShot" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="1318740806" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000899" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="DamageIsClampedAtZeroAndLethalOnlyOnce" fullname="BlackwoodHouse.Tests.CombatStateTests.DamageIsClampedAtZeroAndLethalOnlyOnce" methodname="DamageIsClampedAtZeroAndLethalOnlyOnce" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="37463148" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000203" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="DamageRejectsNonPositiveAmount" fullname="BlackwoodHouse.Tests.CombatStateTests.DamageRejectsNonPositiveAmount" methodname="DamageRejectsNonPositiveAmount" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="576722361" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000071" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="EmptyWeaponRejectsShot" fullname="BlackwoodHouse.Tests.CombatStateTests.EmptyWeaponRejectsShot" methodname="EmptyWeaponRejectsShot" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="354713479" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000069" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="FireConsumesOneChargeAndIncrementsShots" fullname="BlackwoodHouse.Tests.CombatStateTests.FireConsumesOneChargeAndIncrementsShots" methodname="FireConsumesOneChargeAndIncrementsShots" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="654145882" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000078" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="FullWeaponDoesNotReload" fullname="BlackwoodHouse.Tests.CombatStateTests.FullWeaponDoesNotReload" methodname="FullWeaponDoesNotReload" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="1399059469" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000086" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="ReloadRestoresChargesOnlyAfterDuration" fullname="BlackwoodHouse.Tests.CombatStateTests.ReloadRestoresChargesOnlyAfterDuration" methodname="ReloadRestoresChargesOnlyAfterDuration" classname="BlackwoodHouse.Tests.CombatStateTests" runstate="Runnable" seed="826270971" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000148" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1011" name="ExpansionLayoutTests" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.016862" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1015" name="AllConnectionsAreReciprocalAndReachableFromEntranceHall" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.AllConnectionsAreReciprocalAndReachableFromEntranceHall" methodname="AllConnectionsAreReciprocalAndReachableFromEntranceHall" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="576045244" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.005584" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="DoorwaysHaveUsableClearanceForPlayerController" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.DoorwaysHaveUsableClearanceForPlayerController" methodname="DoorwaysHaveUsableClearanceForPlayerController" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="1856512267" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000283" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="FindRoomAtDistinguishesExpansionSpacesAndUpperFloor" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.FindRoomAtDistinguishesExpansionSpacesAndUpperFloor" methodname="FindRoomAtDistinguishesExpansionSpacesAndUpperFloor" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="315983584" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000430" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="MansionLayoutContainsAllRequiredRoomIdsAndDistinctThemes" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.MansionLayoutContainsAllRequiredRoomIdsAndDistinctThemes" methodname="MansionLayoutContainsAllRequiredRoomIdsAndDistinctThemes" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="1303399643" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000673" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="MansionLayoutPassesFullValidation" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.MansionLayoutPassesFullValidation" methodname="MansionLayoutPassesFullValidation" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="1728943017" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.004046" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="NoUnintendedRoomOverlapsExist" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.NoUnintendedRoomOverlapsExist" methodname="NoUnintendedRoomOverlapsExist" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="1096206350" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000219" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="RoomAndDoorIdsAreUniqueAndNonEmpty" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.RoomAndDoorIdsAreUniqueAndNonEmpty" methodname="RoomAndDoorIdsAreUniqueAndNonEmpty" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="938681502" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000752" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="RoomsHaveValidDimensionsAndUpperLandingConnectionElevation" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.RoomsHaveValidDimensionsAndUpperLandingConnectionElevation" methodname="RoomsHaveValidDimensionsAndUpperLandingConnectionElevation" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="805519930" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000829" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ValidatorRejectsAsymmetricConnectionsOverlapsAndUndersizedDoorways" fullname="BlackwoodHouse.Tests.ExpansionLayoutTests.ValidatorRejectsAsymmetricConnectionsOverlapsAndUndersizedDoorways" methodname="ValidatorRejectsAsymmetricConnectionsOverlapsAndUndersizedDoorways" classname="BlackwoodHouse.Tests.ExpansionLayoutTests" runstate="Runnable" seed="106521915" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.002413" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1021" name="GraphicsProfileTests" fullname="BlackwoodHouse.Tests.GraphicsProfileTests" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.002375" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1027" name="ApplyToPassesResolvedProfileToApplier" fullname="BlackwoodHouse.Tests.GraphicsProfileTests.ApplyToPassesResolvedProfileToApplier" methodname="ApplyToPassesResolvedProfileToApplier" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" seed="1816422692" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000515" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="CommandLineOverrideRequiresFlagAndValidLevel" fullname="BlackwoodHouse.Tests.GraphicsProfileTests.CommandLineOverrideRequiresFlagAndValidLevel" methodname="CommandLineOverrideRequiresFlagAndValidLevel" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" seed="121484758" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000249" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="QualityLevelIndexMatchesLowMediumHighOrdering" fullname="BlackwoodHouse.Tests.GraphicsProfileTests.QualityLevelIndexMatchesLowMediumHighOrdering" methodname="QualityLevelIndexMatchesLowMediumHighOrdering" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" seed="1162806924" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000092" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="ResolveReturnsMonotonicLowMediumHighProfiles" fullname="BlackwoodHouse.Tests.GraphicsProfileTests.ResolveReturnsMonotonicLowMediumHighProfiles" methodname="ResolveReturnsMonotonicLowMediumHighProfiles" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" seed="1415303742" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000325" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="SavedValueRoundTripsThroughAllLevels" fullname="BlackwoodHouse.Tests.GraphicsProfileTests.SavedValueRoundTripsThroughAllLevels" methodname="SavedValueRoundTripsThroughAllLevels" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" seed="562158990" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000202" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="TryParseIsCaseInsensitiveAndRejectsUnknown" fullname="BlackwoodHouse.Tests.GraphicsProfileTests.TryParseIsCaseInsensitiveAndRejectsUnknown" methodname="TryParseIsCaseInsensitiveAndRejectsUnknown" classname="BlackwoodHouse.Tests.GraphicsProfileTests" runstate="Runnable" seed="1137080805" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000114" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1028" name="MainMenuTests" fullname="BlackwoodHouse.Tests.MainMenuTests" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.005263" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1038" name="AdjustmentsOnlyChangeTheFocusedSetting" fullname="BlackwoodHouse.Tests.MainMenuTests.AdjustmentsOnlyChangeTheFocusedSetting" methodname="AdjustmentsOnlyChangeTheFocusedSetting" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1386630629" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.001082" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="AdjustmentsUseStableStepsAndStopAtBounds" fullname="BlackwoodHouse.Tests.MainMenuTests.AdjustmentsUseStableStepsAndStopAtBounds" methodname="AdjustmentsUseStableStepsAndStopAtBounds" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="898680370" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000446" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="AimFovNeverExceedsHipFov" fullname="BlackwoodHouse.Tests.MainMenuTests.AimFovNeverExceedsHipFov" methodname="AimFovNeverExceedsHipFov" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1445754777" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000177" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="AvailableContinueIsReachableAndConfirmable" fullname="BlackwoodHouse.Tests.MainMenuTests.AvailableContinueIsReachableAndConfirmable" methodname="AvailableContinueIsReachableAndConfirmable" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="425875143" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000211" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="CancelReturnsFromSettingsAndDoesNothingOnTitle" fullname="BlackwoodHouse.Tests.MainMenuTests.CancelReturnsFromSettingsAndDoesNothingOnTitle" methodname="CancelReturnsFromSettingsAndDoesNothingOnTitle" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1919042688" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000234" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="ContinueCannotBeConfirmedWithoutASave" fullname="BlackwoodHouse.Tests.MainMenuTests.ContinueCannotBeConfirmedWithoutASave" methodname="ContinueCannotBeConfirmedWithoutASave" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="984340145" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000112" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="DeathScreenCanReturnToTitle" fullname="BlackwoodHouse.Tests.MainMenuTests.DeathScreenCanReturnToTitle" methodname="DeathScreenCanReturnToTitle" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1891290533" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000079" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="DeathWithCheckpointRetriesWithContinue" fullname="BlackwoodHouse.Tests.MainMenuTests.DeathWithCheckpointRetriesWithContinue" methodname="DeathWithCheckpointRetriesWithContinue" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="376554071" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000115" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="DeathWithoutCheckpointRetriesWithNewGame" fullname="BlackwoodHouse.Tests.MainMenuTests.DeathWithoutCheckpointRetriesWithNewGame" methodname="DeathWithoutCheckpointRetriesWithNewGame" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="2005519771" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000139" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="MouseSelectionCanOpenSettingsWhenContinueIsDisabled" fullname="BlackwoodHouse.Tests.MainMenuTests.MouseSelectionCanOpenSettingsWhenContinueIsDisabled" methodname="MouseSelectionCanOpenSettingsWhenContinueIsDisabled" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1845337649" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000111" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="ReturningToTheMenuClearsPauseAndInventory" fullname="BlackwoodHouse.Tests.MainMenuTests.ReturningToTheMenuClearsPauseAndInventory" methodname="ReturningToTheMenuClearsPauseAndInventory" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1697878431" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000184" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="SelectionSkipsDisabledContinueAndWraps" fullname="BlackwoodHouse.Tests.MainMenuTests.SelectionSkipsDisabledContinueAndWraps" methodname="SelectionSkipsDisabledContinueAndWraps" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="2077189973" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="SettingsDefaultsMatchTheShippedCameraValues" fullname="BlackwoodHouse.Tests.MainMenuTests.SettingsDefaultsMatchTheShippedCameraValues" methodname="SettingsDefaultsMatchTheShippedCameraValues" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1840980759" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000103" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="SettingsRejectNonFiniteAndOutOfRangeValuesWithoutMutation" fullname="BlackwoodHouse.Tests.MainMenuTests.SettingsRejectNonFiniteAndOutOfRangeValuesWithoutMutation" methodname="SettingsRejectNonFiniteAndOutOfRangeValuesWithoutMutation" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="929404708" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000179" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="SettingsScreenNavigationCancelAndValueDisplay" fullname="BlackwoodHouse.Tests.MainMenuTests.SettingsScreenNavigationCancelAndValueDisplay" methodname="SettingsScreenNavigationCancelAndValueDisplay" classname="BlackwoodHouse.Tests.MainMenuTests" runstate="Runnable" seed="1107482177" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000357" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1044" name="ProgressionTests" fullname="BlackwoodHouse.Tests.ProgressionTests" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.050993" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1049" name="AmmunitionBoxesAddReserveWithoutChangingTheMagazine" fullname="BlackwoodHouse.Tests.ProgressionTests.AmmunitionBoxesAddReserveWithoutChangingTheMagazine" methodname="AmmunitionBoxesAddReserveWithoutChangingTheMagazine" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="627370100" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000261" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="DefaultReserveEventuallyRejectsAnotherReload" fullname="BlackwoodHouse.Tests.ProgressionTests.DefaultReserveEventuallyRejectsAnotherReload" methodname="DefaultReserveEventuallyRejectsAnotherReload" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1186869668" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000155" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1065" name="ExpandedRoomsAcceptFloorLevelCheckpoints" fullname="BlackwoodHouse.Tests.ProgressionTests.ExpandedRoomsAcceptFloorLevelCheckpoints" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.016826" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1063" name="ExpandedRoomsAcceptFloorLevelCheckpoints(-9.5f,3.0f,2.0f,&quot;study&quot;)" fullname="BlackwoodHouse.Tests.ProgressionTests.ExpandedRoomsAcceptFloorLevelCheckpoints(-9.5f,3.0f,2.0f,&quot;study&quot;)" methodname="ExpandedRoomsAcceptFloorLevelCheckpoints" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="337414562" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.013375" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="ExpandedRoomsAcceptFloorLevelCheckpoints(0.0f,0.0f,16.0f,&quot;storage_room&quot;)" fullname="BlackwoodHouse.Tests.ProgressionTests.ExpandedRoomsAcceptFloorLevelCheckpoints(0.0f,0.0f,16.0f,&quot;storage_room&quot;)" methodname="ExpandedRoomsAcceptFloorLevelCheckpoints" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1754643253" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.003052" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1045" name="FullInventoryRejectsPickupWithoutMarkingItCollected" fullname="BlackwoodHouse.Tests.ProgressionTests.FullInventoryRejectsPickupWithoutMarkingItCollected" methodname="FullInventoryRejectsPickupWithoutMarkingItCollected" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1310047118" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000427" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="InvalidSnapshotCannotOverwriteAValidSave" fullname="BlackwoodHouse.Tests.ProgressionTests.InvalidSnapshotCannotOverwriteAValidSave" methodname="InvalidSnapshotCannotOverwriteAValidSave" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1325071995" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.003313" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="LegacyV1SaveLoadsWithUsableReserve" fullname="BlackwoodHouse.Tests.ProgressionTests.LegacyV1SaveLoadsWithUsableReserve" methodname="LegacyV1SaveLoadsWithUsableReserve" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="2015496354" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.001626" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="MissingAndCorruptFilesReturnNoSnapshot" fullname="BlackwoodHouse.Tests.ProgressionTests.MissingAndCorruptFilesReturnNoSnapshot" methodname="MissingAndCorruptFilesReturnNoSnapshot" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="598833306" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.003972" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="MissingExplicitSaveDirectoryDoesNotFallBackToTheDefault" fullname="BlackwoodHouse.Tests.ProgressionTests.MissingExplicitSaveDirectoryDoesNotFallBackToTheDefault" methodname="MissingExplicitSaveDirectoryDoesNotFallBackToTheDefault" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="112410641" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.001234" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="PauseAndInventoryBothBlockGameplayAndEscapeClosesTheActiveMenu" fullname="BlackwoodHouse.Tests.ProgressionTests.PauseAndInventoryBothBlockGameplayAndEscapeClosesTheActiveMenu" methodname="PauseAndInventoryBothBlockGameplayAndEscapeClosesTheActiveMenu" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1498727067" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000256" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="RelayRequiresFuseAndConsumesItExactlyOnce" fullname="BlackwoodHouse.Tests.ProgressionTests.RelayRequiresFuseAndConsumesItExactlyOnce" methodname="RelayRequiresFuseAndConsumesItExactlyOnce" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1389639924" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="ReloadTransfersOnlyTheRemainingReserve" fullname="BlackwoodHouse.Tests.ProgressionTests.ReloadTransfersOnlyTheRemainingReserve" methodname="ReloadTransfersOnlyTheRemainingReserve" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="547375801" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000144" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="ReserveIsCappedAtTheSerializableMaximum" fullname="BlackwoodHouse.Tests.ProgressionTests.ReserveIsCappedAtTheSerializableMaximum" methodname="ReserveIsCappedAtTheSerializableMaximum" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="881703989" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000083" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="RestoredMagazineRetainsRealShotCountAndResumesStandardReload" fullname="BlackwoodHouse.Tests.ProgressionTests.RestoredMagazineRetainsRealShotCountAndResumesStandardReload" methodname="RestoredMagazineRetainsRealShotCountAndResumesStandardReload" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="860661048" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000211" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="SafeRoomKeyUnlockPersistsThroughConsumptionAndSave" fullname="BlackwoodHouse.Tests.ProgressionTests.SafeRoomKeyUnlockPersistsThroughConsumptionAndSave" methodname="SafeRoomKeyUnlockPersistsThroughConsumptionAndSave" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1783206557" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.003330" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1053" name="SaveRoundTripRestoresPoseResourcesSelectionAndProgression" fullname="BlackwoodHouse.Tests.ProgressionTests.SaveRoundTripRestoresPoseResourcesSelectionAndProgression" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.014212" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1051" name="SaveRoundTripRestoresPoseResourcesSelectionAndProgression(False)" fullname="BlackwoodHouse.Tests.ProgressionTests.SaveRoundTripRestoresPoseResourcesSelectionAndProgression(False)" methodname="SaveRoundTripRestoresPoseResourcesSelectionAndProgression" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1071413494" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.007770" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="SaveRoundTripRestoresPoseResourcesSelectionAndProgression(True)" fullname="BlackwoodHouse.Tests.ProgressionTests.SaveRoundTripRestoresPoseResourcesSelectionAndProgression(True)" methodname="SaveRoundTripRestoresPoseResourcesSelectionAndProgression" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="291673151" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.005856" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1048" name="SelectedAmmunitionCanBeBankedWithAFullMagazine" fullname="BlackwoodHouse.Tests.ProgressionTests.SelectedAmmunitionCanBeBankedWithAFullMagazine" methodname="SelectedAmmunitionCanBeBankedWithAFullMagazine" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1163639735" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000360" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="SelectionIsExplicitAndMedkitOnlyHealsALivingInjuredPlayer" fullname="BlackwoodHouse.Tests.ProgressionTests.SelectionIsExplicitAndMedkitOnlyHealsALivingInjuredPlayer" methodname="SelectionIsExplicitAndMedkitOnlyHealsALivingInjuredPlayer" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="515284162" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000297" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="VersionTwoDoorwayCheckpointUsesLegacyRoomCode" fullname="BlackwoodHouse.Tests.ProgressionTests.VersionTwoDoorwayCheckpointUsesLegacyRoomCode" methodname="VersionTwoDoorwayCheckpointUsesLegacyRoomCode" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="1047066587" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.001362" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="ZeroHealthCheckpointIsRejected" fullname="BlackwoodHouse.Tests.ProgressionTests.ZeroHealthCheckpointIsRejected" methodname="ZeroHealthCheckpointIsRejected" classname="BlackwoodHouse.Tests.ProgressionTests" runstate="Runnable" seed="24568318" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000364" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1068" name="VisualSliceTests" fullname="BlackwoodHouse.Tests.VisualSliceTests" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.003192" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1075" name="CameraNeverForcesTravelIntoZeroClearanceWall" fullname="BlackwoodHouse.Tests.VisualSliceTests.CameraNeverForcesTravelIntoZeroClearanceWall" methodname="CameraNeverForcesTravelIntoZeroClearanceWall" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="1977004258" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000186" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="DiagonalMovementIsNormalized" fullname="BlackwoodHouse.Tests.VisualSliceTests.DiagonalMovementIsNormalized" methodname="DiagonalMovementIsNormalized" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="1177732748" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000836" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="DoorwayLeavesTwoPiersAndOpenPassage" fullname="BlackwoodHouse.Tests.VisualSliceTests.DoorwayLeavesTwoPiersAndOpenPassage" methodname="DoorwayLeavesTwoPiersAndOpenPassage" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="1997831713" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000651" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="DoorwayRejectsOpeningWiderThanWall" fullname="BlackwoodHouse.Tests.VisualSliceTests.DoorwayRejectsOpeningWiderThanWall" methodname="DoorwayRejectsOpeningWiderThanWall" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="244878501" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="MovementUsesCameraYawWithoutCameraPitch" fullname="BlackwoodHouse.Tests.VisualSliceTests.MovementUsesCameraYawWithoutCameraPitch" methodname="MovementUsesCameraYawWithoutCameraPitch" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="2015926917" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000092" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="ObstructedCameraStopsBeforeWall" fullname="BlackwoodHouse.Tests.VisualSliceTests.ObstructedCameraStopsBeforeWall" methodname="ObstructedCameraStopsBeforeWall" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="951244233" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000069" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="UnobstructedCameraUsesDesiredDistance" fullname="BlackwoodHouse.Tests.VisualSliceTests.UnobstructedCameraUsesDesiredDistance" methodname="UnobstructedCameraUsesDesiredDistance" classname="BlackwoodHouse.Tests.VisualSliceTests" runstate="Runnable" seed="285099101" result="Passed" start-time="2026-12-15 02:46:19Z" end-time="2026-12-15 02:46:19Z" duration="0.000058" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/mlepn/AppData/LocalLow/Pratham Kapoor/Blackwood House - Visual Slice\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
