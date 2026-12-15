@@ -49,6 +49,16 @@ namespace BlackwoodHouse.Editor
             Material safeIron = SolidMaterial("ExpansionSafeIron", new Color(0.14f, 0.16f, 0.18f), 0.42f, 0.72f);
             Material safeBrass = SolidMaterial("ExpansionSafeBrass", new Color(0.62f, 0.44f, 0.18f), 0.52f, 0.8f);
             Material deskBlotter = SolidMaterial("StudyDeskBlotter", new Color(0.08f, 0.22f, 0.14f), 0.18f);
+            Material safeRugMat = SolidMaterial("SafeRoomSanctuaryRug", new Color(0.23f, 0.24f, 0.20f), 0.12f);
+            Material safeRugTrim = SolidMaterial("SafeRoomRugTrim", new Color(0.14f, 0.13f, 0.12f), 0.14f);
+            Material storageRunnerMat = SolidMaterial("StorageUtilityCanvas", new Color(0.21f, 0.21f, 0.20f), 0.08f);
+            Material[] bookMaterials =
+            {
+                SolidMaterial("StudyBookLeatherOxblood", new Color(0.28f, 0.10f, 0.10f), 0.24f),
+                SolidMaterial("StudyBookClothSlate", new Color(0.15f, 0.20f, 0.26f), 0.18f),
+                SolidMaterial("StudyBookLeatherWalnut", new Color(0.22f, 0.15f, 0.10f), 0.26f),
+                SolidMaterial("StudyBookParchment", new Color(0.46f, 0.40f, 0.30f), 0.14f),
+            };
 
             RoomDefinition study = layout.GetRoom(ExpansionLayout.StudyRoomId);
             RoomDefinition storage = layout.GetRoom(ExpansionLayout.StorageRoomId);
@@ -63,11 +73,11 @@ namespace BlackwoodHouse.Editor
             BuildUpperLandingNorthRail(archRoot, trim);
 
             BuildStudyRoom(archRoot, propsRoot, lightsRoot, markersRoot, study, hallStudyDoor,
-                parquet, darkWood, trim, plaster, marble, fabric, deskBlotter);
+                parquet, darkWood, trim, plaster, marble, fabric, deskBlotter, bookMaterials);
             BuildStorageRoom(archRoot, propsRoot, lightsRoot, markersRoot, storage, corridorStorageDoor, storageSafeDoor,
-                darkWood, plaster, trim, crateWood);
+                darkWood, plaster, trim, crateWood, storageRunnerMat, bookMaterials);
             BuildSafeRoom(archRoot, propsRoot, lightsRoot, markersRoot, safeRoom, storageSafeDoor,
-                marbleTiles, plaster, trim, fabric, safeIron, safeBrass);
+                marbleTiles, plaster, trim, safeRugMat, safeRugTrim, safeIron, safeBrass, bookMaterials);
 
             Debug.Log("BLACKWOOD_MANSION_EXPANSION_BUILT");
         }
@@ -184,7 +194,8 @@ namespace BlackwoodHouse.Editor
             Material plaster,
             Material marble,
             Material fabric,
-            Material deskBlotter)
+            Material deskBlotter,
+            Material[] bookMaterials)
         {
             RoomFloor("Study", study.FloorCenter, study.Width, study.Depth, study.Height, parquet, plaster);
             Transform studyFloorObj = GameObject.Find("Study")?.transform;
@@ -232,20 +243,40 @@ namespace BlackwoodHouse.Editor
 
             // Props (clear central path from doorway (-6.0, 3.0, 2.2) to desk at (-10.5, 3.0, 2.0))
             float y = study.MinY;
-            PlaceModel("wooden_bookshelf_worn", new Vector3(-11.4f, y, 4.95f), 180f, 2.35f, propsRoot);
-            PlaceModel("wooden_bookshelf_worn", new Vector3(-9.5f, y, 4.95f), 180f, 2.35f, propsRoot);
-            PlaceModel("wooden_bookshelf_worn", new Vector3(-7.6f, y, 4.95f), 180f, 2.35f, propsRoot);
-            PlaceModel("wooden_bookshelf_worn", new Vector3(-11.2f, y, -0.95f), 0f, 2.35f, propsRoot);
+            GameObject northCaseWest = PlaceModel("wooden_bookshelf_worn", new Vector3(-11.4f, y, 4.95f), 180f, 2.35f, propsRoot);
+            GameObject northCaseMid = PlaceModel("wooden_bookshelf_worn", new Vector3(-9.5f, y, 4.95f), 180f, 2.35f, propsRoot);
+            GameObject northCaseEast = PlaceModel("wooden_bookshelf_worn", new Vector3(-7.6f, y, 4.95f), 180f, 2.35f, propsRoot);
+            GameObject southCase = PlaceModel("wooden_bookshelf_worn", new Vector3(-11.2f, y, -0.95f), 0f, 2.35f, propsRoot);
 
-            PlaceModel("dining_table", new Vector3(-10.5f, y, 2.0f), 90f, 0.78f, propsRoot);
+            PopulateBookshelfWithClusters(propsRoot, northCaseWest, 101, bookMaterials, sparse: false);
+            PopulateBookshelfWithClusters(propsRoot, northCaseMid, 202, bookMaterials, sparse: false);
+            PopulateBookshelfWithClusters(propsRoot, northCaseEast, 303, bookMaterials, sparse: false);
+            PopulateBookshelfWithClusters(propsRoot, southCase, 404, bookMaterials, sparse: false);
+
+            var studyDesk = PlaceModel("dining_table", new Vector3(-10.5f, y, 2.0f), 90f, 0.78f, propsRoot);
+            Bounds studyDeskBounds = WorldBounds(studyDesk);
+            if (studyDeskBounds.size.x > studyDeskBounds.size.z)
+            {
+                studyDesk.transform.rotation = Quaternion.AngleAxis(90f, Vector3.up) * studyDesk.transform.rotation;
+                studyDeskBounds = WorldBounds(studyDesk);
+                Vector3 correction = new Vector3(-10.5f, y, 2.0f)
+                    - new Vector3(studyDeskBounds.center.x, studyDeskBounds.min.y, studyDeskBounds.center.z);
+                studyDesk.transform.position += correction;
+                studyDeskBounds = WorldBounds(studyDesk);
+            }
             Cube("StudyDeskBlotter", propsRoot, new Vector3(-10.4f, y + 0.785f, 2.0f), new Vector3(0.55f, 0.012f, 0.85f), deskBlotter, false);
             PlaceModel("dining_chair_02", new Vector3(-11.55f, y, 2.0f), 90f, 1.0f, propsRoot);
             PlaceModel("vintage_oil_lamp", new Vector3(-10.35f, y + 0.78f, 1.42f), 0f, 0.42f, propsRoot, collision: false);
-            PlaceModel("decorative_book_set_01", new Vector3(-10.55f, y + 0.78f, 2.58f), -18f, 0.2f, propsRoot, collision: false);
+            PlaceCompactBookCluster(propsRoot, "StudyDeskBookCluster",
+                new Vector3(studyDeskBounds.center.x - 0.1f, studyDeskBounds.max.y, studyDeskBounds.center.z + 0.15f),
+                -18f, 0.18f, 0.28f, 0.55f, bookMaterials[0]);
+            BuildBookStack(propsRoot, "StudyDeskBookStack",
+                new Vector3(studyDeskBounds.center.x + 0.28f, studyDeskBounds.max.y, studyDeskBounds.center.z - 0.2f),
+                22f, bookMaterials, 2);
             PlaceModel("brass_candleholders", new Vector3(-10.65f, y + 0.78f, 2.0f), 0f, 0.36f, propsRoot, collision: false);
 
             PlaceModel("gothic_coffee_table", new Vector3(-8.2f, y, -0.35f), 0f, 0.55f, propsRoot);
-            PlaceModel("decorative_book_set_01", new Vector3(-8.2f, y + 0.55f, -0.35f), 25f, 0.18f, propsRoot, collision: false);
+            PlaceCompactBookCluster(propsRoot, "StudyCoffeeTableBooks", new Vector3(-8.2f, y + 0.55f, -0.35f), 25f, 0.16f, 0.26f, 0.52f, null);
             PlaceModel("vintage_grandfather_clock_01", new Vector3(-6.65f, y, -0.92f), 0f, 2.25f, propsRoot);
             PlaceModel("gothic_statue", new Vector3(-12.2f, y, -0.65f), 45f, 1.75f, propsRoot);
             PlaceModel("fancy_picture_frame_01", new Vector3(-12.82f, y + 1.45f, 2.0f), 90f, 1.3f, propsRoot, collision: false);
@@ -260,7 +291,7 @@ namespace BlackwoodHouse.Editor
 
             // Lighting: 1 shadow-casting chandelier + warm desk lamp + doorway fill
             AddTrackedLight(lightsRoot, "StudyChandelierWarm", new Vector3(-9.2f, y + 2.05f, 2.0f),
-                new Color(1f, 0.68f, 0.32f), 5.5f, 9.5f, shadows: true);
+                new Color(1f, 0.70f, 0.36f), 5.8f, 10.0f, shadows: true);
             AddTrackedLight(lightsRoot, "StudyDeskLampGlow", new Vector3(-10.35f, y + 1.25f, 1.42f),
                 new Color(1f, 0.60f, 0.24f), 1.9f, 4.5f, shadows: false);
             AddTrackedLight(lightsRoot, "StudyDoorwayEntryFill", new Vector3(-6.8f, y + 1.9f, 2.2f),
@@ -278,7 +309,9 @@ namespace BlackwoodHouse.Editor
             Material darkWood,
             Material plaster,
             Material trim,
-            Material crateWood)
+            Material crateWood,
+            Material storageRunnerMat,
+            Material[] bookMaterials)
         {
             RoomFloor("StorageRoom", storage.FloorCenter, storage.Width, storage.Depth, storage.Height, darkWood, plaster);
             Transform storageObj = GameObject.Find("StorageRoom")?.transform;
@@ -315,9 +348,15 @@ namespace BlackwoodHouse.Editor
                 Cube("StorageRafter", finishRoot, new Vector3(storage.FloorCenter.x, storage.MaxY - 0.08f, z),
                     new Vector3(storage.Width - 0.3f, 0.16f, 0.16f), trim, false);
 
+            // Sparse utilitarian canvas runner along west shelving
+            Cube("StorageUtilityRunner", finishRoot, new Vector3(-2.35f, 0.008f, 16.0f),
+                new Vector3(0.95f, 0.014f, 3.6f), storageRunnerMat, false);
+
             // Props along perimeter walls keeping center path (0,0,13) -> (3.5,0,16) completely clear
-            PlaceModel("wooden_bookshelf_worn", new Vector3(-3.45f, 0f, 14.8f), 90f, 2.2f, propsRoot);
-            PlaceModel("wooden_bookshelf_worn", new Vector3(-3.45f, 0f, 17.2f), 90f, 2.2f, propsRoot);
+            GameObject storageCaseSouth = PlaceModel("wooden_bookshelf_worn", new Vector3(-3.45f, 0f, 14.8f), 90f, 2.2f, propsRoot);
+            GameObject storageCaseNorth = PlaceModel("wooden_bookshelf_worn", new Vector3(-3.45f, 0f, 17.2f), 90f, 2.2f, propsRoot);
+            PopulateBookshelfWithClusters(propsRoot, storageCaseSouth, 505, bookMaterials, sparse: true);
+            PopulateBookshelfWithClusters(propsRoot, storageCaseNorth, 606, bookMaterials, sparse: true);
             PlaceModel("painted_wooden_cabinet", new Vector3(-1.9f, 0f, 18.42f), 180f, 1.3f, propsRoot);
             PlaceModel("painted_wooden_cabinet", new Vector3(1.25f, 0f, 18.42f), 180f, 1.3f, propsRoot);
             PlaceModel("vintage_cabinet_01", new Vector3(-2.75f, 0f, 13.68f), 0f, 1.4f, propsRoot);
@@ -330,7 +369,7 @@ namespace BlackwoodHouse.Editor
 
             PlaceModel("vintage_oil_lamp", new Vector3(2.75f, 0.72f, 18.25f), 0f, 0.42f, propsRoot, collision: false);
             PlaceModel("vintage_oil_lamp", new Vector3(-1.9f, 1.3f, 18.42f), 180f, 0.42f, propsRoot, collision: false);
-            PlaceModel("decorative_book_set_01", new Vector3(-2.75f, 1.4f, 13.68f), 14f, 0.2f, propsRoot, collision: false);
+            PlaceCompactBookCluster(propsRoot, "StorageCabinetLedger", new Vector3(-2.75f, 1.4f, 13.68f), 14f, 0.16f, 0.25f, 0.50f, bookMaterials[2]);
 
             // Hanging overhead lantern (high enough for clear walk-under)
             PlaceModel("lantern_chandelier_01", new Vector3(-0.25f, 2.38f, 16.0f), 0f, 0.72f, propsRoot, collision: false);
@@ -340,7 +379,7 @@ namespace BlackwoodHouse.Editor
 
             // Lighting: cool utilitarian palette
             AddTrackedLight(lightsRoot, "StorageLanternMain", new Vector3(-0.25f, 2.35f, 16.0f),
-                new Color(0.92f, 0.88f, 0.76f), 4.8f, 8.5f, shadows: true);
+                new Color(0.86f, 0.89f, 0.92f), 4.8f, 8.5f, shadows: true);
             AddTrackedLight(lightsRoot, "StorageWestMoonBounce", new Vector3(-2.6f, 2.4f, 16.2f),
                 new Color(0.48f, 0.62f, 0.86f), 2.2f, 6.0f, shadows: false);
             AddTrackedLight(lightsRoot, "StorageCrateLamp", new Vector3(2.75f, 1.18f, 18.25f),
@@ -357,9 +396,11 @@ namespace BlackwoodHouse.Editor
             Material marbleTiles,
             Material plaster,
             Material trim,
-            Material fabric,
+            Material safeRugMat,
+            Material safeRugTrim,
             Material safeIron,
-            Material safeBrass)
+            Material safeBrass,
+            Material[] bookMaterials)
         {
             RoomFloor("SafeRoom", safeRoom.FloorCenter, safeRoom.Width, safeRoom.Depth, safeRoom.Height, marbleTiles, plaster);
             Transform safeObj = GameObject.Find("SafeRoom")?.transform;
@@ -383,15 +424,17 @@ namespace BlackwoodHouse.Editor
             Cube("SafeWestHeaderCrown", westFinish, new Vector3(safeRoom.MinX + 0.135f, safeRoom.MaxY - 0.11f, storageSafeDoor.Position.z),
                 new Vector3(0.15f, 0.16f, storageSafeDoor.Width), trim, false);
 
-            // Sanctuary area rug
-            Cube("SafeRoomWovenRug", westFinish, new Vector3(6.4f, 0.016f, 16.25f),
-                new Vector3(3.2f, 0.028f, 2.8f), fabric, false);
+            // Sanctuary area rug (subdued muted textile + subtle border, distinct from study check)
+            Cube("SafeRoomRugBorder", westFinish, new Vector3(6.4f, 0.011f, 16.25f),
+                new Vector3(3.36f, 0.02f, 2.96f), safeRugTrim, false);
+            Cube("SafeRoomWovenRug", westFinish, new Vector3(6.4f, 0.017f, 16.25f),
+                new Vector3(3.16f, 0.026f, 2.76f), safeRugMat, false);
 
             // Sanctuary desk, chair, ledger, oil lamp, storage cabinet, iron lockbox
             PlaceModel("dining_table", new Vector3(8.35f, 0f, 16.25f), -90f, 0.76f, propsRoot);
             PlaceModel("dining_chair_02", new Vector3(7.35f, 0f, 16.25f), 90f, 1.0f, propsRoot);
             PlaceModel("vintage_oil_lamp", new Vector3(8.35f, 0.76f, 15.72f), 0f, 0.42f, propsRoot, collision: false);
-            PlaceModel("decorative_book_set_01", new Vector3(8.35f, 0.76f, 16.68f), 8f, 0.19f, propsRoot, collision: false);
+            PlaceCompactBookCluster(propsRoot, "SafeDeskBookCluster", new Vector3(8.35f, 0.76f, 16.72f), 8f, 0.17f, 0.25f, 0.50f, bookMaterials[1]);
             PlaceModel("wooden_candlestick", new Vector3(8.52f, 0.76f, 16.18f), 0f, 0.34f, propsRoot, collision: false);
 
             PlaceModel("vintage_cabinet_01", new Vector3(6.2f, 0f, 18.42f), 180f, 1.4f, propsRoot);
@@ -510,6 +553,129 @@ namespace BlackwoodHouse.Editor
             var marker = new GameObject(name).transform;
             marker.SetParent(parent, false);
             marker.position = position;
+        }
+
+        private static void PopulateBookshelfWithClusters(
+            Transform propsRoot, GameObject bookshelf, int seed, Material[] bookMaterials, bool sparse)
+        {
+            if (bookshelf == null)
+                return;
+
+            Bounds caseBounds = WorldBounds(bookshelf);
+            List<float> shelfYs = DiscoverShelfSurfaceYs(bookshelf, caseBounds);
+            bool alongX = caseBounds.size.x >= caseBounds.size.z;
+            float innerSpan = (alongX ? caseBounds.size.x : caseBounds.size.z) - 0.26f;
+            float baseYaw = bookshelf.transform.eulerAngles.y;
+            var rng = new System.Random(seed);
+
+            for (int s = 0; s < shelfYs.Count; s++)
+            {
+                if (sparse && s % 2 == 1)
+                    continue;
+                if (!sparse && s == shelfYs.Count - 1 && rng.NextDouble() < 0.35)
+                    continue;
+
+                float shelfY = shelfYs[s];
+                int clusters = sparse ? 1 : (s % 2 == 0 ? 3 : 2);
+                for (int c = 0; c < clusters; c++)
+                {
+                    float t = clusters == 1 ? 0f : Mathf.Lerp(-0.34f, 0.34f, c / (float)(clusters - 1));
+                    float jitter = (float)(rng.NextDouble() - 0.5) * 0.08f;
+                    float lateral = (t + jitter) * innerSpan;
+                    Vector3 offset = alongX ? new Vector3(lateral, 0f, 0f) : new Vector3(0f, 0f, lateral);
+                    Vector3 pos = new Vector3(caseBounds.center.x, shelfY, caseBounds.center.z) + offset;
+
+                    float yawOffset = (float)(rng.NextDouble() - 0.5) * 14f;
+                    if (!sparse && (s + c) % 4 == 2)
+                    {
+                        BuildBookStack(propsRoot, $"ShelfBookStack_{seed}_{s}_{c}", pos, baseYaw + yawOffset, bookMaterials, 2 + (c % 2));
+                    }
+                    else
+                    {
+                        float h = Mathf.Lerp(0.14f, 0.19f, (float)rng.NextDouble());
+                        float xScale = Mathf.Lerp(0.20f, 0.30f, (float)rng.NextDouble());
+                        float zScale = Mathf.Lerp(0.45f, 0.58f, (float)rng.NextDouble());
+                        Material mat = (s + c) % 3 == 0 ? null : bookMaterials[(s + c) % bookMaterials.Length];
+                        PlaceCompactBookCluster(propsRoot, $"ShelfBookCluster_{seed}_{s}_{c}", pos, baseYaw + yawOffset, h, xScale, zScale, mat);
+                    }
+                }
+            }
+        }
+
+        private static List<float> DiscoverShelfSurfaceYs(GameObject bookshelf, Bounds caseBounds)
+        {
+            var ys = new List<float>();
+            MeshCollider[] colliders = bookshelf.GetComponentsInChildren<MeshCollider>();
+            if (colliders.Length > 0)
+            {
+                float probeY = caseBounds.max.y - 0.10f;
+                float minY = caseBounds.min.y + 0.05f;
+                Vector3 probeXZ = new Vector3(caseBounds.center.x, 0f, caseBounds.center.z);
+                while (probeY > minY)
+                {
+                    var ray = new Ray(new Vector3(probeXZ.x, probeY, probeXZ.z), Vector3.down);
+                    bool hitAny = false;
+                    float bestY = float.MinValue;
+                    foreach (MeshCollider col in colliders)
+                    {
+                        if (col.Raycast(ray, out RaycastHit hit, probeY - minY) && hit.point.y > bestY)
+                        {
+                            bestY = hit.point.y;
+                            hitAny = true;
+                        }
+                    }
+                    if (!hitAny)
+                        break;
+                    if (bestY < caseBounds.max.y - 0.16f && (ys.Count == 0 || ys[ys.Count - 1] - bestY > 0.22f))
+                        ys.Add(bestY);
+                    probeY = bestY - 0.08f;
+                }
+            }
+
+            if (ys.Count < 3)
+            {
+                ys.Clear();
+                float h = caseBounds.size.y;
+                foreach (float frac in new[] { 0.055f, 0.235f, 0.415f, 0.595f, 0.775f })
+                    ys.Add(caseBounds.min.y + h * frac);
+            }
+            ys.Sort();
+            return ys;
+        }
+
+        private static GameObject PlaceCompactBookCluster(
+            Transform parent, string name, Vector3 bottomCenter, float yaw, float height,
+            float widthScale, float depthScale, Material overrideMaterial)
+        {
+            GameObject cluster = PlaceModel("decorative_book_set_01", bottomCenter, yaw, height, parent, collision: false, overrideMaterial: overrideMaterial);
+            cluster.name = name;
+            Vector3 s = cluster.transform.localScale;
+            cluster.transform.localScale = new Vector3(s.x * widthScale, s.y, s.z * depthScale);
+            Bounds b = WorldBounds(cluster);
+            Vector3 correction = bottomCenter - new Vector3(b.center.x, b.min.y, b.center.z);
+            cluster.transform.position += correction;
+            return cluster;
+        }
+
+        private static GameObject BuildBookStack(
+            Transform parent, string name, Vector3 bottomCenter, float yaw, Material[] bookMaterials, int count)
+        {
+            var stack = new GameObject(name).transform;
+            stack.SetParent(parent, false);
+            stack.position = bottomCenter;
+            stack.rotation = Quaternion.Euler(0f, yaw, 0f);
+            float y = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float thickness = 0.036f - i * 0.003f;
+                float w = 0.22f - i * 0.02f;
+                float d = 0.16f - i * 0.01f;
+                Quaternion rot = Quaternion.Euler(0f, (i - 1) * 9f, 0f);
+                Cube($"{name}_Vol{i}", stack, new Vector3(0f, y + thickness * 0.5f, 0f),
+                    new Vector3(w, thickness, d), bookMaterials[i % bookMaterials.Length], collision: false, rotation: rot);
+                y += thickness;
+            }
+            return stack.gameObject;
         }
 
         private static void AddTrackedLight(
