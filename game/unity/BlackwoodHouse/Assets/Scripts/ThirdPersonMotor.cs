@@ -127,8 +127,12 @@ namespace BlackwoodHouse
             transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
             verticalVelocity = 0f;
             Velocity = Vector3.zero;
+            MovementInput = Vector3.zero;
             if (animator != null)
+            {
+                animator.GetComponent<CharacterCombatAnimator>()?.ResetPose();
                 animator.SetFloat("Speed", 0f);
+            }
             controller.enabled = true;
         }
 
@@ -139,14 +143,6 @@ namespace BlackwoodHouse
             animator.transform.SetLocalPositionAndRotation(modelRestPosition, modelRestRotation);
             animator.enabled = true;
             animator.Rebind();
-            // The death pose keeps its blend progress for the lifetime of the overlay.
-            var overlay = animator.GetComponent<CharacterCombatAnimator>();
-            if (overlay != null)
-            {
-                overlay.enabled = false;
-                Destroy(overlay);
-                animator.gameObject.AddComponent<CharacterCombatAnimator>();
-            }
         }
 
         public static Vector3 CameraRelativeDirection(Vector2 input, float cameraYawDegrees)

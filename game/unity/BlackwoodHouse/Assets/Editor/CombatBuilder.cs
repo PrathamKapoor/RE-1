@@ -44,7 +44,11 @@ namespace BlackwoodHouse.Editor
             controller.skinWidth = 0.04f;
 
             Animator animator = BuildGawainCharacter(enemy.transform);
-            animator.runtimeAnimatorController = CreateLocomotionController();
+            // BuildPlayer already created this asset. Recreating it invalidates the player's reference.
+            const string locomotionPath = GeneratedRoot + "/HumanLocomotion.controller";
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(locomotionPath);
+            if (animator.runtimeAnimatorController == null)
+                throw new FileNotFoundException("Missing player locomotion controller", locomotionPath);
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             animator.gameObject.AddComponent<CharacterCombatAnimator>();

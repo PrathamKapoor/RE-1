@@ -6,7 +6,7 @@ namespace BlackwoodHouse
     public sealed class CharacterCombatAnimator : MonoBehaviour
     {
         private readonly Dictionary<string, Transform> bones = new Dictionary<string, Transform>();
-        private readonly Dictionary<string, Quaternion> bindPose = new Dictionary<string, Quaternion>();
+        private readonly Dictionary<Transform, Quaternion> beforeOverlay = new Dictionary<Transform, Quaternion>();
         private Animator animator;
         private PlayerCombat playerCombat;
         private EnemyController enemy;
@@ -29,11 +29,29 @@ namespace BlackwoodHouse
             foreach (Transform child in GetComponentsInChildren<Transform>(true))
             {
                 if (!bones.ContainsKey(child.name))
-                {
                     bones.Add(child.name, child);
-                    bindPose.Add(child.name, child.localRotation);
-                }
             }
+        }
+
+        // Undo only our last frame's edits before normal Animator evaluation.
+        // Unkeyed bones retain their local pose and keyed bones get fresh animation.
+        private void Update() => RestoreOverlay();
+
+        private void OnDisable() => RestoreOverlay();
+
+        private void RestoreOverlay()
+        {
+            foreach (var entry in beforeOverlay)
+                if (entry.Key != null)
+                    entry.Key.localRotation = entry.Value;
+            beforeOverlay.Clear();
+        }
+
+        internal void ResetPose()
+        {
+            RestoreOverlay();
+            aimWeight = 0f;
+            deathProgress = 0f;
         }
 
         private void LateUpdate()
@@ -100,13 +118,17 @@ namespace BlackwoodHouse
             if (currentDirection.sqrMagnitude < 0.000001f || direction.sqrMagnitude < 0.000001f)
                 return;
             Quaternion desired = Quaternion.FromToRotation(currentDirection.normalized, direction.normalized) * bone.rotation;
+            beforeOverlay.TryAdd(bone, bone.localRotation);
             bone.rotation = Quaternion.Slerp(bone.rotation, desired, Mathf.Clamp01(weight));
         }
 
         private void Pose(string boneName, Quaternion offset, float weight)
         {
             if (bones.TryGetValue(boneName, out Transform bone))
-                bone.localRotation = Quaternion.Slerp(bone.localRotation, bindPose[boneName] * offset, Mathf.Clamp01(weight));
+            {
+                beforeOverlay.TryAdd(bone, bone.localRotation);
+                bone.localRotation *= Quaternion.Slerp(Quaternion.identity, offset, Mathf.Clamp01(weight));
+            }
         }
     }
 }
