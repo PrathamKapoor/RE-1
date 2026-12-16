@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 
 namespace BlackwoodHouse.Tests
@@ -37,19 +38,62 @@ namespace BlackwoodHouse.Tests
                 spatial |= source.clip != null && source.clip.name == "service_bell" && source.isPlaying && source.spatialBlend > 0.9f;
             Assert.That(spatial, Is.True, "The bell must play through a spatial AudioSource");
 
-            var setPaused = audioType.GetMethod("SetPaused", BindingFlags.Public | BindingFlags.Static);
-            Assert.That(setPaused, Is.Not.Null);
-            setPaused.Invoke(null, new object[] { true });
-            Assert.That(AudioListener.pause, Is.True);
-            setPaused.Invoke(null, new object[] { false });
-            Assert.That(AudioListener.pause, Is.False);
             yield return new WaitForSecondsRealtime(0.25f);
             capture.WriteEvidence();
+
+            var setPaused = audioType.GetMethod("SetPaused", BindingFlags.Public | BindingFlags.Static);
+            var play2D = audioType.GetMethod("Play2D", BindingFlags.Public | BindingFlags.Instance);
+            Assert.That(setPaused, Is.Not.Null);
+            Assert.That(play2D, Is.Not.Null);
+            capture.Clear();
+            setPaused.Invoke(null, new object[] { true });
+            play2D.Invoke(audio, new object[] { "ui_confirm" });
+            yield return new WaitForSecondsRealtime(0.25f);
+            setPaused.Invoke(null, new object[] { false });
+            Assert.That(AudioListener.pause, Is.False);
+            capture.WriteEvidence("unity-paused-menu.wav");
             UnityEngine.Object.DestroyImmediate(listenerObject);
             foreach (AudioListener existing in existingListeners)
                 if (existing != null)
                     existing.enabled = true;
             UnityEngine.Object.DestroyImmediate(host);
+        }
+
+        [UnityTest]
+        public System.Collections.IEnumerator MenuCueIgnoresListenerPauseAndVolumeChangesUpdateActiveVoices()
+        {
+            if (BlackwoodAudio.Active != null)
+                UnityEngine.Object.DestroyImmediate(BlackwoodAudio.Active.gameObject);
+            var host = new GameObject("AudioSystemUnderTest");
+            try
+            {
+                var audio = host.AddComponent<BlackwoodAudio>();
+                audio.Play2D("ui_confirm");
+                AudioSource voice = FindClip(host, "ui_confirm");
+                Assert.That(voice.ignoreListenerPause, Is.True);
+                audio.SetVolumes(0f, 0f);
+                Assert.That(voice.volume, Is.EqualTo(0f));
+
+                audio.Play("service_bell", Vector3.zero);
+                voice = FindClip(host, "service_bell");
+                Assert.That(voice.ignoreListenerPause, Is.False);
+                audio.SetVolumes(0.5f, 0f);
+                Assert.That(voice.volume, Is.EqualTo(0.4f).Within(0.0001f));
+                yield return null;
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        private static AudioSource FindClip(GameObject host, string clipName)
+        {
+            foreach (AudioSource source in host.GetComponentsInChildren<AudioSource>())
+                if (source.clip != null && source.clip.name == clipName)
+                    return source;
+            Assert.Fail("No active voice for " + clipName);
+            return null;
         }
 
         private sealed class PcmCapture : MonoBehaviour
@@ -67,11 +111,17 @@ namespace BlackwoodHouse.Tests
                 }
             }
 
-            internal void WriteEvidence()
+            internal void Clear()
+            {
+                lock (sync)
+                    samples.Clear();
+            }
+
+            internal void WriteEvidence(string fileName = "unity-mixed-bell.wav")
             {
                 string directory = EvidenceDirectory();
                 Directory.CreateDirectory(directory);
-                string path = Path.Combine(directory, "unity-mixed-bell.wav");
+                string path = Path.Combine(directory, fileName);
                 float[] values;
                 lock (sync)
                     values = samples.ToArray();
@@ -113,6 +163,56 @@ namespace BlackwoodHouse.Tests
                     foreach (float value in values)
                         writer.Write((short)(Mathf.Clamp(value, -1f, 1f) * 32767));
                 }
+            }
+        }
+    }
+
+    public sealed class ThirdPersonMotorPlayTests : InputTestFixture
+    {
+        [UnityTest]
+        public System.Collections.IEnumerator StationaryAgainstWallHasZeroActualFootstepSpeed()
+        {
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            floor.name = "TestFloor";
+            floor.transform.position = new Vector3(0f, -0.5f, 0f);
+            floor.transform.localScale = new Vector3(5f, 1f, 5f);
+            var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            wall.name = "TestWall";
+            wall.transform.position = new Vector3(0f, 1f, 1.25f);
+            wall.transform.localScale = new Vector3(4f, 2f, 0.5f);
+            var root = new GameObject("MotorUnderTest");
+            var controller = root.AddComponent<CharacterController>();
+            controller.center = new Vector3(0f, 0.9f, 0f);
+            controller.height = 1.8f;
+            controller.radius = 0.35f;
+            root.transform.position = new Vector3(0f, 0.08f, 0.65f);
+            var motor = root.AddComponent<ThirdPersonMotor>();
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            float previousTimeScale = Time.timeScale;
+            Time.timeScale = 1f;
+            try
+            {
+                yield return new WaitForFixedUpdate();
+                yield return null;
+                controller.Move(Vector3.forward * 0.5f);
+                yield return null;
+                Time.timeScale = 50f;
+                Press(keyboard.wKey);
+                for (int frame = 0; frame < 8; frame++)
+                    yield return null;
+                Assert.That(motor.Velocity.z, Is.GreaterThan(1f), "Requested movement should point into the wall");
+                Assert.That(motor.LastCollisionName, Is.EqualTo("TestWall"), "The capsule must be blocked by the test wall");
+                var speedProperty = typeof(ThirdPersonMotor).GetProperty("ActualHorizontalSpeed", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(speedProperty, Is.Not.Null);
+                Assert.That((float)speedProperty.GetValue(motor), Is.LessThan(0.05f), "Blocked displacement must not produce footsteps");
+            }
+            finally
+            {
+                Release(keyboard.wKey);
+                Time.timeScale = previousTimeScale;
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(wall);
+                UnityEngine.Object.DestroyImmediate(floor);
             }
         }
     }

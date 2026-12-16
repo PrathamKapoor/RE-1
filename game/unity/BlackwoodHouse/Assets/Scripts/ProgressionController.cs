@@ -31,16 +31,19 @@ namespace BlackwoodHouse
         [SerializeField] private Transform safeRoomPrompt;
         [SerializeField] private EnemyController enemy;
         [SerializeField] private ThirdPersonCameraRig cameraRig;
+        [SerializeField] private OpeningChapterController chapter;
 
         private readonly GameplayMenuState menu = new GameplayMenuState();
         private const float Reach = 1.6f;
         private ProgressionSaveStore store;
         private ThirdPersonMotor motor;
         private PlayerCombat combat;
+        private Animator playerAnimator;
         private int blockedFrame = -1;
         private float previousTimeScale;
         private bool worldFrozen;
         private bool ownsEnemyFreeze;
+        private bool restoredSafeRoomCheckpoint;
         private string status;
         private float statusUntil;
 
@@ -49,7 +52,11 @@ namespace BlackwoodHouse
         public bool PlayerDead => combat.Vitality.IsDead;
         public bool InventoryOpen => menu.InventoryOpen;
         public bool MenuVisible { get; private set; }
-        public bool BlocksGameplay => menu.BlocksGameplay || MenuVisible || Time.frameCount <= blockedFrame;
+        private bool BlocksWorldInteraction => menu.BlocksGameplay || MenuVisible || Time.frameCount <= blockedFrame;
+        public bool BlocksGameplay => BlocksWorldInteraction || ClockPlaying;
+        public OpeningChapterFlags ChapterFlags => chapter != null ? chapter.State.Flags : OpeningChapterFlags.None;
+        public bool ClockPlaying => chapter != null && chapter.State.ClockPlaying;
+        public bool SafeRoomAccessible => OpeningChapterState.CanAccessSafeRoom(Progression, ChapterFlags);
         public int SaveGeneration { get; private set; }
         public string LastSaveError { get; private set; } = "";
         public string Prompt { get; private set; } = "";
@@ -74,10 +81,13 @@ namespace BlackwoodHouse
             safeRoomPrompt = prompt;
         }
 
+        public void ConfigureOpeningChapter(OpeningChapterController openingChapter) => chapter = openingChapter;
+
         private void Awake()
         {
             motor = GetComponent<ThirdPersonMotor>();
             combat = GetComponent<PlayerCombat>();
+            playerAnimator = GetComponentInChildren<Animator>();
             try
             {
                 store = new ProgressionSaveStore(ProgressionSaveStore.ResolveDirectory(
@@ -93,21 +103,24 @@ namespace BlackwoodHouse
 
         private void OnDisable()
         {
+            if (chapter != null)
+                chapter.CancelClock();
             SetWorldFrozen(false);
         }
 
         private void Update()
         {
+            if (combat.Vitality.IsDead && chapter != null)
+                chapter.CancelClock();
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null)
-                return;
             if (MenuVisible)
             {
                 Prompt = "";
                 return;
             }
 
-            if (keyboard.escapeKey.wasPressedThisFrame || keyboard.tabKey.wasPressedThisFrame || keyboard.iKey.wasPressedThisFrame)
+            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame
+                || keyboard.tabKey.wasPressedThisFrame || keyboard.iKey.wasPressedThisFrame))
             {
                 if (keyboard.escapeKey.wasPressedThisFrame)
                     menu.Escape();
@@ -118,13 +131,13 @@ namespace BlackwoodHouse
                 UpdateCursor();
             }
 
-            if (keyboard.f9Key.wasPressedThisFrame)
+            if (keyboard != null && keyboard.f9Key.wasPressedThisFrame)
                 Load();
-            else if (keyboard.f5Key.wasPressedThisFrame)
+            else if (keyboard != null && keyboard.f5Key.wasPressedThisFrame)
                 Save();
 
             Prompt = "";
-            if (InventoryOpen && Time.frameCount > blockedFrame)
+            if (keyboard != null && InventoryOpen && Time.frameCount > blockedFrame)
             {
                 for (int i = 0; i < InventoryState.Capacity; i++)
                     if (keyboard[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame)
@@ -132,8 +145,48 @@ namespace BlackwoodHouse
                 if (keyboard.eKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame)
                     UseSelectedItem();
             }
-            if (!BlocksGameplay && !combat.Vitality.IsDead)
+            if (BlocksWorldInteraction || combat.Vitality.IsDead)
+                return;
+
+            if (chapter != null && chapter.State.ServiceRouteOpen)
+            {
+                Vector3 position = transform.position;
+                bool inside = new PlayerPose(position.x, position.y, position.z, 0f).RoomCode == 6;
+                bool entered = chapter.EnterSafeRoom(inside);
+                if (!inside)
+                    restoredSafeRoomCheckpoint = false;
+                if (entered)
+                {
+                    if (playerAnimator != null)
+                        playerAnimator.SetFloat("Speed", 0f);
+                    if (!restoredSafeRoomCheckpoint)
+                        Save("Safe room checkpoint saved.");
+                }
+                if (ClockPlaying)
+                {
+                    bool skip = !entered && keyboard != null
+                        && (keyboard.eKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame);
+                    if (chapter.PlayClock(entered ? 0f : Time.deltaTime, skip))
+                    {
+                        blockedFrame = Time.frameCount;
+                        Save("Safe room checkpoint saved.");
+                    }
+                    else
+                        Prompt = "E / Space  Continue";
+                    return;
+                }
+            }
+            if (keyboard != null)
                 UpdateInteraction(keyboard.eKey.wasPressedThisFrame);
+        }
+
+        internal void InterruptClockForHit()
+        {
+            if (ClockPlaying)
+            {
+                chapter.CancelClock();
+                Prompt = "";
+            }
         }
 
         public void Resume()
@@ -156,7 +209,11 @@ namespace BlackwoodHouse
                 return;
             MenuVisible = visible;
             if (visible)
+            {
                 menu.CloseAll();
+                if (chapter != null)
+                    chapter.CancelClock();
+            }
             blockedFrame = Time.frameCount;
             SetWorldFrozen(visible);
             UpdateCursor();
@@ -244,6 +301,7 @@ namespace BlackwoodHouse
             float nearest = Reach;
             PickupId pickup = PickupId.None;
             bool nearRelay = IsReachable(relay, ref nearest);
+            bool nearRegister = chapter != null && IsReachable(chapter.RegisterPoint, ref nearest);
             foreach (WorldPickup candidate in pickups ?? Array.Empty<WorldPickup>())
             {
                 if (!Progression.Inventory.IsCollected(candidate.Id) && IsReachable(candidate.Object.transform, ref nearest))
@@ -268,7 +326,7 @@ namespace BlackwoodHouse
                     }
                 }
             }
-            else if (nearRelay)
+            else if (RelayHasPriority(Progression.Powered, nearRelay, nearRegister))
             {
                 Prompt = Progression.Powered ? "Relay online · Dining door unlocked"
                     : Progression.FuseOwned ? "E  Install fuse" : "Hall relay · Fuse required";
@@ -277,10 +335,16 @@ namespace BlackwoodHouse
                     LastInteractionTime = Time.time;
                     if (BlackwoodAudio.Active != null)
                         BlackwoodAudio.Active.Play("relay", relay.position);
+                    if (chapter != null)
+                        chapter.RingBell(chapter.RegisterPoint);
                     ApplyWorldState();
                     Prompt = "Relay online · Dining door unlocked";
                     ShowStatus("Power restored. Dining door unlocked.");
                 }
+            }
+            else if (chapter != null && UpdateChapterInteraction(pressed))
+            {
+                return;
             }
             else if (IsReachable(diningPrompt, ref nearest))
             {
@@ -288,9 +352,9 @@ namespace BlackwoodHouse
             }
             else if (IsReachable(safeRoomPrompt, ref nearest))
             {
-                Prompt = Progression.SafeRoomUnlocked ? "Safe room unlocked"
+                Prompt = SafeRoomAccessible ? "Safe room unlocked"
                     : Progression.Inventory.Contains(ItemKind.Key) ? "E  Unlock safe room" : "Safe room locked · Dining key required";
-                if (pressed && Progression.TryUnlockSafeRoom())
+                if (pressed && !SafeRoomAccessible && Progression.TryUnlockSafeRoom())
                 {
                     LastInteractionTime = Time.time;
                     if (BlackwoodAudio.Active != null)
@@ -300,6 +364,58 @@ namespace BlackwoodHouse
                     ShowStatus("Safe room unlocked.");
                 }
             }
+        }
+
+        internal static bool RelayHasPriority(bool powered, bool nearRelay, bool nearRegister)
+        {
+            return nearRelay && (!powered || !nearRegister);
+        }
+
+        private bool UpdateChapterInteraction(bool pressed)
+        {
+            float nearest = Reach;
+            OpeningChapterState state = chapter.State;
+            if (Progression.Powered && IsReachable(chapter.RegisterPoint, ref nearest))
+            {
+                Prompt = "E  Read service register";
+                if (pressed)
+                {
+                    state.ReadRegister(Progression.Powered);
+                    ShowStatus(state.ServiceRouteOpen ? "SERVICE 03 OPEN" : "SERVICE 03 SEALED");
+                }
+            }
+            else if (IsReachable(chapter.LedgerPoint, ref nearest))
+            {
+                Prompt = "E  Read displaced ledger";
+                if (pressed)
+                {
+                    state.ReadLedger();
+                    ShowStatus(state.ServiceRouteOpen ? "III — STORAGE SERVICE / LINE OPEN"
+                        : "III — STORAGE SERVICE / RETURN BEFORE THE CLOCK STRIKES");
+                    ApplyWorldState();
+                }
+            }
+            else if (IsReachable(chapter.LinePoint, ref nearest))
+            {
+                Prompt = state.ServiceRouteOpen ? "Line III · SERVICE 03 OPEN"
+                    : !state.LedgerRead ? "Three service lines"
+                    : !Progression.Powered ? "Line III · No relay power" : "E  Pull line III";
+                if (pressed && state.TryOpenServiceRoute(Progression.Powered))
+                {
+                    chapter.RingBell(chapter.LinePoint);
+                    if (enemy != null)
+                        enemy.BeginInvestigation();
+                    ApplyWorldState();
+                    Prompt = "Line III · SERVICE 03 OPEN";
+                }
+            }
+            else
+            {
+                return false;
+            }
+            if (pressed)
+                LastInteractionTime = Time.time;
+            return true;
         }
 
         private bool IsReachable(Transform point, ref float nearest)
@@ -325,22 +441,25 @@ namespace BlackwoodHouse
             if (diningGate != null)
                 diningGate.SetActive(!Progression.DiningDoorUnlocked);
             if (safeRoomGate != null)
-                safeRoomGate.SetActive(!Progression.SafeRoomUnlocked);
+                safeRoomGate.SetActive(!SafeRoomAccessible);
+            if (chapter != null)
+                chapter.ApplyWorldState(Progression.Powered);
         }
 
-        private void Save()
+        private void Save(string success = "Game saved.")
         {
             if (store == null)
                 return;
             Vector3 position = transform.position;
             var pose = new PlayerPose(position.x, position.y, position.z, transform.eulerAngles.y);
             var save = new ProgressionSave(pose, Progression, combat.Vitality.Health, combat.Weapon.Ammo,
-                combat.Weapon.Shots, reserveAmmo: combat.Weapon.ReserveAmmo);
+                combat.Weapon.Shots, SaveGeneration, combat.Weapon.ReserveAmmo, ChapterFlags,
+                enemy != null ? enemy.CaptureSnapshot() : StewardSnapshot.Baseline);
             bool saved = store.TryWrite(save, out int generation, out string error);
             LastSaveError = error;
             if (saved)
                 SaveGeneration = generation;
-            ShowStatus(saved ? "Game saved." : error);
+            ShowStatus(saved ? success : error);
         }
 
         private bool Load()
@@ -355,9 +474,14 @@ namespace BlackwoodHouse
 
             blockedFrame = Time.frameCount;
             Progression = save.Progression;
+            restoredSafeRoomCheckpoint = save.Pose.RoomCode == 6;
+            if (chapter != null)
+                chapter.Restore(save.ChapterFlags);
             ApplyWorldState();
             motor.RestorePose(new Vector3(save.Pose.X, save.Pose.Y, save.Pose.Z), save.Pose.Yaw);
             combat.RestoreFromSave(save.Health, save.Ammo, save.Shots, save.ReserveAmmo);
+            if (enemy != null)
+                enemy.RestoreSnapshot(save.Enemy);
             Physics.SyncTransforms();
             if (cameraRig != null)
                 cameraRig.Configure(transform);

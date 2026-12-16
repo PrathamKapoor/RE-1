@@ -78,8 +78,125 @@ namespace BlackwoodHouse.Editor
                 darkWood, plaster, trim, crateWood, storageRunnerMat, bookMaterials);
             BuildSafeRoom(archRoot, propsRoot, lightsRoot, markersRoot, safeRoom, storageSafeDoor,
                 marbleTiles, plaster, trim, safeRugMat, safeRugTrim, safeIron, safeBrass, bookMaterials);
+            ProgressionController progression = UnityEngine.Object.FindAnyObjectByType<ProgressionController>();
+            if (progression != null)
+                BuildOpeningChapter(propsRoot, progression, trim, safeBrass, bookMaterials[2]);
 
             Debug.Log("BLACKWOOD_MANSION_EXPANSION_BUILT");
+        }
+
+        private static void BuildOpeningChapter(Transform parent, ProgressionController progression,
+            Material wood, Material brass, Material leather)
+        {
+            Transform root = ProgressionPoint("ServiceBellOpening", parent, Vector3.zero);
+            Material paper = SolidMaterial("ServiceLedgerPaper", new Color(0.68f, 0.56f, 0.39f), 0.12f);
+            Material dust = SolidMaterial("ServiceDeskDustOutline", new Color(0.48f, 0.38f, 0.26f), 0.06f);
+            Material lamp = EmissiveMaterial("ServiceBellAmber", new Color(1f, 0.55f, 0.18f), 2.1f);
+            Material clockGlow = EmissiveMaterial("ServiceClockAnswer", new Color(1f, 0.76f, 0.39f), 1.8f);
+
+            Transform register = ProgressionPoint("HallServiceRegister", root, new Vector3(5.76f, 1.45f, 2.98f));
+            register.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            Cube("RegisterBoard", register, Vector3.zero, new Vector3(0.61f, 0.34f, 0.06f), wood, false);
+            Cube("RegisterNameplate", register, new Vector3(0f, -0.13f, -0.04f),
+                new Vector3(0.49f, 0.025f, 0.012f), brass, false);
+            TextMesh registerPlate = ChapterLabel(register, "RegisterInscription", "SERVICE 03 SEALED",
+                new Vector3(0f, -0.035f, -0.057f), 0.03f, new Color(1f, 0.9f, 0.72f));
+            Cylinder("ServiceBell", register, new Vector3(0f, 0.105f, -0.072f),
+                new Vector3(0.11f, 0.075f, 0.11f), brass, collision: false);
+            GameObject registerLamp = Cube("Service03Signal", register, new Vector3(0.18f, 0.08f, -0.045f),
+                new Vector3(0.065f, 0.045f, 0.026f), lamp, false);
+            Light registerFill = PointLight("RegisterHousingFill", register.TransformPoint(new Vector3(0f, 0.08f, -0.55f)),
+                new Color(1f, 0.76f, 0.48f), 0.55f, 2f);
+            registerFill.transform.SetParent(register, true);
+            registerFill.shadows = LightShadows.None;
+
+            Transform ledger = ProgressionPoint("DisplacedStudyLedger", root, new Vector3(-10.05f, 3.8f, 2.68f));
+            Cube("CleanDustOutline", ledger, Vector3.zero, new Vector3(0.39f, 0.004f, 0.43f), dust, false);
+            Transform displaced = ProgressionPoint("LedgerBinding", ledger, new Vector3(0.26f, 0.026f, -0.025f));
+            displaced.localRotation = Quaternion.Euler(0f, -19f, 0f);
+            Cube("LedgerBackCover", displaced, Vector3.zero, new Vector3(0.34f, 0.032f, 0.38f), leather, false);
+            Cube("LedgerPages", displaced, new Vector3(0f, 0.022f, 0f),
+                new Vector3(0.322f, 0.013f, 0.354f), paper, false);
+            Cube("LedgerForeEdgeTab", displaced, new Vector3(0.168f, 0.027f, 0f),
+                new Vector3(0.065f, 0.01f, 0.086f), brass, false);
+            TextMesh ledgerTab = ChapterLabel(displaced, "LedgerScheduleIII", "LINE III",
+                new Vector3(0f, 0.036f, -0.035f), 0.04f, new Color(0.17f, 0.11f, 0.06f));
+            ledgerTab.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+
+            Transform lines = ProgressionPoint("WestShelfServiceLines", root, new Vector3(-3.12f, 1.14f, 16f));
+            lines.localRotation = Quaternion.Euler(0f, -90f, 0f);
+            Cube("ServiceLineMount", lines, new Vector3(0f, 0.26f, 0f), new Vector3(0.84f, 0.10f, 0.08f), wood, false);
+            ChapterLabel(lines, "ServiceLineHeader", "SERVICE", new Vector3(0f, 0.37f, -0.031f),
+                0.032f, new Color(1f, 0.9f, 0.72f));
+            Light lineFill = PointLight("ServiceLineInspection", lines.TransformPoint(new Vector3(0f, 0.05f, -0.45f)),
+                new Color(1f, 0.78f, 0.5f), 0.25f, 1.6f);
+            lineFill.transform.SetParent(lines, true);
+            lineFill.shadows = LightShadows.None;
+            Transform lineHandle = null;
+            MeshRenderer lineMarker = null;
+            string[] numerals = { "I", "II", "III" };
+            for (int i = 0; i < numerals.Length; i++)
+            {
+                Transform line = ProgressionPoint("ServiceLine" + numerals[i], lines, new Vector3((i - 1) * 0.24f, 0f, -0.06f));
+                Cube("BellWire", line, new Vector3(0f, 0.005f, 0f), new Vector3(0.016f, 0.53f, 0.016f), brass, false);
+                Transform handle = ProgressionPoint("PullHandle", line, Vector3.zero);
+                Cube("PullGrip", handle, new Vector3(0f, -0.05f, -0.016f), new Vector3(0.071f, 0.065f, 0.045f), wood, false);
+                MeshRenderer marker = Cube("LineNumberPlate", line, new Vector3(0f, 0.263f, -0.02f),
+                    new Vector3(0.16f, 0.08f, 0.013f), brass, false).GetComponent<MeshRenderer>();
+                ChapterLabel(line, "Numeral", numerals[i], new Vector3(0f, 0.266f, -0.031f),
+                    0.04f, new Color(1f, 0.9f, 0.72f));
+                if (i == 2)
+                {
+                    lineHandle = handle;
+                    lineMarker = marker;
+                }
+            }
+
+            GameObject clock = GameObject.Find("SafeRoomMantelClock");
+            Bounds bounds = WorldBounds(clock);
+            Transform dial = ProgressionPoint("SafeRoomClockDial", root,
+                new Vector3(bounds.center.x, bounds.min.y + bounds.size.y * 0.66f, bounds.min.z - 0.012f));
+            MeshRenderer face = Cylinder("ClockFace", dial, Vector3.zero, new Vector3(0.22f, 0.009f, 0.22f),
+                paper, Quaternion.Euler(90f, 0f, 0f), false).GetComponent<MeshRenderer>();
+            Transform hourHand = ProgressionPoint("ClockHourHand", dial, new Vector3(0f, 0f, -0.011f));
+            Cube("HourNeedle", hourHand, new Vector3(0f, 0.026f, 0f), new Vector3(0.014f, 0.06f, 0.008f), leather, false);
+            Transform minuteHand = ProgressionPoint("ClockMinuteHand", dial, new Vector3(0f, 0f, -0.012f));
+            Cube("MinuteNeedle", minuteHand, new Vector3(0f, 0.041f, 0f), new Vector3(0.009f, 0.088f, 0.008f), leather, false);
+            Transform hand = ProgressionPoint("ClockSecondHand", dial, new Vector3(0f, 0f, -0.013f));
+            Cube("ClockNeedle", hand, new Vector3(0f, 0.036f, 0f), new Vector3(0.012f, 0.086f, 0.008f), lamp, false);
+            for (int i = 0; i < 12; i++)
+            {
+                Quaternion rotation = Quaternion.Euler(0f, 0f, 30f * i);
+                Cube("HourMark", dial, rotation * new Vector3(0f, 0.092f, -0.008f),
+                    new Vector3(0.007f, 0.016f, 0.003f), leather, false, rotation);
+            }
+            Light flash = PointLight("ClockAnswerFlash", dial.position - Vector3.forward * 0.17f,
+                new Color(1f, 0.69f, 0.34f), 2.6f, 3f);
+            flash.transform.SetParent(dial, true);
+            flash.shadows = LightShadows.None;
+            foreach (Transform part in root.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
+
+            var chapter = root.gameObject.AddComponent<OpeningChapterController>();
+            chapter.Configure(registerPlate, registerLamp, ledgerTab, lineHandle, lineMarker, brass,
+                lamp, hand, hourHand, minuteHand, flash, face, paper, clockGlow);
+            progression.ConfigureOpeningChapter(chapter);
+        }
+
+        private static TextMesh ChapterLabel(Transform parent, string name, string text, Vector3 position,
+            float letterHeight, Color color)
+        {
+            Transform plate = ProgressionPoint(name, parent, position);
+            var label = plate.gameObject.AddComponent<TextMesh>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            plate.GetComponent<MeshRenderer>().sharedMaterial = label.font.material;
+            label.text = text;
+            label.characterSize = letterHeight;
+            label.fontSize = 32;
+            label.anchor = TextAnchor.MiddleCenter;
+            label.alignment = TextAlignment.Center;
+            label.color = color;
+            return label;
         }
 
         private static void ClearCorridorNorthBlockingDoor(DoorDefinition door)
@@ -438,7 +555,8 @@ namespace BlackwoodHouse.Editor
             PlaceModel("wooden_candlestick", new Vector3(8.52f, 0.76f, 16.18f), 0f, 0.34f, propsRoot, collision: false);
 
             PlaceModel("vintage_cabinet_01", new Vector3(6.2f, 0f, 18.42f), 180f, 1.4f, propsRoot);
-            PlaceModel("mantel_clock_01", new Vector3(6.2f, 1.4f, 18.36f), 180f, 0.38f, propsRoot, collision: false);
+            PlaceModel("mantel_clock_01", new Vector3(6.2f, 1.4f, 18.36f), 180f, 0.38f, propsRoot, collision: false)
+                .name = "SafeRoomMantelClock";
             PlaceModel("painted_wooden_cabinet", new Vector3(7.65f, 0f, 14.08f), 0f, 1.22f, propsRoot);
             PlaceModel("brass_candleholders", new Vector3(7.65f, 1.22f, 14.08f), 0f, 0.42f, propsRoot, collision: false);
 

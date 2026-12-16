@@ -58,12 +58,17 @@ def main():
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--title", default="Blackwood House")
     parser.add_argument("--quality", choices=("Low", "Medium", "High"), default="Medium")
+    parser.add_argument("--chapter-route", action="store_true", help="Exercise the service-bell chapter instead of the key unlock")
+    parser.add_argument("--width", type=int, default=1280)
+    parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--video", action="store_true", help="Record the process-owned game window to gameplay.mp4")
     parser.add_argument("--video-fps", type=int, default=8)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.video_fps <= 0:
         parser.error("--video-fps must be positive")
+    if args.width <= 0 or args.height <= 0:
+        parser.error("--width and --height must be positive")
     if args.self_test:
         return self_test()
     launcher = args.launcher.resolve()
@@ -372,12 +377,14 @@ def main():
                 pass
 
     try:
+        report["resolution"] = {"width": args.width, "height": args.height}
+        report["route"] = "service-bell-chapter" if args.chapter_route else "dining-key-baseline"
         process_started = time.monotonic()
         process = subprocess.Popen([
             str(launcher), "-blackwood-telemetry", str(telemetry),
             "-blackwood-save-dir", str(evidence / "save"),
             "-blackwood-quality", args.quality,
-            "-screen-width", "1280", "-screen-height", "720", "-screen-fullscreen", "0",
+            "-screen-width", str(args.width), "-screen-height", str(args.height), "-screen-fullscreen", "0",
         ], cwd=str(launcher.parent))
         report["pid"] = process.pid
         deadline = time.monotonic() + 35
@@ -475,6 +482,14 @@ def main():
         capture("05-relay-powered.png")
         report["actions"].append("E fuse and ammo pickups, Tab inventory, ammo banking, E relay installation")
 
+        if args.chapter_route:
+            hold_until(0x57, lambda current: position(current)["z"] > 3.55, timeout=8.0)
+            tap(0x45)
+            register = snapshot()
+            check(report, "read powered service register", {"powered": relay["powered"], "registerRead": False}, {"registerRead": register["registerRead"], "serviceRouteOpen": register["serviceRouteOpen"]}, register["registerRead"] and not register["serviceRouteOpen"], "E reads the powered SERVICE 03 register without opening the route")
+            capture("05-service-register.png")
+            report["actions"].append("powered hall service register discovery")
+
         aligned = hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
         dining = hold_until(0x44, lambda current: current["room"] == "dining" and position(current)["x"] > 6.05, timeout=10.0)
         check(report, "enter dining room", {"position": position(aligned), "room": aligned["room"]}, {"position": position(dining), "room": dining["room"]}, dining["room"] == "dining" and position(dining)["x"] > 6.05, "physical doorway traversal into dining")
@@ -519,14 +534,14 @@ def main():
 
         combat_start = snapshot()
         after_shots = combat_start
-        for _ in range(6):
+        for _ in range(0 if args.chapter_route else 6):
             aim_at_enemy()
             left_click()
             after_shots = snapshot()
             if after_shots["enemyHealth"] == 0:
                 break
         shots_delta = after_shots["shots"] - combat_start["shots"]
-        check(report, "enemy defeated by hitscan fire", {"health": combat_start["enemyHealth"]}, {"health": after_shots["enemyHealth"], "state": after_shots["enemyState"]}, after_shots["enemyHealth"] == 0, "aimed physical shots defeat the dining enemy after retry")
+        check(report, "steward preserved for investigation" if args.chapter_route else "enemy defeated by hitscan fire", {"health": combat_start["enemyHealth"]}, {"health": after_shots["enemyHealth"], "state": after_shots["enemyState"]}, after_shots["enemyHealth"] > 0 if args.chapter_route else after_shots["enemyHealth"] == 0, "chapter route preserves the steward; baseline aimed shots defeat it")
         capture("07-combat.png")
         right_up()
         tap(0x52)
@@ -579,6 +594,14 @@ def main():
         mouse(-120, 0)
         capture("09-study.png")
         restore_forward_camera()
+        if args.chapter_route:
+            hold_until(0x41, lambda current: position(current)["x"] < -9.0, timeout=8.0)
+            hold_until(0x57, lambda current: position(current)["z"] > 1.95, timeout=8.0)
+            tap(0x45)
+            ledger = snapshot()
+            check(report, "read displaced study ledger", {"ledgerRead": False}, {"ledgerRead": ledger["ledgerRead"], "serviceRouteOpen": ledger["serviceRouteOpen"]}, ledger["ledgerRead"] and not ledger["serviceRouteOpen"], "E reads line III from the displaced study ledger")
+            capture("09-displaced-ledger.png")
+            report["actions"].append("study ledger revisit and line III clue")
         hold_until(0x44, lambda current: position(current)["x"] > -4.5, timeout=8.0)
         hold_until(0x53, lambda current: position(current)["z"] < -4.2 and position(current)["y"] < 1.0, timeout=20.0)
         hold_until(0x44, lambda current: position(current)["x"] > -0.4, timeout=15.0)
@@ -587,18 +610,39 @@ def main():
         capture("09-storage.png")
 
         hold_until(0x57, lambda current: position(current)["z"] > 15.5, timeout=10.0)
-        hold_until(0x44, lambda current: position(current)["x"] > 3.1, timeout=10.0)
-        tap(0x45)
-        safe_unlocked = snapshot()
-        check(report, "unlock safe room with dining key", {"safeRoomUnlocked": False}, {"safeRoomUnlocked": safe_unlocked["safeRoomUnlocked"], "slots": safe_unlocked["inventorySlots"]}, safe_unlocked["safeRoomUnlocked"] and "Key" not in safe_unlocked["inventorySlots"], "physical safe-door interaction consumes the dining key and opens the gate")
+        if args.chapter_route:
+            hold_until(0x41, lambda current: position(current)["x"] < -1.9, timeout=10.0)
+            tap(0x45)
+            service = snapshot()
+            check(report, "pull storage service line III", {"ledgerRead": ledger["ledgerRead"], "serviceRouteOpen": False}, {"serviceRouteOpen": service["serviceRouteOpen"], "safeRoomUnlocked": service["safeRoomUnlocked"], "diningKeyUsed": service["diningKeyUsed"], "slots": service["inventorySlots"], "enemyStep": service["enemyInvestigationStep"]}, service["serviceRouteOpen"] and service["safeRoomUnlocked"] and not service["diningKeyUsed"] and "Key" in service["inventorySlots"] and service["enemyAlive"] and service["enemyInvestigationStep"] > 0, "line III opens the safe route without consuming the key and starts steward investigation")
+            capture("09-service-line.png")
+            enemy_start = service["enemyPosition"]
+            investigated = wait_for(lambda current: current["enemyInvestigationStep"] != service["enemyInvestigationStep"] or max(abs(current["enemyPosition"][axis] - enemy_start[axis]) for axis in ("x", "y", "z")) > 0.4, timeout=20.0)
+            check(report, "steward physically investigates service bell", {"step": service["enemyInvestigationStep"], "position": enemy_start}, {"step": investigated["enemyInvestigationStep"], "position": investigated["enemyPosition"], "state": investigated["enemyState"]}, investigated["enemyInvestigationStep"] != service["enemyInvestigationStep"] or max(abs(investigated["enemyPosition"][axis] - enemy_start[axis]) for axis in ("x", "y", "z")) > 0.4, "living steward advances along the authored investigation route")
+            capture("09-steward-investigation.png")
+        else:
+            hold_until(0x44, lambda current: position(current)["x"] > 3.1, timeout=10.0)
+            tap(0x45)
+            safe_unlocked = snapshot()
+            check(report, "unlock safe room with dining key", {"safeRoomUnlocked": False}, {"safeRoomUnlocked": safe_unlocked["safeRoomUnlocked"], "slots": safe_unlocked["inventorySlots"]}, safe_unlocked["safeRoomUnlocked"] and "Key" not in safe_unlocked["inventorySlots"], "physical safe-door interaction consumes the dining key and opens the gate")
         safe = hold_until(0x44, lambda current: current["room"] == "safe_room" and position(current)["x"] > 3.55, timeout=10.0)
         check(report, "enter safe room", position(storage), {"position": position(safe), "room": safe["room"]}, safe["room"] == "safe_room" and position(safe)["x"] > 3.55, "physical movement through unlocked safe-room gate")
-        tap(0x74)
-        safe_saved = snapshot()
-        check(report, "save safe-room checkpoint", {"saveGeneration": saved["saveGeneration"]}, {"saveGeneration": safe_saved["saveGeneration"], "room": safe_saved["room"], "safeRoomUnlocked": safe_saved["safeRoomUnlocked"]}, safe_saved["saveGeneration"] > saved["saveGeneration"] and safe_saved["room"] == "safe_room" and safe_saved["safeRoomUnlocked"], "F5 saves the valid unlocked safe-room checkpoint")
+        if args.chapter_route:
+            clock_entry = snapshot()
+            check(report, "safe-room clock starts and checkpoints", {"saveGeneration": saved["saveGeneration"], "clockAnswered": False}, {"clockPlaying": clock_entry["clockPlaying"], "saveGeneration": clock_entry["saveGeneration"], "serviceRouteOpen": clock_entry["serviceRouteOpen"]}, clock_entry["clockPlaying"] and clock_entry["saveGeneration"] > saved["saveGeneration"] and clock_entry["serviceRouteOpen"], "entering through service line III starts the clock and automatic safe checkpoint")
+            capture("10-safe-room-clock.png")
+            tap(0x45)
+            safe_saved = wait_for(lambda current: current["clockAnswered"] and not current["clockPlaying"], timeout=10.0)
+            check(report, "skip clock and persist answer", {"clockPlaying": clock_entry["clockPlaying"]}, {"clockAnswered": safe_saved["clockAnswered"], "clockPlaying": safe_saved["clockPlaying"], "saveGeneration": safe_saved["saveGeneration"]}, safe_saved["clockAnswered"] and not safe_saved["clockPlaying"] and safe_saved["saveGeneration"] > clock_entry["saveGeneration"], "E skips the payoff and saves ClockAnswered in the v4 checkpoint")
+            capture("10-clock-answered.png")
+            report["actions"].append("storage line III, steward investigation, safe clock skip and automatic v4 saves")
+        else:
+            tap(0x74)
+            safe_saved = snapshot()
+            check(report, "save safe-room checkpoint", {"saveGeneration": saved["saveGeneration"]}, {"saveGeneration": safe_saved["saveGeneration"], "room": safe_saved["room"], "safeRoomUnlocked": safe_saved["safeRoomUnlocked"]}, safe_saved["saveGeneration"] > saved["saveGeneration"] and safe_saved["room"] == "safe_room" and safe_saved["safeRoomUnlocked"], "F5 saves the valid unlocked safe-room checkpoint")
+            report["actions"].append("upper study, storage, safe-room key unlock and save")
         report["save_file_sha256"] = sha256(save_file)
         capture("10-safe-room.png")
-        report["actions"].append("upper study, storage, safe-room key unlock and save")
 
         tap(0x1B)
         released = snapshot()
@@ -613,7 +657,7 @@ def main():
         capture("10-resumed.png")
 
         tap(0x1B)
-        click_client(640, 390)
+        click_client(round(args.width * 640 / 1280), round(args.height * 390 / 720))
         title = wait_for(lambda current: current["mainMenuOpen"], timeout=10.0)
         check(report, "return to main menu", {"paused": resumed["paused"]}, {"mainMenuOpen": title["mainMenuOpen"], "canContinue": title["canContinue"]}, title["mainMenuOpen"] and title["canContinue"], "pause-menu Main Menu button opens title with Continue available")
         capture("10-title.png")
@@ -623,6 +667,8 @@ def main():
         continue_position_error = max(abs(position(continued)[axis] - position(safe_saved)[axis]) for axis in ("x", "y", "z"))
         check(report, "continue loads safe-room checkpoint", {"mainMenuOpen": title["mainMenuOpen"]}, {"mainMenuOpen": continued["mainMenuOpen"], "room": continued["room"], "saveGeneration": continued["saveGeneration"]}, not continued["mainMenuOpen"] and continued["room"] == "safe_room" and continue_position_error < 0.2 and continued["saveGeneration"] == safe_saved["saveGeneration"] and continued["reserveAmmo"] == safe_saved["reserveAmmo"], "Continue restores the safe-room checkpoint from the title menu")
         capture("10-continued.png")
+        if args.chapter_route:
+            check(report, "continue preserves chapter world changes", {"chapterFlags": safe_saved["chapterFlags"]}, {"chapterFlags": continued["chapterFlags"], "serviceRouteOpen": continued["serviceRouteOpen"], "clockAnswered": continued["clockAnswered"], "clockPlaying": continued["clockPlaying"], "diningKeyUsed": continued["diningKeyUsed"]}, continued["chapterFlags"] == safe_saved["chapterFlags"] and continued["serviceRouteOpen"] and continued["clockAnswered"] and not continued["clockPlaying"] and not continued["diningKeyUsed"], "Continue restores line III and the answered clock without replaying or consuming the key")
 
         tap(0x70)
         low = snapshot()

@@ -37,14 +37,25 @@ namespace BlackwoodHouse
             public int health;
             public bool playerDead;
             public int enemyHealth;
+            public bool enemyAlive;
             public string enemyState;
             public Vector3 enemyPosition;
+            public float enemyYaw;
+            public int enemyInvestigationStep;
+            public float enemyStateSecondsLeft;
             public string[] inventorySlots;
             public int inventoryCount;
             public bool fuseOwned;
             public bool powered;
             public bool diningDoorUnlocked;
             public bool safeRoomUnlocked;
+            public bool diningKeyUsed;
+            public int chapterFlags;
+            public bool registerRead;
+            public bool ledgerRead;
+            public bool serviceRouteOpen;
+            public bool clockAnswered;
+            public bool clockPlaying;
             public bool paused;
             public bool inventoryOpen;
             public int saveGeneration;
@@ -104,6 +115,8 @@ namespace BlackwoodHouse
             Vector3 position = transform.position;
             string room = new PlayerPose(position.x, position.y, position.z, 0f).Room;
             FuseProgression state = progression != null ? progression.Progression : null;
+            OpeningChapterFlags chapter = progression != null ? progression.ChapterFlags : OpeningChapterFlags.None;
+            StewardSnapshot steward = enemy != null ? enemy.CaptureSnapshot() : default;
             MainMenuController mainMenu = MainMenuController.Active;
             GraphicsQualityController graphics = GraphicsQualityController.Active;
             GraphicsProfile quality = graphics?.CurrentProfile;
@@ -139,15 +152,26 @@ namespace BlackwoodHouse
                 reloading = combat != null && combat.Weapon.IsReloading,
                 health = combat != null ? combat.Vitality.Health : 0,
                 playerDead = combat != null && combat.Vitality.IsDead,
-                enemyHealth = enemy != null ? enemy.Vitality.Health : 0,
+                enemyHealth = steward.Health,
+                enemyAlive = steward.Alive,
                 enemyState = enemy != null ? enemy.CurrentState : "absent",
-                enemyPosition = enemy != null ? enemy.transform.position : Vector3.zero,
+                enemyPosition = steward.Position,
+                enemyYaw = steward.Yaw,
+                enemyInvestigationStep = steward.InvestigationStep,
+                enemyStateSecondsLeft = steward.StateSecondsLeft,
                 inventorySlots = slots,
                 inventoryCount = state?.Inventory.Count ?? 0,
                 fuseOwned = state?.FuseOwned ?? false,
                 powered = state?.Powered ?? false,
                 diningDoorUnlocked = state?.DiningDoorUnlocked ?? false,
-                safeRoomUnlocked = state?.SafeRoomUnlocked ?? false,
+                safeRoomUnlocked = progression != null && progression.SafeRoomAccessible,
+                diningKeyUsed = state?.SafeRoomUnlocked ?? false,
+                chapterFlags = (int)chapter,
+                registerRead = (chapter & OpeningChapterFlags.RegisterRead) != 0,
+                ledgerRead = (chapter & OpeningChapterFlags.LedgerRead) != 0,
+                serviceRouteOpen = (chapter & OpeningChapterFlags.ServiceRouteOpen) != 0,
+                clockAnswered = (chapter & OpeningChapterFlags.ClockAnswered) != 0,
+                clockPlaying = progression != null && progression.ClockPlaying,
                 paused = progression != null && progression.Paused,
                 inventoryOpen = progression != null && progression.InventoryOpen,
                 saveGeneration = progression != null ? progression.SaveGeneration : 0,

@@ -76,9 +76,19 @@ namespace BlackwoodHouse
         public int ReserveAmmo { get; }
         public int Shots { get; }
         public int Generation { get; }
+        public OpeningChapterFlags ChapterFlags { get; }
+        public StewardSnapshot Enemy { get; }
+        public bool SafeRoomAccessible => Progression != null && OpeningChapterState.CanAccessSafeRoom(Progression, ChapterFlags);
 
         public ProgressionSave(PlayerPose pose, FuseProgression progression, int health, int ammo, int shots,
             int generation = 0, int reserveAmmo = 0)
+            : this(pose, progression, health, ammo, shots, generation, reserveAmmo,
+                OpeningChapterFlags.None, StewardSnapshot.Baseline)
+        {
+        }
+
+        public ProgressionSave(PlayerPose pose, FuseProgression progression, int health, int ammo, int shots,
+            int generation, int reserveAmmo, OpeningChapterFlags chapterFlags, StewardSnapshot enemy)
         {
             Pose = pose;
             Progression = progression;
@@ -87,10 +97,14 @@ namespace BlackwoodHouse
             ReserveAmmo = reserveAmmo;
             Shots = shots;
             Generation = generation;
+            ChapterFlags = chapterFlags;
+            Enemy = enemy;
         }
 
         internal bool IsValid => Progression != null && Progression.IsConsistent && Pose.IsValid(Progression.DiningDoorUnlocked)
-            && (Pose.RoomCode != 6 || Progression.SafeRoomUnlocked)
+            && OpeningChapterState.IsValid(ChapterFlags, Progression.Powered)
+            && (Pose.RoomCode != 6 || SafeRoomAccessible)
+            && Enemy.IsValid((ChapterFlags & OpeningChapterFlags.ServiceRouteOpen) != 0)
             && Health > 0 && Health <= InventoryState.MaximumHealth
             && Ammo >= 0 && Ammo <= WeaponState.Capacity && ReserveAmmo >= 0 && ReserveAmmo <= WeaponState.MaxReserve && Shots >= 0;
     }
@@ -98,8 +112,10 @@ namespace BlackwoodHouse
     public sealed class ProgressionSaveStore
     {
         private const int Magic = 0x31574842; // BHW1
-        private const int Version = 3;
-        private const int PayloadSize = 45;
+        private const int Version = 4;
+        private const int VersionOnePayloadSize = 44;
+        private const int VersionThreePayloadSize = 45;
+        private const int PayloadSize = 70;
         private const int FileSize = PayloadSize + 32;
         public string FilePath { get; }
 
@@ -144,7 +160,7 @@ namespace BlackwoodHouse
         public bool TryWrite(ProgressionSave save, out int generation, out string error)
         {
             generation = 0;
-            if (!save.IsValid)
+            if (save == null || !save.IsValid)
             {
                 error = "Current state cannot be saved.";
                 return false;
@@ -210,6 +226,17 @@ namespace BlackwoodHouse
                 writer.Write((sbyte)inventory.SelectedSlot);
                 for (int i = 0; i < InventoryState.Capacity; i++)
                     writer.Write((byte)inventory.GetPickup(i));
+                writer.Write((byte)save.ChapterFlags);
+                StewardSnapshot enemy = save.Enemy;
+                writer.Write((byte)enemy.Health);
+                writer.Write(enemy.Alive);
+                writer.Write(enemy.Position.x);
+                writer.Write(enemy.Position.y);
+                writer.Write(enemy.Position.z);
+                writer.Write(enemy.Yaw);
+                writer.Write((byte)enemy.Mode);
+                writer.Write((byte)enemy.InvestigationStep);
+                writer.Write(enemy.StateSecondsLeft);
                 writer.Write(sha.ComputeHash(stream.GetBuffer(), 0, PayloadSize));
                 return stream.ToArray();
             }
@@ -217,10 +244,9 @@ namespace BlackwoodHouse
 
         private static ProgressionSave Decode(byte[] bytes)
         {
-            const int legacyPayloadSize = 44;
-            if (bytes.Length != FileSize && bytes.Length != legacyPayloadSize + 32)
-                return null;
             int payloadSize = bytes.Length - 32;
+            if (payloadSize != PayloadSize && payloadSize != VersionThreePayloadSize && payloadSize != VersionOnePayloadSize)
+                return null;
             using (var sha = SHA256.Create())
             {
                 byte[] hash = sha.ComputeHash(bytes, 0, payloadSize);
@@ -233,8 +259,9 @@ namespace BlackwoodHouse
                 if (reader.ReadInt32() != Magic)
                     return null;
                 int version = reader.ReadInt32();
-                if (version < 1 || version > Version || (version == 1 && payloadSize != legacyPayloadSize)
-                    || (version >= 2 && payloadSize != PayloadSize))
+                int expectedPayloadSize = version == 1 ? VersionOnePayloadSize
+                    : version <= 3 ? VersionThreePayloadSize : PayloadSize;
+                if (version < 1 || version > Version || payloadSize != expectedPayloadSize)
                     return null;
                 int generation = reader.ReadInt32();
                 var pose = new PlayerPose(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
@@ -260,7 +287,23 @@ namespace BlackwoodHouse
                 for (int i = 0; i < items.Length; i++)
                     items[i] = (PickupId)reader.ReadByte();
                 var progression = FuseProgression.Restore(InventoryState.Restore(items, collected, selected), powered == 1);
-                var save = new ProgressionSave(pose, progression, health, ammo, shots, generation, reserveAmmo);
+                OpeningChapterFlags flags = OpeningChapterFlags.None;
+                StewardSnapshot enemy = StewardSnapshot.Baseline;
+                if (version >= 4)
+                {
+                    flags = (OpeningChapterFlags)reader.ReadByte();
+                    int enemyHealth = reader.ReadByte();
+                    byte alive = reader.ReadByte();
+                    if (alive > 1)
+                        return null;
+                    var position = new Vector3(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
+                    float yaw = reader.ReadSingle();
+                    var mode = (StewardMode)reader.ReadByte();
+                    int investigationStep = reader.ReadByte();
+                    enemy = new StewardSnapshot(enemyHealth, alive == 1, position, yaw, mode,
+                        investigationStep, reader.ReadSingle());
+                }
+                var save = new ProgressionSave(pose, progression, health, ammo, shots, generation, reserveAmmo, flags, enemy);
                 return powered <= 1 && save.IsValid ? save : null;
             }
         }

@@ -1,6 +1,6 @@
 # Blackwood House — Unity visual slice
 
-Unity **6000.7.0f1**, native Windows ARM64, URP, Mono, Direct3D 11. Original three-room visual slice: entrance hall, dining room and connecting corridor, with a licensed Gawain character and modern third-person controller. This is not the Spencer Mansion campaign and does not contain RE1 assets.
+Unity **6000.7.0f1**, native Windows ARM64, URP, Mono, Direct3D 11. Original interconnected survival-horror slice with a licensed Gawain character and modern third-person controller. The entrance hall, dining room and corridor connect to an upper study, storage room and safe room. This is not the Spencer Mansion campaign and does not contain RE1 assets.
 
 Nemotron independently returned **ACCEPT WITH ISSUES** for the actual rendered visual-slice frames. Evidence: `../../../runs/C-VISUAL-REVIEW-003/frames/`. Remaining polish concerns lighting and furniture readability.
 
@@ -12,7 +12,7 @@ From `agent-bootstrap` after building:
 & "build\Unity-WindowsARM64\BlackwoodHouse.exe"
 ```
 
-Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **RMB** shoulder aim, **LMB** fire, **R** reload, **E** interact/use, **Tab/I** inventory, **F5** save, **F9** load, **Esc** pause/resume, **F1** Low graphics, **F2** Medium graphics, **F3** High graphics. One dining-room enemy, hitscan combat, timed reloads, a six-slot inventory, a hall-fuse/relay/dining-door gate and a dining-key safe-room gate are implemented. Title New Game, Continue, camera settings, death/retry and Low/Medium/High graphics profiles are included. The entrance hall, dining room and corridor connect to an upper study, storage room and safe room. Ammo boxes bank up to 255 reserve rounds; standard reload transfers available reserve into the magazine. Save schema v3 preserves expanded-room checkpoints and ammunition; valid v1/v2 saves retain legacy room-code handling and receive the standard 16-round reserve. The full campaign, audio and original RE1 integration remain incomplete.
+Controls: **WASD** camera-relative movement, **Shift** run, **mouse** continuous camera, **RMB** shoulder aim, **LMB** fire, **R** reload/retry, **E** interact/use, **E/Space** skip the safe-room clock, **Tab/I** inventory, **F5** save, **F9** load, **Esc** pause/resume, **F1** Low graphics, **F2** Medium graphics, **F3** High graphics. One steward encounter, hitscan combat, timed reloads, a six-slot inventory and a hall-fuse/relay/dining-door gate are implemented. The safe room has two independent routes: use the dining key, or restore power, read the displaced study ledger and pull storage service line III. The service route triggers a steward investigation and an automatic safe-room checkpoint with a skippable clock payoff. Title New Game, Continue, death/retry, graphics profiles and independent SFX/ambient levels are included. Original spatial ambience, surface footsteps and event cues are included. Ammo boxes bank up to 255 reserve rounds; standard reload transfers available reserve into the magazine. Save schema v4 preserves chapter flags, steward state and expanded-room checkpoints; valid v1/v2/v3 saves migrate with their prior room and resource behavior. The full campaign and original RE1 integration remain incomplete.
 
 ## Restore local asset payloads
 
@@ -42,12 +42,16 @@ The player builder writes `build/Unity-WindowsARM64/BlackwoodHouse.exe` and `bui
 ## Verify
 
 ```powershell
-& $unity -batchmode -projectPath $project -runTests -testPlatform EditMode -testResults "$PWD\.runtime\unity\editmode-results.xml"
+& $unity -batchmode -projectPath $project -runTests -testPlatform EditMode -testFilter BlackwoodHouse.Tests -testResults "$PWD\.runtime\unity\editmode-results.xml"
+& $unity -batchmode -projectPath $project -runTests -testPlatform PlayMode -testFilter BlackwoodHouse.Tests -testResults "$PWD\.runtime\unity\playmode-results.xml" -blackwood-audio-evidence "$PWD\.runtime\unity\audio-capture"
 python tools\unity_physical_accept.py --self-test --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\harness-self-test
 python tools\unity_physical_accept.py --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-001
+python tools\unity_physical_accept.py --chapter-route --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-chapter-001
+python tools\unity_physical_accept.py --width 800 --height 600 --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-800x600
+& "build\Unity-WindowsARM64\BlackwoodHouse.exe" -blackwood-capture "$PWD\.runtime\unity\offline-capture" -blackwood-save-dir "$PWD\.runtime\unity\offline-capture\save"
 ```
 
-Physical acceptance hashes the complete package tree and gameplay assembly, launches a fresh process with an isolated save directory, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for title/New Game, movement, fuse and ammo pickups, inventory blocking, relay installation, combat, actual enemy-caused death and retry, dining key, study/storage/safe-room traversal, save/load, title Continue, stairs, pause/resume and graphics switching. Use `--quality Low`, `--quality Medium` or `--quality High` to select the initial profile for performance comparisons. It captures only the game client and fails on any unmet assertion or focus loss. The report also records startup time, frame-time percentiles and peak working-set memory.
+Physical acceptance hashes the complete package tree and gameplay assembly, launches a fresh process with an isolated save directory, verifies foreground focus, uses only physical keyboard/mouse input and asserts read-only telemetry for title/New Game, movement, pickups, inventory blocking, relay installation, combat, actual enemy-caused death and retry, room traversal, save/load, title Continue, stairs, pause/resume and graphics switching. `--chapter-route` preserves the living steward and exercises the register, displaced ledger, service line III, investigation, clock skip, automatic v4 saves and chapter-aware Continue instead of the key unlock. Use `--quality Low`, `--quality Medium` or `--quality High` for performance comparisons and `--width`/`--height` for resolution coverage. The harness captures only the game client and fails on any unmet assertion or focus loss. The report records startup time, frame-time percentiles and peak working-set memory. Offline capture uses the real player camera without physical input; it is rendered evidence, not a substitute for physical acceptance.
 
 Append `--video` to the physical command to record `gameplay.mp4` from sequential game-client frames. Recording requires `python -m pip install --user imageio-ffmpeg`; the MP4 uses the measured capture rate so its duration remains real-time.
 

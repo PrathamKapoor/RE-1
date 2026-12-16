@@ -1,7 +1,7 @@
 {
   "name": "BlackwoodHouse.PlayTests",
   "rootNamespace": "BlackwoodHouse.Tests",
-  "references": ["UnityEngine.TestRunner"],
+  "references": ["BlackwoodHouse", "Unity.InputSystem", "Unity.InputSystem.TestFramework", "UnityEngine.TestRunner"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

@@ -123,12 +123,10 @@ namespace BlackwoodHouse
 
             if (controller == null || progression == null || progression.BlocksGameplay)
                 return;
-            Vector3 velocity = motor.Velocity;
-            velocity.y = 0f;
-            float speed = velocity.magnitude;
+            float speed = motor.ActualHorizontalSpeed;
             if (!controller.isGrounded || speed < 0.25f || Time.time < nextStepTime)
                 return;
-            Play(FootstepClipForRoom(room), position);
+            Play(FootstepClipAt(room, position), position);
             nextStepTime = Time.time + Mathf.Lerp(0.55f, 0.34f, Mathf.InverseLerp(0.5f, 4.4f, speed));
         }
 
@@ -143,6 +141,7 @@ namespace BlackwoodHouse
             voice.transform.position = position;
             voice.clip = clip;
             voice.spatialBlend = 1f;
+            voice.ignoreListenerPause = false;
             voice.volume = EffectGain(clipName) * sfxVolume;
             voice.pitch = 1f;
             voice.Play();
@@ -158,6 +157,7 @@ namespace BlackwoodHouse
                 voice.Stop();
             voice.clip = clip;
             voice.spatialBlend = 0f;
+            voice.ignoreListenerPause = true;
             voice.volume = EffectGain(clipName) * sfxVolume;
             voice.pitch = 1f;
             voice.Play();
@@ -169,6 +169,11 @@ namespace BlackwoodHouse
         {
             sfxVolume = Mathf.Clamp01(sfx);
             ambientVolume = Mathf.Clamp01(ambient);
+            if (voices == null)
+                return;
+            foreach (AudioSource voice in voices)
+                if (voice != null && voice.clip != null)
+                    voice.volume = EffectGain(voice.clip.name) * sfxVolume;
         }
 
         internal static float ResolveStormGain(string room, float playerY)
@@ -182,9 +187,34 @@ namespace BlackwoodHouse
             return 0.06f;
         }
 
-        internal static string FootstepClipForRoom(string room)
+        internal static string FootstepClipAt(string room, Vector3 position)
         {
-            return room == "safe_room" ? "step_rug" : "step_wood";
+            bool rug;
+            switch (room)
+            {
+                case "hall":
+                    rug = InsideRug(position, 0.6f, -1.1f, 4.4f, 5.2f);
+                    break;
+                case "dining":
+                    rug = InsideRug(position, 11f, 2f, 6f, 5.5f);
+                    break;
+                case "study":
+                    rug = InsideRug(position, -9.2f, 2f, 4.2f, 4.2f);
+                    break;
+                case "safe_room":
+                    rug = InsideRug(position, 6.4f, 16.25f, 3.16f, 2.76f);
+                    break;
+                default:
+                    rug = false;
+                    break;
+            }
+            return rug ? "step_rug" : "step_wood";
+        }
+
+        private static bool InsideRug(Vector3 position, float centerX, float centerZ, float width, float depth)
+        {
+            return Mathf.Abs(position.x - centerX) <= width * 0.5f
+                && Mathf.Abs(position.z - centerZ) <= depth * 0.5f;
         }
 
         private static float RoomToneGain(string room)

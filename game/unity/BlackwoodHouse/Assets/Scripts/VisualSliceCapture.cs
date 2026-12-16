@@ -69,6 +69,20 @@ namespace BlackwoodHouse
             camera.fieldOfView = 55f;
             yield return Survey(camera, records, "05-dark-corridor.png", "Connecting corridor and practical lamps",
                 new Vector3(0f, 1.55f, 7.55f), new Vector3(0f, 1.55f, 12.1f));
+            camera.fieldOfView = 50f;
+            yield return Survey(camera, records, "05-service-register.png", "Service 03 register and relay bell",
+                new Vector3(4.15f, 1.55f, 4f), new Vector3(5.76f, 1.45f, 2.98f));
+            var steward = FindAnyObjectByType<EnemyController>();
+            if (steward != null)
+                yield return Survey(camera, records, "05-steward.png", "Steward coat and character silhouette",
+                    steward.transform.position + new Vector3(2.4f, 1.25f, 1.8f), steward.transform.position + Vector3.up);
+            yield return Survey(camera, records, "05-displaced-ledger.png", "Displaced study ledger and clean dust outline",
+                new Vector3(-8.55f, 4.35f, 3.65f), new Vector3(-9.79f, 3.84f, 2.66f));
+            yield return Survey(camera, records, "05-service-lines.png", "Three storage service lines and line III",
+                new Vector3(-0.9f, 1.35f, 15.3f), new Vector3(-3.12f, 1.2f, 16f));
+            camera.fieldOfView = 62f;
+            yield return Survey(camera, records, "05-safe-clock.png", "Safe-room clock payoff location",
+                new Vector3(6.2f, 1.35f, 15.2f), new Vector3(6.2f, 1.2f, 18.2f));
 
             Vector3 playerBase = player.transform.position;
             Vector3 front = player.transform.forward;

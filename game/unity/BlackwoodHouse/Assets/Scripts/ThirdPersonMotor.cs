@@ -20,6 +20,7 @@ namespace BlackwoodHouse
         private Quaternion modelRestRotation;
 
         public Vector3 Velocity { get; private set; }
+        internal float ActualHorizontalSpeed { get; private set; }
         public Vector3 MovementInput { get; private set; }
         public CollisionFlags LastCollisionFlags => controller.collisionFlags;
         public string LastCollisionName { get; private set; } = "";
@@ -107,15 +108,15 @@ namespace BlackwoodHouse
             LastCollisionName = "";
             LastCollisionNormal = Vector3.zero;
             controller.Move(Velocity * Time.deltaTime);
+            Vector3 horizontalDisplacement = transform.position - previousPosition;
+            horizontalDisplacement.y = 0f;
+            ActualHorizontalSpeed = horizontalDisplacement.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
 
             if (animator != null)
             {
-                Vector3 horizontalDisplacement = transform.position - previousPosition;
-                horizontalDisplacement.y = 0f;
                 float targetHorizontalSpeed = direction.magnitude * speed;
-                float actualHorizontalSpeed = horizontalDisplacement.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
                 float locomotion = targetHorizontalSpeed > 0.001f
-                    ? Mathf.Clamp01(actualHorizontalSpeed / targetHorizontalSpeed) * (running ? 2f : 1f)
+                    ? Mathf.Clamp01(ActualHorizontalSpeed / targetHorizontalSpeed) * (running ? 2f : 1f)
                     : 0f;
                 animator.SetFloat("Speed", locomotion, 0.12f, Time.deltaTime);
             }
@@ -127,6 +128,7 @@ namespace BlackwoodHouse
             transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
             verticalVelocity = 0f;
             Velocity = Vector3.zero;
+            ActualHorizontalSpeed = 0f;
             MovementInput = Vector3.zero;
             if (animator != null)
             {

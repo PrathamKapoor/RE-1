@@ -36,14 +36,19 @@ namespace BlackwoodHouse.Tests
             Assert.That(method.Invoke(null, new object[] { room, playerY }), Is.EqualTo(expected).Within(0.0001f));
         }
 
-        [TestCase("safe_room", "step_rug")]
-        [TestCase("study", "step_wood")]
-        [TestCase("storage_room", "step_wood")]
-        [TestCase("hall", "step_wood")]
-        public void FootstepClipMatchesSurface(string room, string expected)
+        [TestCase("safe_room", 6.4f, 16.25f, "step_rug")]
+        [TestCase("safe_room", 4.2f, 16.25f, "step_wood")]
+        [TestCase("hall", 0.6f, -1.1f, "step_rug")]
+        [TestCase("hall", 4f, 0f, "step_wood")]
+        [TestCase("dining", 11f, 2f, "step_rug")]
+        [TestCase("dining", 15f, 2f, "step_wood")]
+        [TestCase("study", -9.2f, 2f, "step_rug")]
+        [TestCase("study", -6.5f, 2f, "step_wood")]
+        [TestCase("storage_room", 0f, 16f, "step_wood")]
+        public void FootstepClipMatchesActualSurface(string room, float x, float z, string expected)
         {
-            var method = AudioMethod("FootstepClipForRoom");
-            Assert.That(method.Invoke(null, new object[] { room }), Is.EqualTo(expected));
+            var method = AudioMethod("FootstepClipAt");
+            Assert.That(method.Invoke(null, new object[] { room, new Vector3(x, 0f, z) }), Is.EqualTo(expected));
         }
 
         private static MethodInfo AudioMethod(string name)

@@ -176,6 +176,7 @@ namespace BlackwoodHouse.Tests
                 Assert.That(store.TryRead(out ProgressionSave loaded, out string error), Is.True, error);
                 Assert.That(loaded.Ammo, Is.EqualTo(3));
                 Assert.That(loaded.ReserveAmmo, Is.EqualTo(WeaponState.DefaultReserve));
+                AssertMigratedChapter(loaded);
                 var weapon = new WeaponState(loaded.Ammo, loaded.Shots, loaded.ReserveAmmo);
                 Assert.That(weapon.StartReload(0f), Is.True);
             });
@@ -210,7 +211,38 @@ namespace BlackwoodHouse.Tests
                 Assert.That(store.TryRead(out ProgressionSave loaded, out string error), Is.True, error);
                 Assert.That(loaded.Progression.DiningDoorUnlocked, Is.True);
                 Assert.That(loaded.ReserveAmmo, Is.EqualTo(7));
+                AssertMigratedChapter(loaded);
             });
+        }
+
+        [Test]
+        public void VersionThreeSafeRoomCheckpointRetainsTheKeyRouteAndStoredReserve()
+        {
+            WithSave(store =>
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(store.FilePath));
+                // BHW1 v3 checkpoint, safe room at (6.5, .08, 16.25), generation 9, consumed key.
+                File.WriteAllBytes(store.FilePath, Convert.FromBase64String(
+                    "QkhXMQMAAAAJAAAAAADQQArXoz0AAIJBAAC0QgZGAwsBAgAAAAb/AAAAAAAAidzii+ztxhInLpRDmh+yByiSCa9Qileuzu67m0JSAgg="));
+                Assert.That(store.TryRead(out ProgressionSave loaded, out string error), Is.True, error);
+                Assert.That(loaded.Pose.Room, Is.EqualTo("safe_room"));
+                Assert.That(loaded.Progression.SafeRoomUnlocked, Is.True);
+                Assert.That(loaded.ReserveAmmo, Is.EqualTo(11));
+                Assert.That(loaded.Generation, Is.EqualTo(9));
+                AssertMigratedChapter(loaded);
+            });
+        }
+
+        private static void AssertMigratedChapter(ProgressionSave loaded)
+        {
+            var flags = typeof(ProgressionSave).GetProperty("ChapterFlags");
+            var enemy = typeof(ProgressionSave).GetProperty("Enemy");
+            Assert.That(flags, Is.Not.Null, "Legacy saves need an empty chapter state.");
+            Assert.That(enemy, Is.Not.Null, "Legacy saves need a baseline steward.");
+            Assert.That(flags.GetValue(loaded).ToString(), Is.EqualTo("None"));
+            object snapshot = enemy.GetValue(loaded);
+            Assert.That(snapshot.GetType().GetProperty("Health").GetValue(snapshot), Is.EqualTo(90));
+            Assert.That(snapshot.GetType().GetProperty("Mode").GetValue(snapshot).ToString(), Is.EqualTo("Patrol"));
         }
 
         [Test]
