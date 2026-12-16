@@ -125,6 +125,20 @@ namespace BlackwoodHouse.Tests
             }
         }
 
+        [Test]
+        public void ServiceBellInvestigationLeavesEscapeLaneOpen()
+        {
+            var method = typeof(BlackwoodHouse.Editor.VisualSliceBuilder).GetMethod(
+                "CreateStewardInvestigationRoute", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(method, Is.Not.Null);
+            var route = (Vector3[])method.Invoke(null, null);
+            Vector3 finish = route[route.Length - 1];
+            Assert.That(route, Has.Length.EqualTo(9));
+            Assert.That(finish.z, Is.LessThan(15f), "The steward must stop near the storage entrance, not beside line III");
+            Assert.That(Vector3.Distance(finish, new Vector3(-1.9f, 0f, 16.4f)), Is.GreaterThan(2.5f),
+                "The investigation must leave the player room to escape toward the safe-room gate");
+        }
+
         [TestCase("complete", true)]
         [TestCase("skip", true)]
         [TestCase("cancel", false)]

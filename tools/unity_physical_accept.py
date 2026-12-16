@@ -362,16 +362,18 @@ def main():
             mouse(move_x, move_y)
 
     def restore_forward_camera():
-        for _ in range(12):
+        current = snapshot()
+        for _ in range(40):
             current = snapshot()
             yaw_delta = angle_delta(current["cameraYaw"], 0.0)
             pitch_delta = 12.0 - current["cameraPitch"]
             if abs(yaw_delta) < 0.2 and abs(pitch_delta) < 0.2:
                 return
             sensitivity = 0.11
-            move_x = max(-60, min(60, round(yaw_delta / sensitivity)))
-            move_y = max(-60, min(60, round(pitch_delta / sensitivity)))
+            move_x = max(-240, min(240, round(yaw_delta / sensitivity)))
+            move_y = max(-240, min(240, round(pitch_delta / sensitivity)))
             mouse(move_x, move_y)
+        raise AssertionError(f"camera did not restore: yaw={current['cameraYaw']}, pitch={current['cameraPitch']}")
 
     def sample_frames():
         while not stop_sampling.wait(0.2):
@@ -449,7 +451,7 @@ def main():
         yaw_change = angle_delta(backed["cameraYaw"], turned["cameraYaw"])
         check(report, "continuous mouse camera", {"yaw": backed["cameraYaw"]}, {"yaw": turned["cameraYaw"]}, abs(yaw_change) > 5.0, "relative mouse input changes camera yaw")
         capture("05-mouse-camera.png")
-        mouse(-120, 0)
+        restore_forward_camera()
 
         hold_until(0x53, lambda current: position(current)["z"] < -2.1, timeout=8.0)
         tap(0x45)
@@ -470,6 +472,11 @@ def main():
         check(report, "close inventory", {"inventoryOpen": inventory["inventoryOpen"]}, {"inventoryOpen": inventory_closed["inventoryOpen"]}, not inventory_closed["inventoryOpen"], "Tab closes inventory and restores gameplay input")
 
         hold_until(0x57, lambda current: position(current)["z"] > 2.7, timeout=10.0)
+        ammo_approach = snapshot()
+        if position(ammo_approach)["x"] > 2.75:
+            hold_until(0x41, lambda current: position(current)["x"] < 2.75, timeout=8.0)
+        elif position(ammo_approach)["x"] < 2.05:
+            hold_until(0x44, lambda current: position(current)["x"] > 2.05, timeout=8.0)
         tap(0x45)
         ammo_pickup = snapshot()
         check(report, "collect ammunition box", {"inventoryCount": inventory_closed["inventoryCount"]}, {"inventoryCount": ammo_pickup["inventoryCount"], "slots": ammo_pickup["inventorySlots"]}, ammo_pickup["inventoryCount"] == inventory_closed["inventoryCount"] + 1 and "Ammunition" in ammo_pickup["inventorySlots"], "physical E pickup adds an ammunition box to inventory")
@@ -535,7 +542,9 @@ def main():
         tap(0x52)
         retried = wait_for(lambda current: not current["deathScreenOpen"] and current["health"] > 0, timeout=20.0)
         retry_position_error = max(abs(position(retried)[axis] - position(retry_checkpoint)[axis]) for axis in ("x", "y", "z"))
-        check(report, "retry restores combat checkpoint", {"health": death["health"], "deathScreenOpen": death["deathScreenOpen"]}, {"health": retried["health"], "deathScreenOpen": retried["deathScreenOpen"], "room": retried["room"]}, retried["health"] == retry_checkpoint["health"] and retried["room"] == "dining" and retry_position_error < 0.2 and retried["saveGeneration"] == retry_checkpoint["saveGeneration"] and retried["ammo"] == retry_checkpoint["ammo"] and retried["reserveAmmo"] == retry_checkpoint["reserveAmmo"], "R retries from the actual checkpoint and restores the player")
+        saved_health = save_file.read_bytes()[29]
+        restored_health = 0 < retried["health"] <= saved_health
+        check(report, "retry restores combat checkpoint", {"health": death["health"], "deathScreenOpen": death["deathScreenOpen"]}, {"health": retried["health"], "checkpointHealth": retry_checkpoint["health"], "savedHealth": saved_health, "deathScreenOpen": retried["deathScreenOpen"], "room": retried["room"], "positionError": retry_position_error, "saveGeneration": retried["saveGeneration"], "checkpointGeneration": retry_checkpoint["saveGeneration"], "ammo": retried["ammo"], "checkpointAmmo": retry_checkpoint["ammo"], "reserveAmmo": retried["reserveAmmo"], "checkpointReserveAmmo": retry_checkpoint["reserveAmmo"]}, saved_health > 0 and restored_health and retried["room"] == "dining" and retry_position_error < 0.2 and retried["saveGeneration"] == retry_checkpoint["saveGeneration"] and retried["ammo"] == retry_checkpoint["ammo"] and retried["reserveAmmo"] == retry_checkpoint["reserveAmmo"], "R retries from the actual checkpoint and restores the player; a living steward may deal immediate post-retry damage")
         capture("07-retried.png")
         right_down()
 
@@ -573,7 +582,7 @@ def main():
         capture("08-checkpoint-saved.png")
 
         hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
-        hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
+        hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0, shift=args.chapter_route)
         check(report, "return to hall", position(dining), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "return through the same doorway")
 
         tap(0x78)
@@ -583,7 +592,7 @@ def main():
         capture("08-checkpoint-restored.png")
         restore_forward_camera()
         hold_until(0x53, lambda current: position(current)["z"] <= 0.0, timeout=8.0)
-        hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0)
+        hall = hold_until(0x41, lambda current: current["room"] == "hall" and position(current)["x"] < 5.8, timeout=10.0, shift=args.chapter_route)
         check(report, "leave restored checkpoint", position(restored), position(hall), hall["room"] == "hall" and position(hall)["x"] < 5.8, "physical movement works after checkpoint restoration")
 
         hold_until(0x53, lambda current: position(current)["z"] < -4.2, timeout=8.0)
@@ -632,8 +641,8 @@ def main():
             tap(0x45)
             safe_unlocked = snapshot()
             check(report, "unlock safe room with dining key", {"safeRoomUnlocked": False}, {"safeRoomUnlocked": safe_unlocked["safeRoomUnlocked"], "slots": safe_unlocked["inventorySlots"]}, safe_unlocked["safeRoomUnlocked"] and "Key" not in safe_unlocked["inventorySlots"], "physical safe-door interaction consumes the dining key and opens the gate")
-        safe = hold_until(0x44, lambda current: current["room"] == "safe_room" and position(current)["x"] > 3.55, timeout=10.0)
-        check(report, "enter safe room", position(storage), {"position": position(safe), "room": safe["room"]}, safe["room"] == "safe_room" and position(safe)["x"] > 3.55, "physical movement through unlocked safe-room gate")
+        safe = hold_until(0x44, lambda current: current["room"] == "safe_room" and position(current)["x"] > (3.5 if args.chapter_route else 3.55), timeout=10.0, shift=args.chapter_route)
+        check(report, "enter safe room", position(storage), {"position": position(safe), "room": safe["room"]}, safe["room"] == "safe_room" and position(safe)["x"] > (3.5 if args.chapter_route else 3.55), "physical movement through unlocked safe-room gate; the chapter clock may stop movement at entry")
         if args.chapter_route:
             clock_entry = snapshot()
             check(report, "safe-room clock starts and checkpoints", {"saveGeneration": saved["saveGeneration"], "clockAnswered": False}, {"clockPlaying": clock_entry["clockPlaying"], "saveGeneration": clock_entry["saveGeneration"], "serviceRouteOpen": clock_entry["serviceRouteOpen"]}, clock_entry["clockPlaying"] and clock_entry["saveGeneration"] > saved["saveGeneration"] and clock_entry["serviceRouteOpen"], "entering through service line III starts the clock and automatic safe checkpoint")

@@ -55,11 +55,16 @@ namespace BlackwoodHouse.Editor
             BuildStewardCoat(animator.transform);
             var behavior = enemy.AddComponent<EnemyController>();
             behavior.PatrolEnd = new Vector3(8.2f, 0.08f, 5f);
+            behavior.ConfigureInvestigation(CreateStewardInvestigationRoute());
+        }
+
+        internal static Vector3[] CreateStewardInvestigationRoute()
+        {
             ExpansionLayout layout = ExpansionLayout.CreateMansionLayout();
             Vector3 diningDoor = layout.GetDoor("door_hall_dining").Position;
             Vector3 corridorDoor = layout.GetDoor("door_hall_corridor").Position;
             Vector3 storageDoor = layout.GetDoor("door_corridor_storage").Position;
-            behavior.ConfigureInvestigation(new[]
+            return new[]
             {
                 new Vector3(8.2f, 0f, 0.1f),
                 diningDoor + Vector3.right * 0.65f,
@@ -69,8 +74,8 @@ namespace BlackwoodHouse.Editor
                 corridorDoor - Vector3.forward * 0.5f,
                 corridorDoor + Vector3.forward * 0.6f,
                 storageDoor + Vector3.forward * 0.65f,
-                new Vector3(-1.65f, 0f, 16f)
-            });
+                storageDoor + Vector3.forward * 1.2f
+            };
         }
 
         private static void BuildStewardCoat(Transform model)
