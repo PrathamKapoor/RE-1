@@ -30,6 +30,10 @@ def percentile(values, quantile):
     return ordered[max(0, math.ceil(len(ordered) * quantile) - 1)]
 
 
+def pause_menu_main_menu_click(width, height):
+    return round(width * 640 / 1280), round(height * 390 / 720)
+
+
 def check(report, name, before, after, predicate, details):
     passed = bool(predicate)
     report["assertions"].append({"name": name, "before": before, "after": after, "details": details, "passed": passed})
@@ -48,6 +52,9 @@ def self_test():
         raise RuntimeError("Harness accepted a deliberately failed assertion")
     assert abs(angle_delta(350.0, 10.0) - 20.0) < 0.001
     assert position({"playerPosition": {"x": 1, "y": 2, "z": 3}}) == {"x": 1.0, "y": 2.0, "z": 3.0}
+    assert pause_menu_main_menu_click(1280, 720) == (640, 390)
+    assert pause_menu_main_menu_click(800, 600) == (400, 325)
+    assert pause_menu_main_menu_click(1024, 768) == (512, 416)
     print("harness_self_test_pass")
     return 0
 
@@ -657,7 +664,7 @@ def main():
         capture("10-resumed.png")
 
         tap(0x1B)
-        click_client(round(args.width * 640 / 1280), round(args.height * 390 / 720))
+        click_client(*pause_menu_main_menu_click(args.width, args.height))
         title = wait_for(lambda current: current["mainMenuOpen"], timeout=10.0)
         check(report, "return to main menu", {"paused": resumed["paused"]}, {"mainMenuOpen": title["mainMenuOpen"], "canContinue": title["canContinue"]}, title["mainMenuOpen"] and title["canContinue"], "pause-menu Main Menu button opens title with Continue available")
         capture("10-title.png")

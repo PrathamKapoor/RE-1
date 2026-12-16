@@ -374,7 +374,7 @@ namespace BlackwoodHouse
             };
             disabledOptionStyle = new GUIStyle(optionStyle)
             {
-                normal = { textColor = new Color(0.56f, 0.57f, 0.60f) }
+                normal = { textColor = new Color(0.78f, 0.79f, 0.81f) }
             };
             hintStyle = new GUIStyle(GUI.skin.label)
             {

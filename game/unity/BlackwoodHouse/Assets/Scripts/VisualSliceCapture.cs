@@ -33,14 +33,41 @@ namespace BlackwoodHouse
         private void Start()
         {
             string[] args = Environment.GetCommandLineArgs();
-            for (int i = 0; i < args.Length - 1; i++)
+            string directory = null;
+            bool menuOnly = false;
+            for (int i = 0; i < args.Length; i++)
             {
-                if (args[i] == "-blackwood-capture")
-                {
-                    StartCoroutine(Capture(args[i + 1]));
-                    return;
-                }
+                if (args[i] == "-blackwood-menu")
+                    menuOnly = true;
+                else if (args[i] == "-blackwood-capture" && i + 1 < args.Length)
+                    directory = args[i + 1];
             }
+            if (directory != null)
+                StartCoroutine(menuOnly ? CaptureMenu(directory) : Capture(directory));
+        }
+
+        private IEnumerator CaptureMenu(string directory)
+        {
+            Directory.CreateDirectory(directory);
+            Debug.Log("BLACKWOOD_MENU_CAPTURE_BEGIN " + directory);
+            yield return new WaitForSecondsRealtime(1.5f);
+            yield return new WaitForEndOfFrame();
+            Texture2D image = ScreenCapture.CaptureScreenshotAsTexture();
+            try
+            {
+                string path = Path.Combine(directory, $"00-title-{image.width}x{image.height}.png");
+                File.WriteAllBytes(path, image.EncodeToPNG());
+                Debug.Log("BLACKWOOD_MENU_CAPTURE_COMPLETE " + path);
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(image);
+            }
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit(0);
+#endif
         }
 
         private IEnumerator Capture(string directory)
