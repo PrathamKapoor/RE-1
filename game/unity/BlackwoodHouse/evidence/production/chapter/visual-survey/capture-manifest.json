@@ -1,0 +1,206 @@
+{
+    "unityVersion": "6000.7.0f1",
+    "productName": "Blackwood House - Visual Slice",
+    "scene": "VisualSlice",
+    "capturedAtUtc": "2026-12-16T00:33:26.0752899Z",
+    "width": 1280,
+    "height": 720,
+    "frames": [
+        {
+            "file": "01-entrance-gameplay.png",
+            "feature": "Actual third-person gameplay camera",
+            "position": {
+                "x": 0.9500000476837158,
+                "y": 2.192943811416626,
+                "z": -6.236628532409668
+            },
+            "lookAt": {
+                "x": 0.4000000059604645,
+                "y": 1.4399998188018799,
+                "z": -3.4000000953674316
+            }
+        },
+        {
+            "file": "02-entrance-hall-wide.png",
+            "feature": "Entrance hall and architectural detail",
+            "position": {
+                "x": 3.799999952316284,
+                "y": 2.299999952316284,
+                "z": -4.800000190734863
+            },
+            "lookAt": {
+                "x": -1.399999976158142,
+                "y": 2.299999952316284,
+                "z": 1.7999999523162842
+            }
+        },
+        {
+            "file": "03-staircase-landing.png",
+            "feature": "Oak staircase and upper landing",
+            "position": {
+                "x": -1.2999999523162842,
+                "y": 1.7000000476837158,
+                "z": -4.800000190734863
+            },
+            "lookAt": {
+                "x": -4.5,
+                "y": 1.5,
+                "z": 0.0
+            }
+        },
+        {
+            "file": "04-dining-room.png",
+            "feature": "Dining furniture, fireplace and PBR materials",
+            "position": {
+                "x": 7.800000190734863,
+                "y": 1.7000000476837158,
+                "z": -2.700000047683716
+            },
+            "lookAt": {
+                "x": 12.0,
+                "y": 1.350000023841858,
+                "z": 2.5
+            }
+        },
+        {
+            "file": "05-dark-corridor.png",
+            "feature": "Connecting corridor and practical lamps",
+            "position": {
+                "x": 0.0,
+                "y": 1.5499999523162842,
+                "z": 7.550000190734863
+            },
+            "lookAt": {
+                "x": 0.0,
+                "y": 1.5499999523162842,
+                "z": 12.100000381469727
+            }
+        },
+        {
+            "file": "05-service-register.png",
+            "feature": "Service 03 register and relay bell",
+            "position": {
+                "x": 4.150000095367432,
+                "y": 1.5499999523162842,
+                "z": 4.0
+            },
+            "lookAt": {
+                "x": 5.760000228881836,
+                "y": 1.4500000476837158,
+                "z": 2.9800000190734863
+            }
+        },
+        {
+            "file": "05-steward.png",
+            "feature": "Steward coat and character silhouette",
+            "position": {
+                "x": 10.600000381469727,
+                "y": 1.2899999618530273,
+                "z": 7.234201431274414
+            },
+            "lookAt": {
+                "x": 8.199999809265137,
+                "y": 1.0399999618530273,
+                "z": 5.434201717376709
+            }
+        },
+        {
+            "file": "05-displaced-ledger.png",
+            "feature": "Displaced study ledger and clean dust outline",
+            "position": {
+                "x": -8.550000190734863,
+                "y": 4.349999904632568,
+                "z": 3.6500000953674316
+            },
+            "lookAt": {
+                "x": -9.789999961853027,
+                "y": 3.8399999141693115,
+                "z": 2.6600000858306885
+            }
+        },
+        {
+            "file": "05-service-lines.png",
+            "feature": "Three storage service lines and line III",
+            "position": {
+                "x": -0.8999999761581421,
+                "y": 1.350000023841858,
+                "z": 15.300000190734863
+            },
+            "lookAt": {
+                "x": -3.119999885559082,
+                "y": 1.2000000476837158,
+                "z": 16.0
+            }
+        },
+        {
+            "file": "05-safe-clock.png",
+            "feature": "Safe-room clock payoff location",
+            "position": {
+                "x": 6.199999809265137,
+                "y": 1.350000023841858,
+                "z": 15.199999809265137
+            },
+            "lookAt": {
+                "x": 6.199999809265137,
+                "y": 1.2000000476837158,
+                "z": 18.200000762939453
+            }
+        },
+        {
+            "file": "06-character-front.png",
+            "feature": "Realistic human full-body front view",
+            "position": {
+                "x": 0.4000000059604645,
+                "y": 1.089999794960022,
+                "z": -0.40000009536743164
+            },
+            "lookAt": {
+                "x": 0.4000000059604645,
+                "y": 0.9399998188018799,
+                "z": -3.4000000953674316
+            }
+        },
+        {
+            "file": "07-character-face.png",
+            "feature": "Human face, eyes, skin and hair detail",
+            "position": {
+                "x": 0.4000000059604645,
+                "y": 1.6099998950958252,
+                "z": -2.450000047683716
+            },
+            "lookAt": {
+                "x": 0.4000000059604645,
+                "y": 1.5699998140335083,
+                "z": -3.4000000953674316
+            }
+        },
+        {
+            "file": "08-material-detail.png",
+            "feature": "Close-up dining surface and wood grain",
+            "position": {
+                "x": 11.0,
+                "y": 2.25,
+                "z": 0.8999999761581421
+            },
+            "lookAt": {
+                "x": 11.0,
+                "y": 0.800000011920929,
+                "z": 2.0
+            }
+        },
+        {
+            "file": "09-character-rear-gameplay.png",
+            "feature": "Actual rear third-person gameplay composition",
+            "position": {
+                "x": 0.9500000476837158,
+                "y": 2.192943811416626,
+                "z": -6.236628532409668
+            },
+            "lookAt": {
+                "x": 0.4000000059604645,
+                "y": 1.4399998188018799,
+                "z": -3.4000000953674316
+            }
+        }
+    ]
+}

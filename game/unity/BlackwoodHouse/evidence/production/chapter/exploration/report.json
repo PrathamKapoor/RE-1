@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "mode": "adaptive physical exploration, not the acceptance script",
+  "fresh_save": true,
+  "quality": "Medium",
+  "resolution": [1280, 720],
+  "actions": [
+    "Entered a fresh hall and navigated around furniture using live frames and telemetry.",
+    "Collected the fuse and inspected the six-slot inventory.",
+    "Walked around the table obstruction, installed the fuse at the relay, and approached the powered register naturally.",
+    "Confirmed the powered prompt was Read service register; read SERVICE 03 SEALED and inspected it with free camera control.",
+    "Entered dining through the unlocked doorway and observed the living steward patrol without scripted combat.",
+    "Left the player near the dining entrance; the steward attacked and killed the player, producing the title state."
+  ],
+  "observations": {
+    "fuse_collected": true,
+    "inventory_legible": true,
+    "power_restored": true,
+    "register_prompt_priority_correct": true,
+    "register_read": true,
+    "dining_entered": true,
+    "steward_alive": true,
+    "final_player_health": 0,
+    "final_menu": "title"
+  },
+  "evidence_frames": [
+    "00-start-v2.png",
+    "02-current.png",
+    "03-fuse-collected.png",
+    "04-inventory.png",
+    "06-around-table.png",
+    "07-relay-approach.png",
+    "08-powered-register.png",
+    "09-register-look.png",
+    "10-dining-door.png",
+    "11-pause.png"
+  ],
+  "notes": "The final title capture is the aftermath of exploration death, not a pause-menu acceptance assertion. Pause and Continue are separately verified by the 44/44 and 49/49 physical routes. The owned player was closed and the temporary driver removed."
+}

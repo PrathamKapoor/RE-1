@@ -1,4 +1,14 @@
-﻿# Agent workflow bootstrap
+﻿# Blackwood House
+
+An original third-person survival-horror opening chapter built in Unity 6000.7.0f1 for Windows ARM64. Explore the entrance hall, restore power, uncover the service-bell route, survive the steward, and reach the safe-room clock.
+
+- [Unity project, controls, build, and test instructions](game/unity/BlackwoodHouse/README.md)
+- [Production evidence gallery: 236 screenshots, gameplay video, reports, and telemetry](game/unity/BlackwoodHouse/evidence/production/README.md)
+- [Current production status](STATUS.md)
+
+![Blackwood House safe-room clock checkpoint](game/unity/BlackwoodHouse/evidence/production/chapter/physical-medium/10-safe-room-clock.png)
+
+## Agent workflow bootstrap
 
 This is a standalone Python and SQLite experiment. The checked-in code has no package dependencies. It stores task contracts, dependencies and accepted JSON results. A human or supervising agent dispatches jobs through the provider CLIs, checks the exit code and outputs, and records accepted results.
 

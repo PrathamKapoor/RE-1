@@ -1,0 +1,8 @@
+{
+  "result": "Succeeded",
+  "architecture": "ARM64",
+  "scriptingBackend": "Mono2x",
+  "output": "C:/Pratham/RE-1/agent-bootstrap/build/Unity-WindowsARM64/BlackwoodHouse.exe",
+  "bytes": 725955427,
+  "unityVersion": "6000.7.0f1"
+}

@@ -1,0 +1,33 @@
+Mono path[0] = 'C:/Pratham/RE-1/agent-bootstrap/build/Unity-WindowsARM64/BlackwoodHouse_Data/Managed'
+Mono config path = 'C:/Pratham/RE-1/agent-bootstrap/build/Unity-WindowsARM64/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Pratham/RE-1/agent-bootstrap/build/Unity-WindowsARM64/BlackwoodHouse_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Qualcomm(R) Adreno(TM) X1-45 GPU (ID=0x37314430)
+    Vendor:   Qualcomm
+    VRAM:     7991 MB
+    Driver:   31.0.152.0
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.078 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 7.107600 ms
+Reduced additional punctual light shadows resolution by 8 to make 78 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 12.102500 ms
+Unloading 19 unused Assets to reduce memory usage. Loaded Objects now: 10856.
+Total: 27.668300 ms (FindLiveObjects: 0.608000 ms CreateObjectMapping: 0.177600 ms MarkObjects: 6.144700 ms  DeleteObjects: 20.495900 ms)
+

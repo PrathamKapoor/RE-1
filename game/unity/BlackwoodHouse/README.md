@@ -2,7 +2,7 @@
 
 Unity **6000.7.0f1**, native Windows ARM64, URP, Mono, Direct3D 11. Original interconnected survival-horror slice with a licensed Gawain character and modern third-person controller. The entrance hall, dining room and corridor connect to an upper study, storage room and safe room. This is not the Spencer Mansion campaign and does not contain RE1 assets.
 
-Nemotron independently returned **ACCEPT WITH ISSUES** for the actual rendered visual-slice frames. Evidence: `../../../runs/C-VISUAL-REVIEW-003/frames/`. Remaining polish concerns lighting and furniture readability.
+The accepted opening chapter passes **49/49 physical assertions**, the dining-key baseline passes **44/44** at Medium, High, and 800×600, and the final candidate passes **121/121 EditMode** and **4/4 PlayMode** tests. See the [production evidence gallery](evidence/production/README.md) for screenshots, video, reports, telemetry, save fixtures, and build records.
 
 ## Launch
 

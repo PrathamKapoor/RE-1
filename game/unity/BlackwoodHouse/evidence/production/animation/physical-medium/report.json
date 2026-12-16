@@ -1,0 +1,1022 @@
+{
+  "task_id": "C-PHYSICAL-001",
+  "status": "passed",
+  "launcher": "C:\\Pratham\\RE-1\\agent-bootstrap\\build\\Unity-WindowsARM64\\BlackwoodHouse.exe",
+  "launcher_sha256": "c117ac28aedbd05fa04488fcb04ddec9b2dfb10548a635f56a6ec4d9fac5789f",
+  "package_tree_sha256": "eb96adb56c06dd8ff7c30bd33e24ea94acdf8edbb1b13dea5dbf7129dad40f12",
+  "package_file_count": 192,
+  "source_head": "d35552acb6d6b8c7e254035205ce24177f831924",
+  "source_dirty": true,
+  "input_method": "Windows user32 physical scancodes and relative mouse events",
+  "assertions": [
+    {
+      "name": "main menu shown on fresh launch",
+      "before": {
+        "mainMenuOpen": true
+      },
+      "after": {
+        "mainMenuOpen": true,
+        "canContinue": false
+      },
+      "details": "fresh save directory opens at title menu without Continue",
+      "passed": true
+    },
+    {
+      "name": "new game enters gameplay",
+      "before": {
+        "mainMenuOpen": true
+      },
+      "after": {
+        "mainMenuOpen": false,
+        "cursorLocked": true
+      },
+      "details": "Enter starts New Game and captures the mouse",
+      "passed": true
+    },
+    {
+      "name": "startup graphics profile",
+      "before": {
+        "requested": "Medium"
+      },
+      "after": {
+        "actual": "Medium",
+        "renderScale": 1.0
+      },
+      "details": "command-line graphics profile is applied",
+      "passed": true
+    },
+    {
+      "name": "walk forward",
+      "before": {
+        "x": 0.4000000059604645,
+        "y": 0.03999985754489899,
+        "z": -3.4000000953674316
+      },
+      "after": {
+        "x": 0.4000000059604645,
+        "y": 0.03999991714954376,
+        "z": -1.939233422279358
+      },
+      "details": "W moves player forward",
+      "passed": true
+    },
+    {
+      "name": "run forward",
+      "before": {
+        "x": 0.4000000059604645,
+        "y": 0.03999991714954376,
+        "z": -1.939233422279358
+      },
+      "after": {
+        "x": 0.4000000059604645,
+        "y": 0.03999991714954376,
+        "z": 2.1043031215667725
+      },
+      "details": "Shift+W covers running distance",
+      "passed": true
+    },
+    {
+      "name": "camera-relative strafe",
+      "before": {
+        "x": 0.4000000059604645,
+        "y": 0.03999991714954376,
+        "z": 2.1043031215667725
+      },
+      "after": {
+        "x": 1.825148105621338,
+        "y": 0.03999985754489899,
+        "z": 2.4789140224456787
+      },
+      "details": "D moves along camera right",
+      "passed": true
+    },
+    {
+      "name": "walk backward",
+      "before": {
+        "x": 1.825148105621338,
+        "y": 0.03999985754489899,
+        "z": 2.4789140224456787
+      },
+      "after": {
+        "x": 1.825148105621338,
+        "y": 0.03999985754489899,
+        "z": 1.246455430984497
+      },
+      "details": "S reverses forward movement",
+      "passed": true
+    },
+    {
+      "name": "continuous mouse camera",
+      "before": {
+        "yaw": 0.0
+      },
+      "after": {
+        "yaw": 13.199999809265137
+      },
+      "details": "relative mouse input changes camera yaw",
+      "passed": true
+    },
+    {
+      "name": "collect hall fuse",
+      "before": {
+        "inventoryCount": 0,
+        "fuseOwned": false
+      },
+      "after": {
+        "inventoryCount": 1,
+        "fuseOwned": true
+      },
+      "details": "physical E pickup adds the fuse to inventory",
+      "passed": true
+    },
+    {
+      "name": "open limited inventory",
+      "before": {
+        "inventoryOpen": false
+      },
+      "after": {
+        "inventoryOpen": true,
+        "slots": [
+          "Fuse",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      },
+      "details": "Tab opens the six-slot inventory",
+      "passed": true
+    },
+    {
+      "name": "inventory blocks gameplay",
+      "before": {
+        "position": {
+          "x": 1.825148105621338,
+          "y": 0.03999985754489899,
+          "z": -2.4120945930480957
+        },
+        "shots": 0
+      },
+      "after": {
+        "position": {
+          "x": 1.825148105621338,
+          "y": 0.03999985754489899,
+          "z": -2.4120945930480957
+        },
+        "shots": 0
+      },
+      "details": "W and LMB do not move or fire while inventory is open",
+      "passed": true
+    },
+    {
+      "name": "close inventory",
+      "before": {
+        "inventoryOpen": true
+      },
+      "after": {
+        "inventoryOpen": false
+      },
+      "details": "Tab closes inventory and restores gameplay input",
+      "passed": true
+    },
+    {
+      "name": "collect ammunition box",
+      "before": {
+        "inventoryCount": 1
+      },
+      "after": {
+        "inventoryCount": 2,
+        "slots": [
+          "Fuse",
+          "Ammunition",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      },
+      "details": "physical E pickup adds an ammunition box to inventory",
+      "passed": true
+    },
+    {
+      "name": "bank ammunition with full magazine",
+      "before": {
+        "ammo": 8,
+        "reserveAmmo": 16,
+        "inventoryCount": 2
+      },
+      "after": {
+        "ammo": 8,
+        "reserveAmmo": 24,
+        "inventoryCount": 1,
+        "fuseOwned": true
+      },
+      "details": "using an ammo box banks eight reserve rounds without changing a full magazine",
+      "passed": true
+    },
+    {
+      "name": "install fuse and unlock dining",
+      "before": {
+        "fuseOwned": true,
+        "powered": false
+      },
+      "after": {
+        "fuseOwned": false,
+        "powered": true,
+        "diningDoorUnlocked": true
+      },
+      "details": "physical relay interaction consumes fuse and unlocks the east gate",
+      "passed": true
+    },
+    {
+      "name": "enter dining room",
+      "before": {
+        "position": {
+          "x": 4.81007719039917,
+          "y": 0.03999997675418854,
+          "z": -0.4157167077064514
+        },
+        "room": "hall"
+      },
+      "after": {
+        "position": {
+          "x": 6.268886089324951,
+          "y": 0.03999985754489899,
+          "z": -0.6343798637390137
+        },
+        "room": "dining"
+      },
+      "details": "physical doorway traversal into dining",
+      "passed": true
+    },
+    {
+      "name": "shoulder aiming",
+      "before": {
+        "aiming": true,
+        "fov": 45.0
+      },
+      "after": {
+        "aiming": true,
+        "fov": 45.0
+      },
+      "details": "RMB enters reduced-FOV shoulder aim",
+      "passed": true
+    },
+    {
+      "name": "weapon fire consumes ammunition",
+      "before": {
+        "ammo": 8,
+        "shots": 0
+      },
+      "after": {
+        "ammo": 6,
+        "shots": 2
+      },
+      "details": "physical shots decrement ammunition consistently",
+      "passed": true
+    },
+    {
+      "name": "reload restores ammunition",
+      "before": {
+        "ammo": 6,
+        "reserveAmmo": 24,
+        "reloading": false
+      },
+      "after": {
+        "ammo": 8,
+        "reserveAmmo": 22,
+        "reloading": false
+      },
+      "details": "R completes timed reload using finite reserve rounds",
+      "passed": true
+    },
+    {
+      "name": "save combat checkpoint",
+      "before": {
+        "saveGeneration": 0
+      },
+      "after": {
+        "saveGeneration": 1,
+        "room": "dining"
+      },
+      "details": "F5 writes a checkpoint before the death test",
+      "passed": true
+    },
+    {
+      "name": "enemy damage opens death screen",
+      "before": {
+        "health": 50,
+        "deathScreenOpen": false
+      },
+      "after": {
+        "health": 0,
+        "deathScreenOpen": true
+      },
+      "details": "real enemy damage produces the death/retry screen",
+      "passed": true
+    },
+    {
+      "name": "retry restores combat checkpoint",
+      "before": {
+        "health": 0,
+        "deathScreenOpen": true
+      },
+      "after": {
+        "health": 50,
+        "deathScreenOpen": false,
+        "room": "dining"
+      },
+      "details": "R retries from the actual checkpoint and restores the player",
+      "passed": true
+    },
+    {
+      "name": "enemy defeated by hitscan fire",
+      "before": {
+        "health": 30
+      },
+      "after": {
+        "health": 0,
+        "state": "dead"
+      },
+      "details": "aimed physical shots defeat the dining enemy after retry",
+      "passed": true
+    },
+    {
+      "name": "reload after retry",
+      "before": {
+        "ammo": 7,
+        "reserveAmmo": 22
+      },
+      "after": {
+        "ammo": 8,
+        "reserveAmmo": 21
+      },
+      "details": "finite reserve reload works after death and retry",
+      "passed": true
+    },
+    {
+      "name": "collect dining key",
+      "before": {
+        "safeRoomUnlocked": false
+      },
+      "after": {
+        "slots": [
+          "Key",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ],
+        "safeRoomUnlocked": false
+      },
+      "details": "physical E pickup adds the dining key without unlocking the safe room",
+      "passed": true
+    },
+    {
+      "name": "save east-room checkpoint",
+      "before": {
+        "saveGeneration": 1
+      },
+      "after": {
+        "saveGeneration": 2,
+        "room": "dining",
+        "powered": true,
+        "slots": [
+          "Key",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      },
+      "details": "F5 writes the powered dining checkpoint including the key",
+      "passed": true
+    },
+    {
+      "name": "return to hall",
+      "before": {
+        "x": 6.268886089324951,
+        "y": 0.03999985754489899,
+        "z": -0.6343798637390137
+      },
+      "after": {
+        "x": 5.567391872406006,
+        "y": 0.03999991714954376,
+        "z": -0.45328378677368164
+      },
+      "details": "return through the same doorway",
+      "passed": true
+    },
+    {
+      "name": "load restores east-room checkpoint",
+      "before": {
+        "position": {
+          "x": 5.567391872406006,
+          "y": 0.03999991714954376,
+          "z": -0.45328378677368164
+        },
+        "room": "hall"
+      },
+      "after": {
+        "position": {
+          "x": 8.292510986328125,
+          "y": 0.03999991714954376,
+          "z": 2.4069719314575195
+        },
+        "room": "dining",
+        "saveGeneration": 2
+      },
+      "details": "F9 restores saved position, progression and resources after moving away",
+      "passed": true
+    },
+    {
+      "name": "leave restored checkpoint",
+      "before": {
+        "x": 8.292510986328125,
+        "y": 0.03999991714954376,
+        "z": 2.4069719314575195
+      },
+      "after": {
+        "x": 5.423133850097656,
+        "y": 0.03999991714954376,
+        "z": -0.2534584403038025
+      },
+      "details": "physical movement works after checkpoint restoration",
+      "passed": true
+    },
+    {
+      "name": "stair approach",
+      "before": {
+        "x": 5.423133850097656,
+        "y": 0.03999991714954376,
+        "z": -0.2534584403038025
+      },
+      "after": {
+        "x": -4.662840366363525,
+        "y": 0.03999990224838257,
+        "z": -4.514772415161133
+      },
+      "details": "physical approach reaches the staircase bottom",
+      "passed": true
+    },
+    {
+      "name": "traverse stairs",
+      "before": {
+        "x": -4.662840366363525,
+        "y": 0.03999990224838257,
+        "z": -4.514772415161133
+      },
+      "after": {
+        "x": -4.6632232666015625,
+        "y": 1.125414252281189,
+        "z": -2.520167827606201
+      },
+      "details": "physical stair ascent changes height",
+      "passed": true
+    },
+    {
+      "name": "enter upper study",
+      "before": {
+        "x": -4.6632232666015625,
+        "y": 1.125414252281189,
+        "z": -2.520167827606201
+      },
+      "after": {
+        "position": {
+          "x": -7.556647777557373,
+          "y": 3.0399999618530273,
+          "z": 2.1153790950775146
+        },
+        "room": "study",
+        "movementInput": {
+          "x": -1.0,
+          "y": 0.0,
+          "z": -0.00019199053349439055
+        },
+        "collisionFlags": "Below",
+        "collisionObject": "StudyFloor",
+        "collisionNormal": {
+          "x": -1.0244547183901886e-06,
+          "y": 1.0,
+          "z": -9.748986258273362e-07
+        },
+        "velocity": {
+          "x": -2.0999999046325684,
+          "y": -2.0,
+          "z": -0.00040318010724149644
+        }
+      },
+      "details": "physical stairs and upper doorway reach the study",
+      "passed": true
+    },
+    {
+      "name": "enter storage room",
+      "before": {
+        "x": -7.556647777557373,
+        "y": 3.0399999618530273,
+        "z": 2.1153790950775146
+      },
+      "after": {
+        "position": {
+          "x": -0.06651956588029861,
+          "y": 0.039999961853027344,
+          "z": 13.701509475708008
+        },
+        "room": "storage_room"
+      },
+      "details": "physical corridor traversal reaches storage",
+      "passed": true
+    },
+    {
+      "name": "unlock safe room with dining key",
+      "before": {
+        "safeRoomUnlocked": false
+      },
+      "after": {
+        "safeRoomUnlocked": true,
+        "slots": [
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty",
+          "Empty"
+        ]
+      },
+      "details": "physical safe-door interaction consumes the dining key and opens the gate",
+      "passed": true
+    },
+    {
+      "name": "enter safe room",
+      "before": {
+        "x": -0.06651956588029861,
+        "y": 0.039999961853027344,
+        "z": 13.701509475708008
+      },
+      "after": {
+        "position": {
+          "x": 3.57767915725708,
+          "y": 0.03999990224838257,
+          "z": 15.8701171875
+        },
+        "room": "safe_room"
+      },
+      "details": "physical movement through unlocked safe-room gate",
+      "passed": true
+    },
+    {
+      "name": "save safe-room checkpoint",
+      "before": {
+        "saveGeneration": 2
+      },
+      "after": {
+        "saveGeneration": 3,
+        "room": "safe_room",
+        "safeRoomUnlocked": true
+      },
+      "details": "F5 saves the valid unlocked safe-room checkpoint",
+      "passed": true
+    },
+    {
+      "name": "pause releases cursor",
+      "before": {
+        "cursorLocked": true,
+        "paused": false
+      },
+      "after": {
+        "cursorLocked": false,
+        "paused": true
+      },
+      "details": "Escape pauses gameplay and releases mouse capture",
+      "passed": true
+    },
+    {
+      "name": "pause blocks movement",
+      "before": {
+        "x": 3.7250912189483643,
+        "y": 0.03999984264373779,
+        "z": 15.870144844055176
+      },
+      "after": {
+        "x": 3.7250912189483643,
+        "y": 0.03999984264373779,
+        "z": 15.870144844055176
+      },
+      "details": "W does not move the player while paused",
+      "passed": true
+    },
+    {
+      "name": "resume gameplay",
+      "before": {
+        "paused": true,
+        "cursorLocked": false
+      },
+      "after": {
+        "paused": false,
+        "cursorLocked": true
+      },
+      "details": "second Escape resumes gameplay and recaptures the mouse",
+      "passed": true
+    },
+    {
+      "name": "return to main menu",
+      "before": {
+        "paused": false
+      },
+      "after": {
+        "mainMenuOpen": true,
+        "canContinue": true
+      },
+      "details": "pause-menu Main Menu button opens title with Continue available",
+      "passed": true
+    },
+    {
+      "name": "continue loads safe-room checkpoint",
+      "before": {
+        "mainMenuOpen": true
+      },
+      "after": {
+        "mainMenuOpen": false,
+        "room": "safe_room",
+        "saveGeneration": 3
+      },
+      "details": "Continue restores the safe-room checkpoint from the title menu",
+      "passed": true
+    },
+    {
+      "name": "low graphics profile",
+      "before": {
+        "graphicsProfile": "Medium"
+      },
+      "after": {
+        "graphicsProfile": "Low",
+        "renderScale": 0.75,
+        "msaa": 1
+      },
+      "details": "F1 applies Low graphics settings",
+      "passed": true
+    },
+    {
+      "name": "high graphics profile",
+      "before": {
+        "graphicsProfile": "Low"
+      },
+      "after": {
+        "graphicsProfile": "High",
+        "msaa": 2,
+        "shadowDistance": 70.0
+      },
+      "details": "F3 applies High graphics settings",
+      "passed": true
+    },
+    {
+      "name": "medium graphics profile",
+      "before": {
+        "graphicsProfile": "High"
+      },
+      "after": {
+        "graphicsProfile": "Medium",
+        "renderScale": 1.0,
+        "msaa": 2
+      },
+      "details": "F2 restores the current Medium visual profile",
+      "passed": true
+    }
+  ],
+  "actions": [
+    "main menu -> New Game",
+    "W until walk threshold; Shift+W until run threshold",
+    "Shift+W 1.1s",
+    "E fuse and ammo pickups, Tab inventory, ammo banking, E relay installation",
+    "S alignment then D through east doorway",
+    "fire, save, die, retry, defeat enemy and reload",
+    "approach staircase and W ascent",
+    "upper study, storage, safe-room key unlock and save",
+    "title Continue and Low/High/Medium profile switching"
+  ],
+  "screenshots": [
+    {
+      "file": "00-main-menu.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "63cd2009f609999a65ec9b92ff4ef1100f887bf10a6cd15e3fb8df6ef6a79ce6"
+    },
+    {
+      "file": "01-fresh-launch.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "6bb7da78d812ff86a88c882e56093d690883cbf68e157a2c201f2a1f1f9b4f00"
+    },
+    {
+      "file": "02-walk.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "b85d9887049732421f23d52814f438e9a33f0d3e11146995e2b4a2f7a3a4778a"
+    },
+    {
+      "file": "03-run.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "15b04a3714170e2fdf135caadd972a280ae81ae9c9596bfe5369ee5139bf1fcf"
+    },
+    {
+      "file": "04-strafe.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "82107866d406271734fb88ab339dfafb45ebef0521480741e8a986a8b4d9a389"
+    },
+    {
+      "file": "05-mouse-camera.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "f3198691f762dcb4125051c31d1770470792e738ef28f457ac7d8db20ff70e3d"
+    },
+    {
+      "file": "05-fuse-pickup.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "02093168cab3e178cbc989d53c576a46c003ae365122b7e324c1b0705a7e5971"
+    },
+    {
+      "file": "05-inventory.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "af1a8f224e3eb0a848fe277214d3f7b65a676e6415c511f66d5fe1a5f48ff2b7"
+    },
+    {
+      "file": "05-ammo-banked.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "ca69a6aff715e30e9a6136f00ced50a526b1fbe0db2f35d6ae8d749e0f94de0a"
+    },
+    {
+      "file": "05-relay-powered.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "3e46945af65f5326f0118c593498ace47c33e100960d9440008f5b796c92f649"
+    },
+    {
+      "file": "06-dining-transition.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "20e5f4664a7e1ce4bf8dc0ac5049e98431d64fa0cc312e5300a80a09d03d4f33"
+    },
+    {
+      "file": "06-enemy-encounter.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "be3cb1d53899c96e7aa71ed6c1c7bc0a2e8ac76843c6719b815b4dac66f0a776"
+    },
+    {
+      "file": "08-checkpoint-saved.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "ec71bab7c58ffcab03923f0c52ab9dc7f0d34b76cfb9560eca80fb7d0787c1a4"
+    },
+    {
+      "file": "07-death.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "a0acdedab9b080fc351f65af3d414b95b0b6dbeb9aa536f42f631fce4d1e1f18"
+    },
+    {
+      "file": "07-retried.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "394284e0abd9b73284550657a59c48940409adee07f0489c0f19289991a898a6"
+    },
+    {
+      "file": "07-combat.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "21800124b86e89bf42493106f02020668d0c185228d9150fa191239e5419ecb1"
+    },
+    {
+      "file": "08-reload.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "43eec30f71776d6486df0a07a3db4981172da02235221e103b3f18654fdaf13c"
+    },
+    {
+      "file": "06-dining-key.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "66eb4dc399f6b3a4711e4829814c8dd0381135a85f17b55eb4c440e86bf69f58"
+    },
+    {
+      "file": "08-checkpoint-saved.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "a9c464838c8fb84d8fd5665828161b1f072cb3fb7d44d2f89561fee49e84f8a5"
+    },
+    {
+      "file": "08-checkpoint-restored.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "1a3694e6d2f4c707a540d9b791c4709799390366123f23b11664f929ee79b508"
+    },
+    {
+      "file": "09-stair-traversal.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "5155cdda5ce4da4564b6770146835619e1aa263be1c8fea147d706812c3bbd9c"
+    },
+    {
+      "file": "09-study.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "b4f65197e8385a1b28c76d9dea47840d8b0832928591363a53b8e13508206547"
+    },
+    {
+      "file": "09-storage.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "39db5560a6e896204ddcf29edfeca7acaad8113a5236cb73e3bd75b3b863755a"
+    },
+    {
+      "file": "10-safe-room.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "b36c242c7bc25fa92df09c43845596308e391440c8e082a5e7d60beccaa15088"
+    },
+    {
+      "file": "10-paused.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "f2c87fa69c56499442b0f30706e87ef7b13e008c4b96792b2eebc26905ff9460"
+    },
+    {
+      "file": "10-resumed.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "eca39c5eca323f934be00f8becbdf872be05a356476468ea727f2bf71829266b"
+    },
+    {
+      "file": "10-title.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "dd3b3b1d2aba9041f1699b2a13ad9e9b4d74600871dc7575b2640e8959a8d287"
+    },
+    {
+      "file": "10-continued.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "aab17b898dd1b65790582be225de0d257570c3315e03a99180a5b69e46d9418d"
+    },
+    {
+      "file": "10-graphics-low.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "70b0749b15b0ed9cfdf3735652b57f975dc5afb9eb633305c2b7f27146cb74da"
+    },
+    {
+      "file": "10-graphics-high.png",
+      "bounds": [
+        320,
+        254,
+        1600,
+        974
+      ],
+      "sha256": "e80c497a55fdd4db74fd1a111a23b1c057523a0a999ca884825956bfc1fa5b04"
+    }
+  ],
+  "errors": [],
+  "unity_player_sha256": "15a69f44bd7a44224ad9a05a2fa94d38f7b6089d8a81e0295b6997aab9af28c5",
+  "game_assembly_sha256": "c50c993062909ddc2860ad64a348347716be28bf12f56893ebfe5f644f68871f",
+  "pid": 13616,
+  "window": 15991090,
+  "performance": {
+    "startup_seconds": 3.313,
+    "measurement_profile": "Medium",
+    "sample_count": 546,
+    "average_fps": 35.119,
+    "p95_frame_time_ms": 39.066,
+    "p99_frame_time_ms": 42.222,
+    "worst_frame_time_ms": 44.842,
+    "measurement_scope": "0.2-second read-only telemetry samples during the physical route after initial scene stabilization; not a complete per-frame capture",
+    "recording_active": false,
+    "peak_working_set_bytes": 1383702528
+  },
+  "save_file_sha256": "c3d836a544308b089615eaa46037ad0e4870eb351805c8a6db379873c4f5bca2",
+  "process_running_after_input": true,
+  "exit_code": 0
+}
