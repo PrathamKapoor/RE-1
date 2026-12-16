@@ -18,10 +18,7 @@ namespace BlackwoodHouse
         private AudioSource roomTone;
         private AudioSource storm;
         private ThirdPersonMotor motor;
-        private CharacterController controller;
-        private ProgressionController progression;
         private int voiceIndex;
-        private float nextStepTime;
         private float sfxVolume = 0.8f;
         private float ambientVolume = 0.55f;
 
@@ -56,11 +53,6 @@ namespace BlackwoodHouse
                     clips.Add(name, clip);
             }
             motor = FindAnyObjectByType<ThirdPersonMotor>();
-            if (motor != null)
-            {
-                controller = motor.GetComponent<CharacterController>();
-                progression = motor.GetComponent<ProgressionController>();
-            }
             roomTone = CreateLoop("RoomTone", "room_tone", 0.35f);
             storm = CreateLoop("LandingStorm", "storm_landing", 1f);
             storm.transform.position = new Vector3(-3.5f, 4f, 3.4f);
@@ -104,14 +96,7 @@ namespace BlackwoodHouse
         private void Update()
         {
             if (motor == null)
-            {
                 motor = FindAnyObjectByType<ThirdPersonMotor>();
-                if (motor != null)
-                {
-                    controller = motor.GetComponent<CharacterController>();
-                    progression = motor.GetComponent<ProgressionController>();
-                }
-            }
             if (motor == null || roomTone == null || storm == null)
                 return;
 
@@ -120,14 +105,12 @@ namespace BlackwoodHouse
             roomTone.transform.position = RoomCenter(room, position);
             roomTone.volume = RoomToneGain(room) * ambientVolume;
             storm.volume = ResolveStormGain(room, position.y) * ambientVolume;
+        }
 
-            if (controller == null || progression == null || progression.BlocksGameplay)
-                return;
-            float speed = motor.ActualHorizontalSpeed;
-            if (!controller.isGrounded || speed < 0.25f || Time.time < nextStepTime)
-                return;
+        public void PlayFootstepAt(Vector3 position)
+        {
+            string room = new PlayerPose(position.x, position.y, position.z, 0f).Room;
             Play(FootstepClipAt(room, position), position);
-            nextStepTime = Time.time + Mathf.Lerp(0.55f, 0.34f, Mathf.InverseLerp(0.5f, 4.4f, speed));
         }
 
         public void Play(string clipName, Vector3 position)

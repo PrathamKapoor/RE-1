@@ -43,7 +43,7 @@ The player builder writes `build/Unity-WindowsARM64/BlackwoodHouse.exe` and `bui
 
 ```powershell
 & $unity -batchmode -projectPath $project -runTests -testPlatform EditMode -testFilter BlackwoodHouse.Tests -testResults "$PWD\.runtime\unity\editmode-results.xml"
-& $unity -batchmode -projectPath $project -runTests -testPlatform PlayMode -testFilter BlackwoodHouse.Tests -testResults "$PWD\.runtime\unity\playmode-results.xml" -blackwood-audio-evidence "$PWD\.runtime\unity\audio-capture"
+& $unity -batchmode -projectPath $project -runTests -testPlatform PlayMode -testFilter BlackwoodHouse.Tests -testResults "$PWD\.runtime\unity\playmode-results.xml" -blackwood-save-dir "$PWD\.runtime\unity\playmode-save" -blackwood-audio-evidence "$PWD\.runtime\unity\audio-capture"
 python tools\unity_physical_accept.py --self-test --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\harness-self-test
 python tools\unity_physical_accept.py --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-001
 python tools\unity_physical_accept.py --chapter-route --launcher build\Unity-WindowsARM64\BlackwoodHouse.exe --evidence .runtime\unity\physical-chapter-001

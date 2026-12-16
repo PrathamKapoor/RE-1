@@ -11,11 +11,13 @@ namespace BlackwoodHouse
         private PlayerCombat playerCombat;
         private EnemyController enemy;
         private ProgressionController progression;
+        private ThirdPersonMotor motor;
         private ThirdPersonCameraRig cameraRig;
         private Vector3 initialPosition;
         private Quaternion initialRotation;
         private float aimWeight;
         private float deathProgress;
+        private float nextStepTime;
 
         private void Awake()
         {
@@ -23,6 +25,7 @@ namespace BlackwoodHouse
             playerCombat = GetComponentInParent<PlayerCombat>();
             enemy = GetComponentInParent<EnemyController>();
             progression = GetComponentInParent<ProgressionController>();
+            motor = GetComponentInParent<ThirdPersonMotor>();
             cameraRig = FindAnyObjectByType<ThirdPersonCameraRig>();
             initialPosition = transform.localPosition;
             initialRotation = transform.localRotation;
@@ -52,6 +55,32 @@ namespace BlackwoodHouse
             RestoreOverlay();
             aimWeight = 0f;
             deathProgress = 0f;
+            nextStepTime = 0f;
+        }
+
+        // Animation events on the imported walk/run clips land here on GawainHuman.
+        public void sound_step()
+        {
+            if (BlackwoodAudio.Active == null || (progression != null && progression.BlocksGameplay))
+                return;
+            var controller = GetComponentInParent<CharacterController>();
+            if (controller == null || !controller.isGrounded)
+                return;
+            float speed;
+            if (motor != null)
+            {
+                speed = motor.ActualHorizontalSpeed;
+            }
+            else
+            {
+                Vector3 velocity = controller.velocity;
+                velocity.y = 0f;
+                speed = velocity.magnitude;
+            }
+            if (speed < 0.25f || Time.time < nextStepTime)
+                return;
+            BlackwoodAudio.Active.PlayFootstepAt(transform.position);
+            nextStepTime = Time.time + Mathf.Lerp(0.55f, 0.34f, Mathf.InverseLerp(0.5f, 4.4f, speed));
         }
 
         private void LateUpdate()
