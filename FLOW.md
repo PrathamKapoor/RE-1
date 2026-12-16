@@ -1,21 +1,20 @@
 # Development flow
 
-## Current stage: integrated acceptance complete
+## Current stage: opening-chapter checkpoint; physical acceptance pending
 
-1. **Foundation integrated:** camera/collision repair, recessed-door interaction, animated character, combat telemetry, keyboard menus, and wall-clock performance diagnostics.
-2. **Gameplay accepted:** exact packaged build passes 34/34 ordinary physical outcomes and 41/41 recorded outcomes, including seven environmental camera surveys.
-3. **Reconstruction accepted:** corrected environment boundaries/textures and a depth-independent RGB partition experiment have focused tests and Godot collision evidence.
-4. **Records and publication:** `STATUS.md`, `PROGRESS.md`, `SOURCE_INVENTORY.json`, and `EXECUTION_AUDIT.json` are being synchronized with the accepted production HEAD before the focused commits are pushed.
+1. **Foundation preserved:** third-person movement/camera, character animation, combat, inventory, title/death menus, room identities and the known playable packages remain intact.
+2. **Core improvements integrated:** responsive UI, repaired room materials/lighting, measured profile optimizations, original spatial audio, surface footsteps and reviewed menu/mix behavior.
+3. **Opening chapter implemented:** the powered register, displaced study ledger and storage service line III provide an independent safe-room route with steward investigation, automatic v4 checkpoints and a skippable clock payoff. The dining-key route remains available.
+4. **Verification recorded:** 120/120 EditMode and 3/3 PlayMode tests pass; native build and offline player captures succeed; independent code and visual findings are resolved. Physical input is blocked by the locked Windows desktop, so the chapter is not yet physically accepted.
 
 ## Dependencies and evidence
 
-- Launch: `state/engines/godot-4.6.3/editor/Godot_v4.6.3-stable_windows_arm64_console.exe --main-pack worktrees/b-package/game/.runtime/native/build/RelayAnnex.pck`.
-- Package source: `1aaba4893d2d2f3a422b6ddee3ee951e5d2c465f`; PCK SHA-256 `8252a0a26103d0d7b951a7238ce188cb6c3a01707ddeab00a58a263860011913`.
-- Ordinary gameplay: `worktrees/b-production/runs/B-PROD-FINAL-PERF-005/`.
-- Extended recording: `worktrees/b-production/runs/B-PROD-FIVE-MINUTE-004/`.
-- Environment comparison: `worktrees/b-env/runs/B-ENV-002/texture-finish/`.
-- Test gate: `python -B phase_b_test_gate.py` plus the exact-package physical route in `game/acceptance/mansion_route.py`.
+- Launch: `build/Unity-WindowsARM64/BlackwoodHouse.exe`.
+- Source: `b57b6d471e9c172d77b315cfd288afda31513029` on `production/blackwood-house-continuation`.
+- Checkpoint evidence: `.runtime/unity/next-20261215-production/milestone-chapter/`.
+- Rollback: `.runtime/unity/next-20261215-production/milestone-audio/Unity-WindowsARM64/`.
+- Build/test/capture commands: `game/unity/BlackwoodHouse/README.md`.
 
 ## Next production slice
 
-Expand meaningful enemy encounters and mansion content without breaking the pinned foundation. Keep physical acceptance read-only: no teleporting, item grants, forced doors, or progression edits. Record only measured outcomes and actual rendered frames. The Spencer Mansion campaign remains blocked by installation provenance and asset permissions, not by the reusable gameplay foundation.
+Unlock the interactive Windows session and run the baseline, service-bell and 800×600 physical routes. Verify chapter state through death/retry and Continue, inspect unscripted exploration and steward traversal, and record current Medium/High performance with recording status. Expand the campaign only after that playable checkpoint is accepted. Do not push without explicit owner authorization.
